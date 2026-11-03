@@ -1,0 +1,12 @@
+﻿.lake/
+**/.lake/
+*.olean
+*.o
+*.so
+.dub/*.bak
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.snl
+paper/*.synctex.gz
