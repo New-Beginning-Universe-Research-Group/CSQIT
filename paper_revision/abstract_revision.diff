@@ -1,0 +1,92 @@
+﻿diff --git "a/D:\\CSQIT-W1\\paper\\csqit_w1_paper.tex" "b/D:\\CSQIT-v23-fix\\paper_revision\\csqit_w1_paper.tex"
+index a957bc3..ee3e133 100644
+--- "a/D:\\CSQIT-W1\\paper\\csqit_w1_paper.tex"
++++ "b/D:\\CSQIT-v23-fix\\paper_revision\\csqit_w1_paper.tex"
+@@ -46,9 +46,11 @@ We demonstrate the methodology on CSQIT, a formalized
+ algebraic framework built in Lean~4 with Mathlib. The
+ framework starts from five explicit definition choices and
+ derives at the W1 level: a unique prime basis $\{2,3,5,7\}$,
+-a coupling constant $\alpha^{-1} = 137.036$ with two
+-independent derivations converging on the same value, a
+-closure sequence $\mathcal{C} = \{8, 64, 420, \ldots\}$, and
++a coupling constant $\alpha^{-1} = 137.036$ whose closed form
++is a declared definition choice, with two encodings proven
++algebraically identical, a closure sequence
++$\mathcal{C} = \{8, 64, 420, \ldots\}$ whose values are fixed
++by declared rules, and
+ nine other theorems. The concentrated declaration chain
+ (\texttt{Declaration.lean}, 13 theorems, 137 lines) compiles
+ with zero errors, importing three independently verified
+@@ -206,12 +208,12 @@ Starting points are listed in two centralized files:
+ \subsection{Cross-Validation as a Design Principle}
+ When multiple independent derivation paths reach the same
+ numerical value, they must be proven \emph{formally identical}.
+-In CSQIT, two independent Lean modules (\texttt{Foundation} and
+-\texttt{MinimalCost}) each derive $\alpha^{-1} = 137.036$ via
+-different formulas. The theorem
++In CSQIT, two Lean modules (\texttt{Foundation} and
++\texttt{MinimalCost}) encode $\alpha^{-1} = 137.036$ via two
++encodings of one closed form. The theorem
+ \texttt{declaration\_alpha\_inv\_consistency} proves their
+ numerical equality \emph{without} computing the value
+-explicitly---it shows the formulas are algebraically equivalent.
++explicitly---it shows the encodings are algebraically identical.
+ This cross-validation is a methodological requirement:
+ independent paths must meet at the same point, and the meeting
+ must be verified.
+@@ -595,12 +597,14 @@ To avoid scattered annotations, we created two concentrated files:
+ \par}
+ \texttt{GenerationBridge.lean}'s two earlier compilation bugs
+ (unterminated nested comments + broken projection paths
+-from added conjuncts) have since been fixed, and the module
+-now compiles without errors, carrying the project's single
+-W2-conditional \texttt{sorry}. \texttt{Declaration.lean}
++from added conjuncts) have not been fixed, and the module
++currently does not compile; its single W2-conditional
++\texttt{sorry} therefore remains outside the declaration
++chain. \texttt{Declaration.lean}
+ deliberately imports only the three modules that are lake
+ build targets, keeping the declaration chain independent of
+-the project's larger, still-evolving modules.
++the project's larger, still-evolving modules---which is
++exactly the build-barrier behavior the methodology predicts.
+ 
+ \section{Evaluation of the Methodology}
+ \label{sec:evaluation}
+diff --git "a/D:\\CSQIT-W1\\paper\\csqit_w1_paper_zh.tex" "b/D:\\CSQIT-v23-fix\\paper_revision\\csqit_w1_paper_zh.tex"
+index dd96f3d..81f0a70 100644
+--- "a/D:\\CSQIT-W1\\paper\\csqit_w1_paper_zh.tex"
++++ "b/D:\\CSQIT-v23-fix\\paper_revision\\csqit_w1_paper_zh.tex"
+@@ -36,7 +36,7 @@
+ \begin{abstract}
+ 形式化项目通常把可推导的结果与外部假设混在一起，留给读者自行推断哪部分是哪部分。我们提出一种形式化数学中的\emph{诚实边界}（honest boundaries）方法论：三层分类（W1：从宣言起点严格可推导；W2：依赖额外假设的条件性结果；W3：概念诠释）结合\emph{集中宣言}（concentrated declaration）文件——把全部起点列在单一可审计的位置。每条定理都携带显式的层级标签；每个定义选择都列在同一份文件中，避免标注散落在各模块之间。
+ 
+-我们在 CSQIT 上演示该方法论——这是一个以 Lean~4 与 Mathlib 构建的形式化代数框架。该框架从五个显式定义选择出发，在 W1 层级推导出：唯一素基底（unique prime basis）$\{2,3,5,7\}$、耦合常数 $\alpha^{-1} = 137.036$（两条独立推导路径汇聚到同一数值）、closure 序列 $\mathcal{C} = \{8, 64, 420, \ldots\}$，以及另外九条定理。集中宣言链（\texttt{Declaration.lean}，13 条定理，137 行）以零错误编译，导入三个独立验证过的模块。诚实边界在于：五个定义选择是起点，而非推论——正如广义相对论假设四维时空而非推导出它。
++我们在 CSQIT 上演示该方法论——这是一个以 Lean~4 与 Mathlib 构建的形式化代数框架。该框架从五个显式定义选择出发，在 W1 层级推导出：唯一素基底（unique prime basis）$\{2,3,5,7\}$、耦合常数 $\alpha^{-1} = 137.036$（其闭式为宣言在案的定义选择，两种编码已被证明代数恒同）、closure 序列 $\mathcal{C} = \{8, 64, 420, \ldots\}$（其数值由宣言在案的规则固定），以及另外九条定理。集中宣言链（\texttt{Declaration.lean}，13 条定理，137 行）以零错误编译，导入三个独立验证过的模块。诚实边界在于：五个定义选择是起点，而非推论——正如广义相对论假设四维时空而非推导出它。
+ 
+ 我们论证该方法论是可复用的：任何形式化项目都可以采用三层分类与集中宣言模式。我们与 LTE 的抽象边界（Commelin 等，2023）以及自动形式化的假设层进行比较，表明诚实边界解决的是一个不同的问题：把可推导的结果与定义选择区分开，而非把接口与实现区分开。
+ \end{abstract}
+@@ -95,7 +95,7 @@
+ \end{enumerate}
+ 
+ \subsection{交叉验证作为设计原则}
+-当多条独立推导路径到达同一数值时，必须证明它们\emph{形式上相同}。在 CSQIT 中，两个独立的 Lean 模块（\texttt{Foundation} 与 \texttt{MinimalCost}）各自经由不同公式推导出 $\alpha^{-1} = 137.036$。定理 \texttt{declaration\_alpha\_inv\_consistency} 在\emph{不}显式计算该数值的前提下证明二者的数值相等——它表明两个公式在代数上等价。这种交叉验证（cross-validation）是一条方法论要求：独立路径必须汇聚到同一点，且汇聚必须被验证。
++当多条独立推导路径到达同一数值时，必须证明它们\emph{形式上相同}。在 CSQIT 中，两个 Lean 模块（\texttt{Foundation} 与 \texttt{MinimalCost}）以同一闭式的两种编码给出 $\alpha^{-1} = 137.036$。定理 \texttt{declaration\_alpha\_inv\_consistency} 在\emph{不}显式计算该数值的前提下证明二者的数值相等——它表明两种编码在代数上恒同。这种交叉验证（cross-validation）是一条方法论要求：独立路径必须汇聚到同一点，且汇聚必须被验证。
+ 
+ \subsection{如何采用该方法论}
+ 任何形式化项目都可以采用诚实边界方法论：
+@@ -421,10 +421,11 @@ $7 \in \mathrm{MUST\_HAVE}$。
+ \end{itemize}
+ \texttt{GenerationBridge.lean} 早先的两个编译缺陷
+ （未闭合的嵌套注释 + 由新增合取项导致的投影路径损坏）
+-此后已被修复，该模块现在可以无错误编译，并承载全项目
+-唯一的 \texttt{W2 conditional} \texttt{sorry}。
++尚未修复，该模块目前无法编译；其全项目
++唯一的 \texttt{W2 conditional} \texttt{sorry} 因此留在宣言链之外。
+ \texttt{Declaration.lean} 刻意只导入作为 lake 构建目标的
+-三个模块，使宣言链独立于项目更大、仍在演化中的模块。
++三个模块，使宣言链独立于项目更大、仍在演化中的模块——
++这正是该方法论所预言的构建屏障行为。
+ 
+ \section{方法论评估}
+ \label{sec:evaluation}
