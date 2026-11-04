@@ -1,4 +1,5 @@
 import CSQIT_W1.CompilerAxioms
+import CSQIT_W1.MinimalCost
 
 open CSQIT_W1.CompilerAxioms
 
@@ -310,5 +311,113 @@ theorem level64_not_determined_by_fields :
   no_determiner levelModel (fun _ _ => rfl) 6 5 (by
     show (2 : ℕ) ^ 6 ≠ (2 : ℕ) ^ 5
     decide)
+
+/-! ============================================================================
+   第三轮任务 B：决定性图谱——Forced 档唯一性定理（2026-11-04）
+   ============================================================================
+
+   Forced 档 = 给定结构输入后取值唯一。以下定理统一取
+   "∀ 满足输入条件的模型, 值 = 具体数值" 的唯一性形式：
+   同一输入不能给出别的值，而非仅在 mkBase 一处成立。
+   各定理所依赖的结构输入（基底/群阶/规则）自身的假设地位
+   见 DETERMINACY.md 主表与任务 C 的必要性测试。 -/
+
+section ForcedTheorems
+
+open CSQIT_W1.MinimalCost
+open CSQIT_W1.MinimalCost.WeavingBase
+
+/-- **Forced（42）**：给定基底 P = (2,3,5,7)，e₁²−e₃ = p₁p₂p₄ = 42 唯一确定。
+    既有值定理：QuantumCorrection.e1_sq_sub_e3_eq_p1p2p4（mkBase 处）。
+    依赖：素基底取值——其必要性见 NecessityTest 1 反模型
+    （换基底 (2,3,5,9) 则恒等式与 42 同时失效）。 -/
+theorem forty_two_unique_of_base (B : WeavingBase)
+    (h₁ : B.p1 = 2) (h₂ : B.p2 = 3) (h₃ : B.p3 = 5) (h₄ : B.p4 = 7) :
+    (e1 B) ^ 2 - e3 B = 42 := by
+  simp only [e1, e3, h₁, h₂, h₃, h₄]
+  norm_num
+
+/-- **Forced（105）**：给定基底，p₂·p₃·p₄ = 105 唯一确定。
+    既有值定理：ObserverLayering.alpha_level_n_eq_105（mkBase 处）。 -/
+theorem one_o_five_unique_of_base (B : WeavingBase)
+    (h₂ : B.p2 = 3) (h₃ : B.p3 = 5) (h₄ : B.p4 = 7) :
+    B.p2 * B.p3 * B.p4 = 105 := by
+  simp only [h₂, h₃, h₄]
+
+/-- **Forced（289）**：给定基底，e₁² = 289 唯一确定（e₁ = 17）。
+    既有值定理：Foundation.darkEnergyNum_eq_289。 -/
+theorem two_eighty_nine_unique_of_base (B : WeavingBase)
+    (h₁ : B.p1 = 2) (h₂ : B.p2 = 3) (h₃ : B.p3 = 5) (h₄ : B.p4 = 7) :
+    (e1 B) ^ 2 = 289 := by
+  simp only [e1, h₁, h₂, h₃, h₄]
+  norm_num
+
+/-- **Forced（8）**：给定基底，p₁³ = 8 唯一确定。
+    对应 Foundation.closure_sequence_extended 0 = 8 的结构来源
+    （该链接为 MinimalCost §4 注释级，非形式化）。 -/
+theorem eight_unique_of_base (B : WeavingBase) (h₁ : B.p1 = 2) :
+    B.p1 ^ 3 = 8 := by
+  simp only [h₁]
+  norm_num
+
+/-- **Forced（840）**：给定群阶 (12,60,168)，lcm = 840 唯一确定，
+    且 840 = 2 · totalClosure（即 totalClosure = lcm/2 的中间步）。 -/
+theorem eight_forty_unique_of_orders (g4 g5 g7 : ℕ)
+    (h₄ : g4 = 12) (h₅ : g5 = 60) (h₇ : g7 = 168) :
+    Nat.lcm (Nat.lcm g4 g5) g7 = 840 ∧
+    840 = 2 * CSQIT_W1.Foundation.totalClosure := by
+  constructor
+  · simp only [h₄, h₅, h₇]
+    decide
+  · rw [CSQIT_W1.Foundation.totalClosure_eq_420]
+
+/-- **Forced（420）**：给定群阶 (12,60,168) 与 lcm/2 规则，
+    闭包值 = 420 唯一确定（参数化模型上的唯一性形式；
+    既有值定理：Foundation.totalClosure_eq_420）。 -/
+theorem totalClosure_unique_of_orders (g4 g5 g7 : ℕ)
+    (h₄ : g4 = 12) (h₅ : g5 = 60) (h₇ : g7 = 168) :
+    paramClosure g4 g5 g7 = 420 := by
+  subst h₄; subst h₅; subst h₇
+  exact paramClosure_matches_totalClosure
+
+/-- **Forced（Ω_Λ 编码值）**：给定基底与群阶，
+    PhysicalConnect.omega_Lambda = 289/420 唯一确定——
+    分子 = darkEnergyNum = e₁²（289-unique）、
+    分母 = totalClosure（420-unique）复合即得。
+    既有值定理：PhysicalConnect.omega_values_exact、
+    PhysicalConnect.omega_Lambda_eq_darkEnergyNum_ratio。
+    限定：本档针对 289/420 这一**编码值**；
+    "该分数即暗能量密度占比"的物理诠释未形式化（外置，见 DETERMINACY.md）。 -/
+theorem omega_Lambda_encoding_unique_of_base
+    (B : WeavingBase) (hB : e1 B = 17) :
+    ((e1 B) ^ 2 : ℚ) / ((Nat.lcm (Nat.lcm 12 60) 168 / 2 : ℕ) : ℚ) = 289 / 420 := by
+  have hN : (Nat.lcm (Nat.lcm 12 60) 168 / 2 : ℕ) = 420 := by decide
+  rw [hN, hB]
+  norm_num
+
+/-! #### External 档证据：H₀ 的 30/61 槽位 -/
+
+/-- H₀ 模型族：hubbleConstant = α⁻¹·30/61 中的分子槽位参数化。
+    30、61 不属于基底 P（MinimalCost 文件头诚实声明）。 -/
+noncomputable def hubbleModel (k : ℕ) : FieldValueModel ℝ :=
+  ⟨instNatAdd, (CSQIT_W1.Foundation.inverseFineStructure : ℝ) * (k : ℝ) / 61⟩
+
+/-- 模型在 k=30 处精确再现 Foundation.hubbleConstant。 -/
+theorem hubbleModel_30_eq_hubbleConstant :
+    (hubbleModel 30).2 = CSQIT_W1.Foundation.hubbleConstant := rfl
+
+/-- **External 档定理（H₀）**：30 槽位不存在五字段决定函数——
+    30→31 值变而公理照常成立。30/61 是框架外输入。 -/
+theorem hubble_not_determined_by_fields :
+    ¬ ∃ f : CompilerAxiom ℕ ℕ → ℝ,
+      ∀ k : ℕ, f (hubbleModel k).1 = (hubbleModel k).2 :=
+  no_determiner hubbleModel (fun _ _ => rfl) 30 31 (by
+    have hfs : CSQIT_W1.Foundation.inverseFineStructure = 137 + 9 / 250 := rfl
+    show (CSQIT_W1.Foundation.inverseFineStructure : ℝ) * 30 / 61 ≠
+         CSQIT_W1.Foundation.inverseFineStructure * 31 / 61
+    rw [hfs]
+    norm_num)
+
+end ForcedTheorems
 
 end IndependenceCheck

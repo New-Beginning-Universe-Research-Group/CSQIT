@@ -1,0 +1,76 @@
+# DETERMINACY · 决定性图谱（第三轮任务 B，2026-11-04）
+
+每一行给出且仅给出三档之一；每档配一条 Lean 定理（全部编译通过，
+零新增 axiom、零 sorry）。判定依据只有四档：已证 / 依赖声明假设 /
+未证且已知不可由现有公理推出 / 无法判定。本表不使用"大概/应该"。
+
+## 档位语义（精确定义）
+
+- **Forced**：在声明结构内唯一确定。证据形式：唯一性定理
+  `∀ 满足输入条件的模型, 值 = 具体数值`（IndependenceCheck 的
+  `*_unique_of_base / *_unique_of_orders`，或既有值定理）。
+  注意：Forced 的量所依赖的结构输入自身可能是 Free（见表内"依赖"列）。
+- **Free**：取值不受五字段公理（CompilerAxiom）约束。
+  证据形式：`no_determiner` 机制——不存在
+  f : CompilerAxiom ℕ ℕ → V 使 f(字段)=值对模型族全体成立
+  （第三轮任务 A 的强独立性定理）。即：该值不是五字段的任何函数。
+- **External**：必须来自假设/经验参数。证据形式：
+  (a) 框架外字面值出现在公式中且有反模型（换值则结果变、公理不变）；
+  (b) 该量作为定理前提（hypothesis）出现在陈述里。
+
+## 通用事实（适用于全表）
+
+相对五字段公理（CompilerAxiom 五字段），**所有**数值量都不被约束——
+字段核实结论：五字段类型与陈述不含任何数值常数、不引用 Foundation 的
+totalClosure / observerBridge / inverseFineStructure / p1–p4
+（见 IndependenceCheck.lean 第三轮任务 A 节头注释 + 模型群）。
+因此 Free 档在本表中的完整含义是：
+**"该值在声明结构内也无规范来源"（字面/非规范公式/字面指数），
+且不被五字段公理约束**。Forced 档的量同样不被五字段公理约束，
+但它们由声明结构（基底 + 规范对象）唯一决定。
+
+## 主表
+
+| 量 | 档 | 定理（Lean 名） | 证明机制 | 依赖的假设清单 |
+|---|---|---|---|---|
+| 42 = e₁²−e₃ | Forced | `IndependenceCheck.forty_two_unique_of_base`；值定理 `QuantumCorrection.e1_sq_sub_e3_eq_p1p2p4` | 唯一性：∀ 基底=(2,3,5,7) 的模型，e₁²−e₃=42 | 素基底取值（必要性：任务 C 测试 1 反模型） |
+| 105 = p₂·p₃·p₄ | Forced | `IndependenceCheck.one_o_five_unique_of_base`；值定理 `ObserverLayering.alpha_level_n_eq_105` | 唯一性：同上形式 | 素基底取值 |
+| 420 = lcm(12,60,168)/2 | Forced | `IndependenceCheck.totalClosure_unique_of_orders`；值定理 `Foundation.totalClosure_eq_420` | 唯一性：∀ 群阶=(12,60,168) 的模型，paramClosure=420 | 群阶取值（Free，见其行）+ "/2" 规则（必要性：任务 C 测试 2） |
+| 840 = lcm(12,60,168) | Forced | `IndependenceCheck.eight_forty_unique_of_orders` | 唯一性 + 840 = 2·totalClosure | 群阶取值 |
+| 289 = e₁² | Forced | `IndependenceCheck.two_eighty_nine_unique_of_base`；值定理 `Foundation.darkEnergyNum_eq_289` | 唯一性 | 素基底取值 |
+| 8 = p₁³ | Forced | `IndependenceCheck.eight_unique_of_base` | 唯一性 | 素基底；注意：closure_sequence_extended 中 8 为字面，与 p₁³ 的链接是 MinimalCost §4 注释级（未形式化） |
+| 12 | Free | `IndependenceCheck.order12_not_determined_by_fields` | no_determiner（同字段、值 420→5460） | 无（定义选择） |
+| 60 | Free | `IndependenceCheck.order60_not_determined_by_fields` | no_determiner（值 420→5124） | 无（定义选择） |
+| 168 | Free | `IndependenceCheck.order168_not_determined_by_fields` | no_determiner（值 420→5070） | 无（定义选择） |
+| 64 = 2⁶ | Free | `IndependenceCheck.level64_not_determined_by_fields` | no_determiner（指数 6→5 值变）；指数 6 无规范结构来源 | 无（字面指数） |
+| α⁻¹ = 137+9/250 | Free | `IndependenceCheck.alpha_inv_not_determined_by_fields`；值定理 `Foundation.inverseAlpha_eq_137_036`（给定 P 与公式后唯一） | no_determiner（基底 (2,3,5,7)→(2,3,7,7)，值 137+9/250→137+9/686） | 基底选择 + 公式选择（p₁^p₄+p₁^p₂+1+p₂²/(p₁p₃³) 为非规范多项式）；物理匹配另需经验输入（CODATA，见 External 行） |
+| 250/9 = p₁p₃³/p₂² | Free | `IndependenceCheck.bridge_not_determined_by_fields`；值定理 `ObserverLayering.observerBridge_mkBase_eq_250_over_9` | no_determiner（p₃ 槽 5→7，值 250/9→686/9） | 基底选择 + 公式选择（p₁p₃³/p₂² 为非规范单项式） |
+| Ω_Λ（编码值 289/420） | Forced | `IndependenceCheck.omega_Lambda_encoding_unique_of_base`；值定理 `PhysicalConnect.omega_values_exact`、`PhysicalConnect.omega_Lambda_eq_darkEnergyNum_ratio` | 唯一性（分子=289-unique、分母=420-unique 复合） | 素基底 + 群阶 + "/2" 规则。**限定**：本档针对 289/420 这一编码值；"该分数即暗能量密度占比"的物理诠释未形式化（不进档位） |
+| Ω_Λ（观测对应） | External | 前提证据：`ObserverLayering.alpha_inv_absolute_error_bounded (h_obs : ... = 137.035999206)` 同型模式——经验值作为定理前提 | 经验值（Planck 2018 的 Ω_Λ ≈ 0.688）在代码库中未以任何定理前提形式针对 Ω_Λ 出现，此处按 (b) 类证据的缺失如实登记：**物理对应主张未形式化** | Planck 2018 观测数据（框架外） |
+| H₀ = α⁻¹·30/61 | External | `IndependenceCheck.hubble_not_determined_by_fields`（=任务 A 应用 5，含 `hubbleModel_30_eq_hubbleConstant`） | (a)+(b)：30/61 不属于基底 P（MinimalCost 文件头诚实声明）；30 槽位反模型（30→31 值变、公理不变）；30/61 的选择以匹配经验 H₀≈67.4 为目标 | 30、61（框架外字面）+ α⁻¹（Free 行）+ 经验 H₀ 值 |
+
+注：α⁻¹ 的"物理对应"在 ObserverLayering.lean:187-189 中以定理前提
+`h_obs : observed_energy ... = 137.035999206`（CODATA 2018）出现，
+这是 External 证据类型 (b) 的直接实例；该行归入 α⁻¹ 物理匹配，
+与 α⁻¹ 编码值的 Free 档不冲突（一个量可以"编码 Free + 对应 External"，
+本表按编码值定档，对应关系写入依赖列）。
+
+## 假设清单（本图谱引用的全部声明假设）
+
+1. **素基底 P = {2,3,5,7}**（Foundation.p1–p4 / MinimalCost.mkBase）
+   ——地位：定义选择（Forced 行的输入）；必要性已测（任务 C 测试 1）。
+2. **群阶 12/60/168**（Foundation.A4_order/A5_order/PSL27_order）
+   ——地位：Free（三阶各有 no_determiner 定理）。
+3. **lcm 闭包规则 "/2"**（Foundation.totalClosure 的构造）
+   ——地位：定义选择；必要性已测（任务 C 测试 2："/3" 得 280≠420）。
+4. **closure_sequence_extended 的字面模式**（8/64/420/840/…）
+   ——8 有注释级来源 p₁³；64 的指数 6 无来源（Free，有定理）。
+5. **CODATA 2018 / Planck 2018 经验数据**
+   ——只以定理前提出现（如 h_obs），不进入任何 W1 定理结论。
+
+## 本图谱不证明什么
+
+- 不证明素基底必须是前四个素数（只证它对 42-恒等式必要）。
+- 不证明 "/2" 是正确规则（只证 420 依赖它）。
+- 不证明任何量的物理取值正确（W2/W3 层，需经验输入）。
+- 不把 Ω_Λ/H₀ 的物理诠释当作已形式化结论。
