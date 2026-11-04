@@ -420,4 +420,101 @@ theorem hubble_not_determined_by_fields :
 
 end ForcedTheorems
 
+/-! ============================================================================
+   第三轮任务 C：假设必要性测试（证否边界，2026-11-04）
+   ============================================================================
+
+   对每条结论，"证明什么/不证明什么"写在对应定理的 docstring 里。
+   判定只用四档：反模型成立 = 该假设对该定理必要（不冗余）；
+   反模型不成立（删假设定理仍真）= 该假设对该定理冗余（也是真结果）。 -/
+
+/-! #### 必要性测试 1：素基底 {2,3,5,7}
+
+反模型 altBase = (2,3,5,9)（9 非素数；WeavingBase 只要求正性，
+故它是合法模型）。结果：42 与恒等式 e₁²−e₃ = p₁p₂p₄ 同时失效。
+结论：素基底取值对 42-定理**必要**（不冗余）。 -/
+
+def altBase : CSQIT_W1.MinimalCost.WeavingBase :=
+  ⟨2, 3, 5, 9, by norm_num, by norm_num, by norm_num, by norm_num⟩
+
+theorem altBase_e1_eq_19 :
+    CSQIT_W1.MinimalCost.WeavingBase.e1 altBase = 19 := by
+  simp [CSQIT_W1.MinimalCost.WeavingBase.e1, altBase]
+
+theorem altBase_e3_eq_309 :
+    CSQIT_W1.MinimalCost.WeavingBase.e3 altBase = 309 := by
+  simp [CSQIT_W1.MinimalCost.WeavingBase.e3, altBase]
+
+/-- **反模型 1a**：42 在基底 (2,3,5,9) 上失效（19²−309 = 52 ≠ 42）。
+    证明的是：forty_two_unique_of_base 的结论依赖基底取值。
+    不证明的是：基底必须是前四个素数。 -/
+theorem identity_42_fails_on_altBase :
+    (CSQIT_W1.MinimalCost.WeavingBase.e1 altBase) ^ 2 -
+      CSQIT_W1.MinimalCost.WeavingBase.e3 altBase ≠ 42 := by
+  rw [altBase_e1_eq_19, altBase_e3_eq_309]
+  norm_num
+
+/-- **反模型 1b**：恒等式 e₁²−e₃ = p₁p₂p₄ 本身在 (2,3,5,9) 上失效
+    （52 ≠ 2·3·9 = 54）。证明的是：该"恒等式"不是对一切基底成立的
+    代数律，而是 {2,3,5,7} 上的数值事实（QuantumCorrection 的定理
+    陈述域是 mkBase 一点，本反模型说明为什么不能推广）。
+    不证明的是：不存在其他基底使类似关系成立。 -/
+theorem identity_p1p2p4_fails_on_altBase :
+    (CSQIT_W1.MinimalCost.WeavingBase.e1 altBase) ^ 2 -
+      CSQIT_W1.MinimalCost.WeavingBase.e3 altBase ≠
+      altBase.p1 * altBase.p2 * altBase.p4 := by
+  rw [altBase_e1_eq_19, altBase_e3_eq_309]
+  have h54 : altBase.p1 * altBase.p2 * altBase.p4 = 54 := by
+    simp [altBase]
+  rw [h54]
+  norm_num
+
+/-! #### 必要性测试 2：lcm 闭包规则中的 "/2"
+
+反模型：规则换为 "/3"。结果：闭包值 280 ≠ 420。
+另附**部分冗余发现**：基底中 A4_order = 12 对闭包值冗余
+（lcm(60,168) = lcm(12,60,168) = 840）。 -/
+
+/-- "/3" 规则的参数化闭包。 -/
+def paramClosureDiv3 (g4 g5 g7 : ℕ) : ℕ := Nat.lcm (Nat.lcm g4 g5) g7 / 3
+
+/-- **反模型 2a**：换 "/3" 后闭包值 280 ≠ 420。
+    证明的是：totalClosure = 420 依赖 "/2" 规则选择（规则不冗余）。
+    不证明的是："/2" 正确或唯一合理。 -/
+theorem div3_rule_gives_280_not_420 :
+    paramClosureDiv3 12 60 168 = 280 ∧
+    paramClosureDiv3 12 60 168 ≠ CSQIT_W1.Foundation.totalClosure := by
+  constructor
+  · unfold paramClosureDiv3
+    decide
+  · rw [CSQIT_W1.Foundation.totalClosure_eq_420]
+    unfold paramClosureDiv3
+    decide
+
+/-- **反模型 2b（部分冗余，真结果）**：对闭包值而言基底元素 12 冗余——
+    lcm(12,60,168) = lcm(60,168)（12 的素因子 2²·3 被 60 与 168 支配）。
+    证明的是："三群阶"叙事中 A4_order 对 420/840 的取值无贡献。
+    不证明的是：12 在框架其他处（如 omega 分母叙事、物理映射）冗余。 -/
+theorem lcm_redundancy_of_12 :
+    Nat.lcm (Nat.lcm 12 60) 168 = Nat.lcm 60 168 := by
+  decide
+
+/-! #### 必要性测试 3：群阶取值与 Ω-和定理的联动
+
+PhysicalConnect.cosmic_sum_eq_one：omega_b + omega_DM + omega_Lambda = 1。
+分母 = totalClosure = 420，分子字面和 20 + 111 + 289 = 420。
+反模型：群阶 (13,60,168) → 闭包值 5460 → Ω-和 = 420/5460 ≠ 1。 -/
+
+/-- Ω-和的参数化：分母为自由闭包值 N。 -/
+def altOmegaSum (N : ℕ) : ℚ := 20 / N + 111 / N + 289 / N
+
+/-- **反模型 3**：Ω-和为 1 在反模型群阶上失效（420/5460 = 1/13 ≠ 1）。
+    证明的是：cosmic_sum_eq_one 不是守恒原理的推论，而是数值巧合
+    （分子字面和恰等于闭包值）；它依赖群阶取值。
+    不证明的是：群阶必须取 12/60/168；也不证明任何真实宇宙学约束。 -/
+theorem omega_sum_fails_on_alt_orders :
+    altOmegaSum 5460 ≠ 1 := by
+  unfold altOmegaSum
+  norm_num
+
 end IndependenceCheck
