@@ -592,4 +592,237 @@ theorem canonicalClosure_minimal_basis :
   ⟨canonicalClosureSystem_eval_eq_420, drop12_eval_eq_420,
    drop60_eval_ne_420, drop168_eval_ne_420⟩
 
+/-! ============================================================================
+   第四轮任务 A：基底分类——使 e₁²−e₃ = p₁p₂p₄ 成立的基底（2026-11-04）
+   ============================================================================
+
+   背景（第三轮确证）：{2,3,5,7} 上 e₁²−e₃ = 17²−247 = 42 = 2·3·7，
+   但换基底 (2,3,5,9) 得 52 ≠ 54，故这不是代数恒等式。本节把它升级为
+   **分类定理**：在有序四元正基底上，谓词 SatisfiesQ 何时成立。
+
+   证明什么：① 通用代数刻画（SatisfiesQ ↔ 二次方程，真证明，ring）；
+   ② 根界不等式 a ≤ |K|+|M|（真证明，非枚举）；
+   ③ [1,12]⁴ 范围内的**完整**解集（decide 只用于该有限可判定命题，
+   范围在定理名与陈述中写明）。
+   不证明什么：基底选择本身有来源（基底仍是定义选择）；全局解集有限
+   ——存在范围外解（已举证实例 sols_outside_range），故"超过阈值无解"
+   的全局宣称不成立，本节只给"固定 (b,c,d) 时 a 的根界"这一真命题。 -/
+
+/-- **四元有序正基底上的分类谓词**：e₁²−e₃ = p₁·p₂·p₄（ℕ 截断减法）。
+    对正元素它忠实地编码 ℤ 等式 e₁² = e₃ + p₁p₂p₄（见 satisfiesQ_iff_nat_add）。 -/
+def SatisfiesQ (a b c d : ℕ) : Prop :=
+  (a + b + c + d) ^ 2 - (a * b * c + a * b * d + a * c * d + b * c * d) = a * b * d
+
+/-- 正元素下 ℕ 截断减法无损：SatisfiesQ ↔ e₁² = e₃ + p₁p₂p₄（ℕ 加法等式）。 -/
+theorem satisfiesQ_iff_nat_add (a b c d : ℕ) (h : 0 < a * b * d) :
+    SatisfiesQ a b c d ↔
+      (a + b + c + d) ^ 2 = a * b * c + a * b * d + a * c * d + b * c * d + a * b * d := by
+  constructor
+  · intro hEq; unfold SatisfiesQ at hEq; omega
+  · intro hEq; unfold SatisfiesQ; omega
+
+/-- SatisfiesQ 的可判定实例（供枚举过滤使用）。 -/
+instance instDecidableSatisfiesQ (a b c d : ℕ) : Decidable (SatisfiesQ a b c d) :=
+  inferInstanceAs (Decidable
+    ((a + b + c + d) ^ 2 - (a * b * c + a * b * d + a * c * d + b * c * d) = a * b * d))
+
+/-- ℕ 层二次刻画（全项非负，避免减法）：
+    e₁² = e₃ + p₁p₂p₄ ↔ a² + (b+c+d)² + 2(b+c+d)a = (bc+2bd+cd)a + bcd。
+    纯 ring 恒等式（ℕ 交换半环上双向成立）。 -/
+theorem nat_quad_char (a b c d : ℕ) :
+    (a + b + c + d) ^ 2 = a * b * c + 2 * (a * b * d) + a * c * d + b * c * d ↔
+    a * a + (b + c + d) ^ 2 + 2 * (b + c + d) * a = (b * c + 2 * (b * d) + c * d) * a + b * c * d := by
+  constructor
+  · intro h
+    have key : a*b*c + 2*(a*b*d) + a*c*d + b*c*d
+        = (b*c + 2*(b*d) + c*d)*a + b*c*d := by ring
+    have expand : (a + b + c + d) ^ 2 = a*a + (b + c + d) ^ 2 + 2*(b + c + d)*a := by ring
+    rw [← key, ← expand]
+    exact h
+  · intro h
+    have key : a*b*c + 2*(a*b*d) + a*c*d + b*c*d
+        = (b*c + 2*(b*d) + c*d)*a + b*c*d := by ring
+    have expand : (a + b + c + d) ^ 2 = a*a + (b + c + d) ^ 2 + 2*(b + c + d)*a := by ring
+    rw [expand, key]
+    exact h
+
+/-! #### ℤ 层：二次方程刻画与韦达结构
+
+固定 (b,c,d)，方程是 a 的首一二次式 a² − K·a + M = 0：
+  K(b,c,d) = bc + 2bd + cd − 2b − 2c − 2d（两根之和）
+  M(b,c,d) = (b+c+d)² − bcd（两根之积）
+这给出两条**真证明**（非枚举）的通用结论：解的韦达配对与根界。 -/
+
+/-- 二次方程的 a-系数（两根之和）：K = bc + 2bd + cd − 2(b+c+d)。 -/
+def K4 (b c d : ℤ) : ℤ := b*c + 2*(b*d) + c*d - 2*(b + c + d)
+
+/-- 二次方程的常数项（两根之积）：M = (b+c+d)² − bcd。 -/
+def M4 (b c d : ℤ) : ℤ := (b + c + d) ^ 2 - b*c*d
+
+/-- **通用代数刻画（真证明，ring）**：对任意整数（无需正性），
+    e₁² = e₃ + abd ↔ a² + M(b,c,d) = K(b,c,d)·a。 -/
+theorem quad_char_int (a b c d : ℤ) :
+    (a + b + c + d) ^ 2 = a*b*c + 2*(a*b*d) + a*c*d + b*c*d ↔
+    a*a + M4 b c d = K4 b c d * a := by
+  constructor
+  · intro h
+    unfold M4 K4
+    linear_combination h
+  · intro h
+    unfold M4 K4 at h
+    linear_combination h
+
+/-- **韦达配对（真证明）**：若 a 是根，则 a′ = K(b,c,d) − a 也是根。
+    这说明固定 (b,c,d) 时解成对出现，是范围外仍有解的结构原因。 -/
+theorem vieta_partner (a b c d : ℤ) (h : a*a + M4 b c d = K4 b c d * a) :
+    (K4 b c d - a)*(K4 b c d - a) + M4 b c d = K4 b c d * (K4 b c d - a) := by
+  unfold M4 K4 at h ⊢
+  linear_combination h
+
+/-- **根界不等式（真证明，非枚举）**：正元素下，
+    满足二次刻画的 a 必有 a ≤ |K(b,c,d)| + |M(b,c,d)|。
+    证明：a(a−K) = −M；若 a > K 则 a−K ≥ 1，故 −M ≥ a；否则 a ≤ K ≤ |K|。
+    证明的是：固定 (b,c,d) 后 a 只能取有限多个值。
+    不证明的是：全局解集有限——(b,c,d) 无界时根界随之无界。 -/
+theorem a_le_abs_K_plus_abs_M {a b c d : ℤ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
+    (hd : 0 < d) (h : a*a + M4 b c d = K4 b c d * a) :
+    a ≤ |K4 b c d| + |M4 b c d| := by
+  unfold M4 K4 at h ⊢
+  have h2 : a * (a - (b*c + 2*(b*d) + c*d - 2*(b+c+d))) = -((b+c+d) ^ 2 - b*c*d) := by
+    linear_combination h
+  by_cases hK : a ≤ b*c + 2*(b*d) + c*d - 2*(b+c+d)
+  · calc a ≤ b*c + 2*(b*d) + c*d - 2*(b+c+d) := hK
+      _ ≤ |b*c + 2*(b*d) + c*d - 2*(b+c+d)| := le_abs_self _
+      _ ≤ |b*c + 2*(b*d) + c*d - 2*(b+c+d)| + |(b+c+d) ^ 2 - b*c*d| :=
+        by linarith [abs_nonneg ((b+c+d) ^ 2 - b*c*d)]
+  · have h1 : 1 ≤ a - (b*c + 2*(b*d) + c*d - 2*(b+c+d)) := by omega
+    have hp : 0 ≤ a * (a - (b*c + 2*(b*d) + c*d - 2*(b+c+d)) - 1) :=
+      mul_nonneg (le_of_lt ha) (by linarith)
+    have hexpand : a * (a - (b*c + 2*(b*d) + c*d - 2*(b+c+d)) - 1)
+        = a * (a - (b*c + 2*(b*d) + c*d - 2*(b+c+d))) - a := by ring
+    have hM : a ≤ -((b+c+d) ^ 2 - b*c*d) := by linarith
+    calc a ≤ -((b+c+d) ^ 2 - b*c*d) := hM
+      _ ≤ |(b+c+d) ^ 2 - b*c*d| := by
+            rw [← abs_neg ((b+c+d) ^ 2 - b*c*d)]; exact le_abs_self _
+      _ ≤ |b*c + 2*(b*d) + c*d - 2*(b+c+d)| + |(b+c+d) ^ 2 - b*c*d| :=
+        by linarith [abs_nonneg (b*c + 2*(b*d) + c*d - 2*(b+c+d))]
+
+/-! #### 有限范围真枚举：[1,12]⁴ 内的完整解集
+
+`solsUpTo N` 是可计算定义：四重枚举 1..N，过滤 SatisfiesQ。
+范围在定理名中写明（N = 12，即 [1,12]⁴）。decide 只用于比较
+"计算出的枚举列表 = 字面量列表"这一**有限可判定命题**，
+不掩盖任何通用缺口——通用缺口由上面的 quad_char_int /
+a_le_abs_K_plus_abs_M 的真证明承担。 -/
+
+/-- 枚举 [1,N]⁴ 内所有满足 SatisfiesQ 的有序四元组（可计算定义）。 -/
+def solsUpTo (N : ℕ) : List (ℕ × ℕ × ℕ × ℕ) :=
+  (List.range N).flatMap fun a =>
+    (List.range N).flatMap fun b =>
+      (List.range N).flatMap fun c =>
+        (List.range N).filterMap fun d =>
+          if SatisfiesQ (a + 1) (b + 1) (c + 1) (d + 1) then
+            some (a + 1, b + 1, c + 1, d + 1)
+          else none
+
+/-- **完整解集定理（范围 [1,12]⁴）**：范围内恰有 36 个解，
+    构成 7 个多重集族，每族 = 第 3 位固定 + 剩余三元在 (p₁,p₂,p₄) 位的全部相异排列：
+    · {1,3,11,12}：p₃=3，{1,11,12} 的排列（6 解）
+    · {2,3,5,7}：p₃=5，{2,3,7} 的排列（6 解）——含原基底 (2,3,5,7)
+    · {2,3,5,10}：p₃=5，{2,3,10} 的排列（6 解）
+    · {2,3,6,7}：p₃=7，{2,3,6} 的排列（6 解）
+    · {2,3,7,12}：p₃=12，{2,3,7} 的排列（6 解）
+    · {1,2,9,9}：p₃=1，{2,9,9} 的排列（3 解，9 重复）
+    · {2,4,4,6}：p₃=6，{2,4,4} 的排列（3 解，4 重复）
+    **结论如实**：{2,3,5,7} 在 [1,12]⁴ 内**不唯一**——还有 6 个族。
+    证明的是：该数值关系在范围内的全部成立点。不证明的是：基底选择有来源。 -/
+theorem solsUpTo_12_eq :
+    solsUpTo 12 =
+      [(1, 11, 3, 12), (1, 12, 3, 11), (2, 3, 5, 7), (2, 3, 5, 10), (2, 3, 7, 6),
+       (2, 3, 12, 7), (2, 4, 6, 4), (2, 6, 7, 3), (2, 7, 5, 3), (2, 7, 12, 3),
+       (2, 9, 1, 9), (2, 10, 5, 3), (3, 2, 5, 7), (3, 2, 5, 10), (3, 2, 7, 6),
+       (3, 2, 12, 7), (3, 6, 7, 2), (3, 7, 5, 2), (3, 7, 12, 2), (3, 10, 5, 2),
+       (4, 2, 6, 4), (4, 4, 6, 2), (6, 2, 7, 3), (6, 3, 7, 2), (7, 2, 5, 3),
+       (7, 2, 12, 3), (7, 3, 5, 2), (7, 3, 12, 2), (9, 2, 1, 9), (9, 9, 1, 2),
+       (10, 2, 5, 3), (10, 3, 5, 2), (11, 1, 3, 12), (11, 12, 3, 1),
+       (12, 1, 3, 11), (12, 11, 3, 1)] := by
+  set_option maxRecDepth 10000 in
+  set_option maxHeartbeats 4000000 in
+  decide
+
+/-! #### 桥接与族验证 -/
+
+/-- **谓词 ↔ 二次刻画（ℕ 层桥接，正元素）**：把 SatisfiesQ 接到
+    nat_quad_char 的二次形式。证明的是：枚举的对象与韦达分析的
+    对象是同一谓词。不证明的是：任何数值结论。 -/
+theorem satisfiesQ_iff_quad (a b c d : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) :
+    SatisfiesQ a b c d ↔
+      a * a + (b + c + d) ^ 2 + 2 * (b + c + d) * a
+        = (b * c + 2 * (b * d) + c * d) * a + b * c * d := by
+  have h2 : (a + b + c + d) ^ 2 = a * b * c + 2 * (a * b * d) + a * c * d + b * c * d ↔
+            (a + b + c + d) ^ 2
+              = a * b * c + a * b * d + a * c * d + b * c * d + a * b * d := by
+    constructor <;> intro hEq <;> omega
+  rw [satisfiesQ_iff_nat_add a b c d (Nat.mul_pos (Nat.mul_pos ha hb) hd), ← h2, nat_quad_char]
+
+/-- 族代表点验证（7 族各一，norm_num；全部已含于 solsUpTo_12_eq 的列表）：
+    原基底 (2,3,5,7) = MinimalCost.mkBase 的编码也在其中（差值 = 42 = p₁p₂p₄）。 -/
+theorem sat_family_2_3_5_7 : SatisfiesQ 2 3 5 7 := by unfold SatisfiesQ; norm_num
+theorem sat_family_2_3_5_10 : SatisfiesQ 2 3 5 10 := by unfold SatisfiesQ; norm_num
+theorem sat_family_2_3_7_6 : SatisfiesQ 2 3 7 6 := by unfold SatisfiesQ; norm_num
+theorem sat_family_2_3_12_7 : SatisfiesQ 2 3 12 7 := by unfold SatisfiesQ; norm_num
+theorem sat_family_1_3_11_12 : SatisfiesQ 1 11 3 12 := by unfold SatisfiesQ; norm_num
+theorem sat_family_2_9_1_9 : SatisfiesQ 2 9 1 9 := by unfold SatisfiesQ; norm_num
+theorem sat_family_2_4_6_4 : SatisfiesQ 2 4 6 4 := by unfold SatisfiesQ; norm_num
+
+/-- **范围外解实例（如实列出，证明全局解集不有限）**：
+    (17,2,7,3)、(60,3,5,7)、(42,2,5,7) 均满足 SatisfiesQ，
+    各分量超出 [1,12]。它们分别是范围内解 (6,2,7,3)、(2,3,5,7)、(3,2,5,7)
+    的韦达配对根（vieta_partner 的具体体现）。
+    证明的是：范围外仍有解（"阈值之外无解"不成立）。
+    不证明的是：解集的完整范围外分类（未做，超出本轮范围）。 -/
+theorem sols_outside_range_17_2_7_3 : SatisfiesQ 17 2 7 3 := by unfold SatisfiesQ; norm_num
+theorem sols_outside_range_60_3_5_7 : SatisfiesQ 60 3 5 7 := by unfold SatisfiesQ; norm_num
+theorem sols_outside_range_42_2_5_7 : SatisfiesQ 42 2 5 7 := by unfold SatisfiesQ; norm_num
+
+/-! #### 顺带查证（第三轮遗留）：别的三元乘积
+
+若不指定乘积必须是 p₁p₂p₄，而允许 e₁²−e₃ 等于**任意**三元乘积
+（p₁p₂p₃ / p₁p₂p₄ / p₁p₃p₄ / p₂p₃p₄ 之一），解集更大。
+只在有限范围内做（[1,12]⁴），给出计数定理；完整列表未列出（如实说明）。 -/
+
+/-- 弱化谓词：e₁²−e₃ 等于四个三元乘积之一。 -/
+def SatisfiesAnyQ (a b c d : ℕ) : Prop :=
+  (a + b + c + d) ^ 2 - (a * b * c + a * b * d + a * c * d + b * c * d) = a * b * c ∨
+  (a + b + c + d) ^ 2 - (a * b * c + a * b * d + a * c * d + b * c * d) = a * b * d ∨
+  (a + b + c + d) ^ 2 - (a * b * c + a * b * d + a * c * d + b * c * d) = a * c * d ∨
+  (a + b + c + d) ^ 2 - (a * b * c + a * b * d + a * c * d + b * c * d) = b * c * d
+
+/-- SatisfiesAnyQ 的可判定实例（供枚举过滤使用）。 -/
+instance instDecidableSatisfiesAnyQ (a b c d : ℕ) : Decidable (SatisfiesAnyQ a b c d) :=
+  inferInstanceAs (Decidable
+    ((a + b + c + d) ^ 2 - (a * b * c + a * b * d + a * c * d + b * c * d) = a * b * c ∨
+     (a + b + c + d) ^ 2 - (a * b * c + a * b * d + a * c * d + b * c * d) = a * b * d ∨
+     (a + b + c + d) ^ 2 - (a * b * c + a * b * d + a * c * d + b * c * d) = a * c * d ∨
+     (a + b + c + d) ^ 2 - (a * b * c + a * b * d + a * c * d + b * c * d) = b * c * d))
+
+/-- 枚举 [1,N]⁴ 内所有满足 SatisfiesAnyQ 的有序四元组（可计算定义）。 -/
+def solsAnyUpTo (N : ℕ) : List (ℕ × ℕ × ℕ × ℕ) :=
+  (List.range N).flatMap fun a =>
+    (List.range N).flatMap fun b =>
+      (List.range N).flatMap fun c =>
+        (List.range N).filterMap fun d =>
+          if SatisfiesAnyQ (a + 1) (b + 1) (c + 1) (d + 1) then
+            some (a + 1, b + 1, c + 1, d + 1)
+          else none
+
+/-- **弱化谓词计数（范围 [1,12]⁴）**：144 个有序解。
+    证明的是：范围内该弱关系的成立点总数。
+    不证明的是：完整列表与族结构（未做——如实说明，非"做不出"层级缺口，
+    属本轮范围的取舍）。 -/
+theorem solsAnyUpTo_12_count : (solsAnyUpTo 12).length = 144 := by
+  set_option maxRecDepth 10000 in
+  set_option maxHeartbeats 4000000 in
+  decide
+
 end IndependenceCheck
