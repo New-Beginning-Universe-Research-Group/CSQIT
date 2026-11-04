@@ -62,5 +62,57 @@
 ## §3 语义妥协清单（集中登记）
 
 - 第一轮与第二轮均**零新增妥协**：未修改任何现有定义与定理陈述。第二轮的改动仅为：新增桥接定理（§1.5）、新增 docstring 澄清（PhysicalConnect omega_Lambda）、新增平行参数化模型与独立性定理（§2.1）、WeaverPopulation 新增一行 import（§1.5 代价登记）。
+- **第三轮（2026-11-04）亦零新增妥协**：改动仅为 IndependenceCheck.lean 的新增小节（任务 A/B/C/D）、新增 DETERMINACY.md、新增一行 import `CSQIT_W1.MinimalCost`。现有定义与定理陈述零改动；零新增 axiom、零 sorry。GenerationBridge:1427 的唯一真 sorry 未触碰。
 - 存量：ObserverLayering 修复（14 号任务）期间的妥协条目以 14 号修复记录为准；GenerationBridge/TheoryFoundations 未修复，其残缺状态本身就是边界（见文件头）。
 - IndependenceCheck.lean 为纯新增检验文件，不含于 lakefile roots，不影响构建。
+
+## §4 第三轮：决定性图谱与必要性测试（2026-11-04）
+
+### §4.1 字段核实（任务 A 第 1 项——本轮最重要的一条）
+
+**核实结论：`closure` / 桥接值不出现在 CompilerAxiom 五字段里。**
+五字段（compose/assoc/input/compose_input/input_nodup）的类型与陈述
+不含任何数值常数，也不引用 Foundation 的 totalClosure /
+observerBridge / inverseFineStructure / p1–p4。形式化核实：存在两个
+模型五字段逐字相同（rfl）而承载值不同——若值是字段的函数，这不可能。
+自由参数论证（§2、§2.1）的前提成立。
+
+### §4.2 强独立性陈述（任务 A 第 2 项——取代 §2.1 合取式的强形式）
+
+新机制（IndependenceCheck 第三轮任务 A 节）：
+`FieldValueModel V := Σ _ : CompilerAxiom ℕ ℕ, V` + 通用引理
+**`no_determiner`**：若模型族内字段相同而值不同，则不存在
+f : CompilerAxiom ℕ ℕ → V 使 f(字段)=值对族内每个模型成立。
+这是「该值不是五字段的任何函数」的精确 Lean 形式，严格强于 §2.1
+的合取式（合取式只给两值不同；本形式排除一切同字段决定函数）。
+实例化定理：closure_not_determined_by_fields、
+order12/60/168_not_determined_by_fields、
+bridge_not_determined_by_fields、alpha_inv_not_determined_by_fields、
+level64_not_determined_by_fields、hubble_not_determined_by_fields。
+
+### §4.3 决定性图谱（任务 B）
+
+14 个量逐一定档（Forced/Free/External，一量一档）+ 每档配定理，
+见 [DETERMINACY.md](DETERMINACY.md)。新增 Forced 档唯一性定理 7 条、
+External 档定理 1 条。**未形式化登记**：Ω_Λ 的物理诠释（"289/420
+即暗能量密度占比"）不进档位；α⁻¹ 编码值定 Free 档
+（公式与基底均为定义选择），其物理对应以 CODATA 定理前提出现
+（External 证据类型 (b)）。
+
+### §4.4 必要性测试（任务 C——证否边界）
+
+| 假设 | 反模型 | 结果 | 证明什么 / 不证明什么 |
+|---|---|---|---|
+| 素基底 {2,3,5,7} | altBase = (2,3,5,9)（WeavingBase 只要求正性，合法） | 42 失效（52≠42）且恒等式 e₁²−e₃=p₁p₂p₄ 失效（52≠54） | 证明：42-定理与"恒等式"依赖基底取值（后者是 {2,3,5,7} 上的数值事实，非一般代数律）。不证明：基底必须是前四素数 |
+| lcm 闭包规则 "/2" | 规则换 "/3" | 280 ≠ 420 | 证明：420 依赖 "/2" 选择（不冗余）。不证明："/2" 正确或唯一合理 |
+| （部分冗余，真结果）基底元素 12 | 从闭包基中去掉 12 | 值不变：lcm(60,168) = lcm(12,60,168) = 840 | 证明：A4_order 对 420/840 取值无贡献。不证明：12 在框架其他处冗余 |
+| 群阶取值（联动 Ω-和） | 群阶 (13,60,168) → 闭包值 5460 | Ω-和 = 420/5460 = 1/13 ≠ 1 | 证明：cosmic_sum_eq_one 是数值巧合（20+111+289=420），非守恒原理推论。不证明：群阶必须取 12/60/168 |
+
+### §4.5 通用结构层（任务 D）
+
+`ClosureSystem`（basis : List ℕ, divisor : ℕ, 正性）+ `eval`：
+物理无关的闭包抽象。通用引理：eval_determined（定义层面唯一性，rfl）、
+eval_cons（头部一致性，rfl）。具体判定：eval_anti_mono_concrete
+（除数单调，**一般形式未证明——如实登记，不虚报**）；
+最小基四条判定 + 打包定理 canonicalClosure_minimal_basis：
+{60,168} 是 420 的最小子基（去 12 值不变，去 60/168 值变）。

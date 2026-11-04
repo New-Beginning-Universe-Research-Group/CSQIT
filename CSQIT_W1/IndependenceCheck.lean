@@ -517,4 +517,79 @@ theorem omega_sum_fails_on_alt_orders :
   unfold altOmegaSum
   norm_num
 
+/-! ============================================================================
+   第三轮任务 D：通用闭包结构层（物理无关，2026-11-04）
+   ============================================================================
+
+   把 lcm 闭包抽象为不依赖任何物理对象的一般结构，
+   使 42/105 之外的结论也有独立于叙事的落点。
+   作用域：任何"基底列表 + 正除数"的闭包系统。 -/
+
+/-- **ClosureSystem**：与物理无关的闭包结构——任意基底列表 + 正除数。
+    Foundation.totalClosure 与 MinimalCost.closure_N 都是
+    basis = [12,60,168]、divisor = 2 的实例。 -/
+structure ClosureSystem where
+  basis : List ℕ
+  divisor : ℕ
+  divisor_pos : 0 < divisor
+
+/-- 闭包值：基底元素 lcm 除以除数。 -/
+def ClosureSystem.eval (cs : ClosureSystem) : ℕ :=
+  cs.basis.foldr Nat.lcm 1 / cs.divisor
+
+/-- **通用唯一性**：eval 由 (basis, divisor) 逐字决定——
+    相同输入给出相同值，与物理诠释无关（定义层面）。 -/
+theorem ClosureSystem.eval_determined (cs : ClosureSystem) :
+    cs.eval = cs.basis.foldr Nat.lcm 1 / cs.divisor := rfl
+
+/-- **通用代数律（头部一致性）**：向基底添加元素 = 对该元素取 lcm。
+    这是闭包系统"并入新约束"的核心律（rfl）。 -/
+theorem ClosureSystem.eval_cons (cs : ClosureSystem) (x : ℕ) :
+    (⟨x :: cs.basis, cs.divisor, cs.divisor_pos⟩ : ClosureSystem).eval
+      = Nat.lcm x (cs.basis.foldr Nat.lcm 1) / cs.divisor := rfl
+
+/-- **参数单调性（除数方向，具体判定式）**：同一基底下，
+    除数按整除变大时值按整除变小（840/6 = 140 ∣ 840/2 = 420）。
+    限定：此处只给出可判定实例；一般形式（∀ d₁ ∣ d₂ ∣ L, L/d₂ ∣ L/d₁）
+    本轮未给出证明，不虚报。 -/
+theorem ClosureSystem.eval_anti_mono_concrete :
+    ([12, 60, 168].foldr Nat.lcm 1) / 6 ∣ ([12, 60, 168].foldr Nat.lcm 1) / 2 := by
+  decide
+
+/-- **最小基（具体判定）**：canonical 系统（basis=[12,60,168], /2）
+    的最小基为 {60,168}：去 12 值不变（冗余），去 60 或去 168 值变。
+    四条定理均为 decide 可判定实例，与物理叙事无关。 -/
+def canonicalClosureSystem : ClosureSystem := ⟨[12, 60, 168], 2, by norm_num⟩
+
+theorem canonicalClosureSystem_eval_eq_420 :
+    canonicalClosureSystem.eval = 420 := by
+  show [12, 60, 168].foldr Nat.lcm 1 / 2 = 420
+  decide
+
+theorem drop12_eval_eq_420 :
+    (⟨[60, 168], 2, by norm_num⟩ : ClosureSystem).eval = 420 := by
+  show [60, 168].foldr Nat.lcm 1 / 2 = 420
+  decide
+
+theorem drop60_eval_ne_420 :
+    (⟨[12, 168], 2, by norm_num⟩ : ClosureSystem).eval ≠ 420 := by
+  show [12, 168].foldr Nat.lcm 1 / 2 ≠ 420
+  decide
+
+theorem drop168_eval_ne_420 :
+    (⟨[12, 60], 2, by norm_num⟩ : ClosureSystem).eval ≠ 420 := by
+  show [12, 60].foldr Nat.lcm 1 / 2 ≠ 420
+  decide
+
+/-- 最小基结论的打包陈述：{60,168} 是该闭包值的基底中
+    "去掉任一元素都改变值"的最小（按包含意义）子基。
+    证明：四条具体判定直接复合。 -/
+theorem canonicalClosure_minimal_basis :
+    canonicalClosureSystem.eval = 420 ∧
+    (⟨[60, 168], 2, by norm_num⟩ : ClosureSystem).eval = 420 ∧
+    (⟨[12, 168], 2, by norm_num⟩ : ClosureSystem).eval ≠ 420 ∧
+    (⟨[12, 60], 2, by norm_num⟩ : ClosureSystem).eval ≠ 420 :=
+  ⟨canonicalClosureSystem_eval_eq_420, drop12_eval_eq_420,
+   drop60_eval_ne_420, drop168_eval_ne_420⟩
+
 end IndependenceCheck

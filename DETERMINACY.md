@@ -74,3 +74,20 @@ totalClosure / observerBridge / inverseFineStructure / p1–p4
 - 不证明 "/2" 是正确规则（只证 420 依赖它）。
 - 不证明任何量的物理取值正确（W2/W3 层，需经验输入）。
 - 不把 Ω_Λ/H₀ 的物理诠释当作已形式化结论。
+
+## 通用结构层（任务 D）
+
+`ClosureSystem`（basis : List ℕ, divisor : ℕ, 正性）+ `eval`
+（IndependenceCheck 第三轮任务 D 节）：物理无关的闭包抽象。
+Foundation.totalClosure 与 MinimalCost.closure_N 都是
+basis=[12,60,168]、divisor=2 的实例。
+
+- 通用引理：`ClosureSystem.eval_determined`（定义层面唯一性，rfl）、
+  `ClosureSystem.eval_cons`（头部一致性 = 并入新约束取 lcm，rfl）。
+- 参数单调性：`ClosureSystem.eval_anti_mono_concrete`
+  （840/6 = 140 ∣ 840/2 = 420）。**一般形式
+  （∀ d₁ ∣ d₂ ∣ L, L/d₂ ∣ L/d₁）未证明，如实登记，不虚报。**
+- 最小基：`canonicalClosure_minimal_basis`——{60,168} 是 420 的
+  最小子基（去 12 值不变＝冗余；去 60 或去 168 值变）。
+  该结论与物理叙事无关，纯由 decide 可判定实例构成。
+
