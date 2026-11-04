@@ -63,6 +63,7 @@
 
 - 第一轮与第二轮均**零新增妥协**：未修改任何现有定义与定理陈述。第二轮的改动仅为：新增桥接定理（§1.5）、新增 docstring 澄清（PhysicalConnect omega_Lambda）、新增平行参数化模型与独立性定理（§2.1）、WeaverPopulation 新增一行 import（§1.5 代价登记）。
 - **第三轮（2026-11-04）亦零新增妥协**：改动仅为 IndependenceCheck.lean 的新增小节（任务 A/B/C/D）、新增 DETERMINACY.md、新增一行 import `CSQIT_W1.MinimalCost`。现有定义与定理陈述零改动；零新增 axiom、零 sorry。GenerationBridge:1427 的唯一真 sorry 未触碰。
+- **第四轮（2026-11-04）亦零新增妥协**：改动仅为 IndependenceCheck.lean 的第四轮任务 A/B/C/D 新增小节、BOUNDARIES.md/DETERMINACY.md 的第四轮条目。现有定义与定理陈述零改动；零新增 axiom、零 sorry。GB 的唯一真 sorry（:1427）未触碰；GB 本轮完全未碰。
 - 存量：ObserverLayering 修复（14 号任务）期间的妥协条目以 14 号修复记录为准；GenerationBridge/TheoryFoundations 未修复，其残缺状态本身就是边界（见文件头）。
 - IndependenceCheck.lean 为纯新增检验文件，不含于 lakefile roots，不影响构建。
 
@@ -116,3 +117,87 @@ eval_cons（头部一致性，rfl）。具体判定：eval_anti_mono_concrete
 （除数单调，**一般形式未证明——如实登记，不虚报**）；
 最小基四条判定 + 打包定理 canonicalClosure_minimal_basis：
 {60,168} 是 420 的最小子基（去 12 值不变，去 60/168 值变）。
+
+**第四轮更新**：上述"一般形式未证明"的欠账已闭合，见 §5.4。
+
+---
+
+## §5 第四轮：把数值巧合变成可检验陈述（2026-11-04）
+
+四条任务全部落地，零新增 axiom、零 sorry、零改动现有定理。
+新增结论集中在 IndependenceCheck.lean 第四轮小节。
+
+### §5.1 任务 A：基底分类（SatisfiesQ）
+
+谓词 `SatisfiesQ (a b c d : ℕ) : Prop := e₁² − e₃ = a·b·d`
+（e₁/e₃ 为对称多项式；四元正基底，元素不要求互异——沿用 WeavingBase 正性）。
+
+**核心发现：{2,3,5,7} 不是唯一解，全局解集不有限。**
+
+- **有限枚举（范围写明，decide 只用于有限可判定命题）**：
+  `solsUpTo 12 = 36 解`（`solsUpTo_12_eq`，逐字面量列表，decide），
+  分 7 个多重集族：
+  {1,3,11,12}、**{2,3,5,7}（原基底）**、{2,3,5,10}、{2,3,6,7}、
+  {2,3,7,12}、{1,2,9,9}、{2,4,4,6}
+  （前 5 族 c 分量为排列轴，各 6 个有序解；后 2 族有重复元素，各 3 个）。
+  每族代表点单列定理（sat_family_* 系列，norm_num）。
+- **边界证明（真证明，非枚举）**：ℤ 上二次刻画
+  `quad_char_int`：SatisfiesQ ↔ a² + M = K·a，其中
+  K = bc+2bd+cd−2(b+c+d)（两根和）、M = (b+c+d)²−bcd（两根积）。
+  ① **韦达配对** `vieta_partner`：任一解 a ↦ K−a 仍是解——
+  由此构造范围外解实例 (17,2,7,3)、(60,3,5,7)、(42,2,5,7)
+  （`sols_outside_range_*` 三条），**证得全局解集不有限**
+  （(2,3,5,7)→(2,3,5,10)→(87,3,5,10)→(87,3,5,772) 无穷链）。
+  ② **根界** `a_le_abs_K_plus_abs_M`：固定 b,c,d 时
+  a ≤ |K|+|M|（a>K 时由 −M = a(a−K) ≥ a 反证）——
+  即对固定 (b,c,d) 解 a 有限，但全体 (b,c,d) 上无全局阈值。
+- **唯一性裁定**：{2,3,5,7} 在 [1,12]⁴ 内不唯一（还有 6 个伴随族），
+  全局更不唯一（Vieta 无穷链）。如实报告，不为好看隐去。
+- **第三轮遗留顺带查证（有限范围）**：弱化谓词
+  `SatisfiesAnyQ`（e₁²−e₃ = 四个三元乘积之一）在 [1,12]⁴ 内
+  144 解（`solsAnyUpTo_12_count`，decide 计数）。
+  **完整列表与族结构未做，如实登记**（只报计数，不虚报分类）。
+- **docstring 限定**：本节证明的是"数值关系在何种基底上成立"，
+  **不证明基底选择本身有来源**（{2,3,5,7} 的选取仍是定义选择）。
+
+### §5.2 任务 B：Ω 和 = 1 的充要条件
+
+- **分子固定时等价成立**：`altOmegaSum_eq_one_iff (N) (hN : 0 < N) :
+  altOmegaSum N = 1 ↔ N = 420`，底层泛用引理
+  `frac_sum_eq_one_iff (a b c N) (hN : 0 < N) :
+  (a/N+b/N+c/N : ℚ) = 1 ↔ N = a+b+c`。
+  即：在分子 (20,111,289)（由基底与 ω 公式决定）固定的前提下，
+  "Ω-和 = 1" 与 "闭包值 = 分子和 420" 等价。
+- **跨分子族反例（如实给出）**：`omega_sum_one_with_N_ne_420`：
+  (1/3+1/3+1/3 : ℚ) = 1 且 3 ≠ 420——"和 = 1" 单独不刻画 420；
+  等价必须在分子固定（或至少分子和固定）的前提下陈述。
+- **对接锚点**：`altOmegaSum 420 = 1`（norm_num），与
+  PhysicalConnect.cosmic_sum_eq_one 的 ℚ 层相符（后者在 ℝ 上，
+  分子由 omega_b/omega_DM/omega_Lambda 定义给出 20/111/289）。
+- **定性**：等价成立但其内容是"分子和 = 420 ↔ N = 420"的具体化——
+  把第三轮"数值巧合（20+111+289=420）"升级为一条形式化的
+  可检验陈述（iff 定理），而非守恒原理推论。
+
+### §5.3 任务 C：整除单调一般形式（第三轮欠账闭合）
+
+`nat_div_div_dvd (d₁ d₂ L : ℕ) (h₁ : d₁ ∣ d₂) (h₂ : d₂ ∣ L) :
+L / d₂ ∣ L / d₁`——对一切自然数成立，**无需正性假设**
+（d₁=0 时 h₁ 强制 d₂=0、h₂ 强制 L=0，0/0=0 整除 0/0=0，退化但真）。
+证明：obtain 展开整除为乘法，`Nat.mul_div_cancel_left` 两次。
+带正性推论 `nat_div_div_dvd_corollary`（L ≠ 0 时再加
+L/d₂ ≤ L/d₁，用 Nat.div_le_div_left）。
+第三轮 eval_anti_mono_concrete docstring 中"一般形式未证明"已更新指向本定理。
+
+### §5.4 任务 D：通用层两条非平凡引理
+
+- **D1 `ClosureSystem.eval_mono_cons`（基底扩张单调）**：
+  x > 0 时 cs.eval ≤ (x::cs.basis).eval。
+  证明：fold ∣ lcm x fold（Nat.dvd_lcm_right）且 x > 0 保证
+  lcm > 0（x ∣ lcm，Nat.dvd_lcm_left + Nat.le_of_dvd）→
+  fold ≤ lcm → 除法对被除数保序（Nat.div_le_div_right）。
+  **前提如实写明：x = 0 时结论失效**（lcm 0 fold = 0 会减小闭包值）。
+- **D2 `ClosureSystem.eval_anti_mono_divisor`（除数反单调一般形式）**：
+  divisor ∣ d ∣ 基底 lcm 时 (basis, d).eval ∣ (basis, divisor).eval，
+  直接消费 nat_div_div_dvd。**前提如实写明：需 d 整除基底 lcm**
+  （不整除时结论不成立：840/9 = 93 ∤ 840/3 = 280 反例登记）。
+  具体回放 `eval_anti_mono_divisor_canonical`：840/6 = 140 ∣ 840/2 = 420。

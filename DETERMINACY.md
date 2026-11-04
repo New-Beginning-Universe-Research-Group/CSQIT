@@ -33,7 +33,7 @@ totalClosure / observerBridge / inverseFineStructure / p1–p4
 
 | 量 | 档 | 定理（Lean 名） | 证明机制 | 依赖的假设清单 |
 |---|---|---|---|---|
-| 42 = e₁²−e₃ | Forced | `IndependenceCheck.forty_two_unique_of_base`；值定理 `QuantumCorrection.e1_sq_sub_e3_eq_p1p2p4` | 唯一性：∀ 基底=(2,3,5,7) 的模型，e₁²−e₃=42 | 素基底取值（必要性：任务 C 测试 1 反模型） |
+| 42 = e₁²−e₃ | Forced | `IndependenceCheck.forty_two_unique_of_base`；值定理 `QuantumCorrection.e1_sq_sub_e3_eq_p1p2p4` | 唯一性：∀ 基底=(2,3,5,7) 的模型，e₁²−e₃=42 | 素基底取值（必要性：任务 C 测试 1 反模型）。**第四轮补充（§5.1/ IndependenceCheck solsUpTo_12_eq）**：满足 e₁²−e₃=p₁p₂p₄ 的基底 {2,3,5,7} **不唯一**（[1,12]⁴ 内 36 解 7 族，全局 Vieta 无穷链）——但本行 Forced 档证的是"给定基底 (2,3,5,7) 时值必为 42"，两者不冲突 |
 | 105 = p₂·p₃·p₄ | Forced | `IndependenceCheck.one_o_five_unique_of_base`；值定理 `ObserverLayering.alpha_level_n_eq_105` | 唯一性：同上形式 | 素基底取值 |
 | 420 = lcm(12,60,168)/2 | Forced | `IndependenceCheck.totalClosure_unique_of_orders`；值定理 `Foundation.totalClosure_eq_420` | 唯一性：∀ 群阶=(12,60,168) 的模型，paramClosure=420 | 群阶取值（Free，见其行）+ "/2" 规则（必要性：任务 C 测试 2） |
 | 840 = lcm(12,60,168) | Forced | `IndependenceCheck.eight_forty_unique_of_orders` | 唯一性 + 840 = 2·totalClosure | 群阶取值 |
@@ -82,12 +82,31 @@ totalClosure / observerBridge / inverseFineStructure / p1–p4
 Foundation.totalClosure 与 MinimalCost.closure_N 都是
 basis=[12,60,168]、divisor=2 的实例。
 
-- 通用引理：`ClosureSystem.eval_determined`（定义层面唯一性，rfl）、
+- 定义层引理：`ClosureSystem.eval_determined`（定义层面唯一性，rfl）、
   `ClosureSystem.eval_cons`（头部一致性 = 并入新约束取 lcm，rfl）。
-- 参数单调性：`ClosureSystem.eval_anti_mono_concrete`
-  （840/6 = 140 ∣ 840/2 = 420）。**一般形式
-  （∀ d₁ ∣ d₂ ∣ L, L/d₂ ∣ L/d₁）未证明，如实登记，不虚报。**
+- 除数反单调：具体判定 `ClosureSystem.eval_anti_mono_concrete`
+  （840/6 = 140 ∣ 840/2 = 420）；**一般形式已在第四轮闭合**：
+  `nat_div_div_dvd`（∀ d₁ ∣ d₂ ∣ L, L/d₂ ∣ L/d₁，无需正性假设）
+  + `ClosureSystem.eval_anti_mono_divisor`（消费前者；
+  前提如实写明：需 d 整除基底 lcm，840/9 ∤ 840/3 反例登记）。
+- 基底扩张单调（第四轮新增 D1）：`ClosureSystem.eval_mono_cons`
+  ——x > 0 时并入新元素闭包值不减；**前提 x > 0 必需**
+  （x = 0 时 lcm 0 fold = 0 反例，docstring 写明）。
 - 最小基：`canonicalClosure_minimal_basis`——{60,168} 是 420 的
   最小子基（去 12 值不变＝冗余；去 60 或去 168 值变）。
   该结论与物理叙事无关，纯由 decide 可判定实例构成。
+
+## 第四轮：Ω-和等价（任务 B，2026-11-04）
+
+把第三轮"数值巧合"升级为可检验陈述（IndependenceCheck 第四轮任务 B 节）：
+
+- **分子固定下等价**：`altOmegaSum_eq_one_iff (hN : 0 < N) :
+  altOmegaSum N = 1 ↔ N = 420`——分子 (20,111,289) 固定时，
+  "Ω-和 = 1" 与 "闭包值 = 分子和 420" 等价（底层泛用引理
+  `frac_sum_eq_one_iff`：(a/N+b/N+c/N:ℚ) = 1 ↔ N = a+b+c）。
+- **跨分子族反例（如实登记）**：`omega_sum_one_with_N_ne_420`——
+  (1/3+1/3+1/3:ℚ) = 1 且 3 ≠ 420："和 = 1" 单独不刻画 420，
+  等价必须以分子固定（或分子和固定）为前提。
+- 该 iff 的内容是分子和恒等式 20+111+289 = 420 的具体化，
+  不是守恒原理推论；分子本身仍由基底/ω 公式定义给出（Free/定义选择层）。
 
