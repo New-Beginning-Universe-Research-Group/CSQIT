@@ -892,4 +892,52 @@ theorem altOmegaSum_420_eq_one : altOmegaSum 420 = 1 := by
   unfold altOmegaSum
   norm_num
 
+/-! ============================================================================
+   第四轮任务 C：一般整除单调定理（补第三轮欠账）（2026-11-04）
+   ============================================================================
+
+   第三轮只留了可判定实例 `eval_anti_mono_concrete`。本节给出一般形式：
+   商在整除链上的反单调性。这是闭包规则（除数）单调性的地基。
+
+   边界条件（如实写明）：
+   · d₁ = 0 → d₁ ∣ d₂ 迫使 d₂ = 0 → d₂ ∣ L 迫使 L = 0 → 两商均为 0，
+     而 0 ∣ 0 成立，定理仍真；
+   · d₂ = 0（d₁ > 0）→ L = 0 → L/d₂ = 0 = L/d₁，仍真；
+   · 一般情形 d₁ > 0 且 k > 0（d₂ = d₁·k）时走真正的商计算。 -/
+
+/-- **一般整除反单调定理**：d₁ ∣ d₂ → d₂ ∣ L → L/d₂ ∣ L/d₁（ℕ 全域，含边界）。 -/
+theorem nat_div_div_dvd (d₁ d₂ L : ℕ) (h₁ : d₁ ∣ d₂) (h₂ : d₂ ∣ L) :
+    L / d₂ ∣ L / d₁ := by
+  obtain ⟨m, rfl⟩ := h₂
+  obtain ⟨k, rfl⟩ := h₁
+  rcases Nat.eq_zero_or_pos d₁ with rfl | hd₁
+  · simp
+  · rcases Nat.eq_zero_or_pos k with rfl | hk
+    · simp
+    · have hdk : 0 < d₁ * k := Nat.mul_pos hd₁ hk
+      have eL : (d₁ * k) * m / (d₁ * k) = m :=
+        Nat.mul_div_cancel_left m hdk
+      have eR : (d₁ * k) * m / d₁ = k * m := by
+        rw [Nat.mul_assoc]
+        exact Nat.mul_div_cancel_left _ hd₁
+      rw [eL, eR]
+      exact ⟨k, Nat.mul_comm k m⟩
+
+/-- 保守性推论：闭包规则下，更大的除数给出（整除意义下）更小的闭包值。
+    即 eval(除数 d) = L/d 关于 d 反单调——这是第三轮
+    eval_anti_mono_concrete 的一般化，不再限于具体数值。 -/
+theorem nat_div_div_dvd_corollary (d₁ d₂ L : ℕ) (h₁ : d₁ ∣ d₂) (h₂ : d₂ ∣ L)
+    (hL : L ≠ 0) : L / d₂ ∣ L / d₁ ∧ L / d₂ ≤ L / d₁ := by
+  obtain ⟨t, ht⟩ := h₁
+  obtain ⟨c, rfl⟩ := h₂
+  have hd2 : d₂ ≠ 0 := by
+    rintro rfl
+    exact hL (Nat.zero_mul c)
+  have hd1 : 0 < d₁ := Nat.pos_of_ne_zero (by
+    intro h0
+    rw [h0] at ht
+    exact hd2 (ht.trans (Nat.zero_mul t)))
+  have hle : d₁ ≤ d₂ := Nat.le_of_dvd (Nat.pos_of_ne_zero hd2) ⟨t, ht⟩
+  exact ⟨nat_div_div_dvd d₁ d₂ (d₂ * c) ⟨t, ht⟩ ⟨c, rfl⟩, Nat.div_le_div_left hle hd1⟩
+
 end IndependenceCheck
