@@ -46,6 +46,12 @@ theorem darkEnergyEOS_approx :
 
 noncomputable def omega_b : ℝ := 20 / (totalClosure : ℝ)
 noncomputable def omega_DM : ℝ := 111 / (totalClosure : ℝ)
+
+/-- Ω_Λ 的 CSQIT 编码：289/420 ≈ 0.688。
+    分子 289 即 Foundation.darkEnergyNum（= S² = 17²，见 darkEnergyNum_eq_289）；
+    命名 omega_Lambda 指分数整体（Ω_Λ 本身），**不是**裸分子 289。
+    （更正记录：15/16 号审计曾把本 def 简记为 "omega_Lambda : ℝ := 289"，
+    实际定义一直是分数，命名无误，故不改名。） -/
 noncomputable def omega_Lambda : ℝ := 289 / (totalClosure : ℝ)
 
 theorem cosmic_sum_eq_one :
@@ -61,6 +67,15 @@ theorem omega_values_exact :
   have h : totalClosure = 420 := totalClosure_eq_420
   simp [omega_b, omega_DM, omega_Lambda, h]
   <;> norm_num
+
+/-- 桥接定理（第二轮步骤 1）：omega_Lambda 的分子与 Foundation.darkEnergyNum
+    是同一数值 289 的两种编码（289 = S² = 17²）。本定理只建立相等，
+    不改动任何定义。 -/
+theorem omega_Lambda_eq_darkEnergyNum_ratio :
+    omega_Lambda = (darkEnergyNum : ℝ) / (totalClosure : ℝ) := by
+  have h : darkEnergyNum = 289 := darkEnergyNum_eq_289
+  rw [h]
+  simp [omega_Lambda]
 
 /-! ============================================================================
    §4. CSQIT scaleFactor 映射

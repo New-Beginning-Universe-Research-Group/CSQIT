@@ -24,6 +24,21 @@
 
 **总原则**：所有"定理语句里的数值"分两层——**定义选择层**（def/参数固定值，本表标注）与**真推导层**（从定义经已证定理算出：42、105、420 的 lcm 子步、两路 α 公式的代数恒同）。修订后论文（paper_revision）的口径与下表一致。
 
+## §1.5 重复定义收敛：桥接定理清单（第二轮步骤 1，2026-11-04）
+
+三条桥接定理 + 一条命名裁定，全部零 axiom、零 sorry、不改任何现有定义与定理陈述：
+
+| 桥接定理 | 位置 | 陈述 | 证明方式 |
+|---|---|---|---|
+| `alpha_inv_exact_eq_inverseFineStructure` | [WeaverPopulation.lean:61-62](CSQIT_W1/WeaverPopulation.lean#L61-L62) | `alpha_inv_exact = Foundation.inverseFineStructure` | **`rfl`**（两定义体逐字相同，定义性相等） |
+| `closure_exact_eq_totalClosure` | [WeaverPopulation.lean:67-71](CSQIT_W1/WeaverPopulation.lean#L67-L71) | `closure_exact = (Foundation.totalClosure : ℝ)` | `unfold` + `rw [totalClosure_eq_420]` + `norm_num`（lcm 展开非定义性） |
+| `ourUniverse_period_eq_totalClosure` | [AlgebraicTimeCircle.lean:159-163](CSQIT_W1/AlgebraicTimeCircle.lean#L159-L163) | `OurUniverse.period = Foundation.totalClosure` | `rw [totalClosure_eq_420]` + `rfl`（结构实例投影定义性归约） |
+| `omega_Lambda_eq_darkEnergyNum_ratio` | [PhysicalConnect.lean:74-78](CSQIT_W1/PhysicalConnect.lean#L74-L78) | `omega_Lambda = (darkEnergyNum : ℝ) / (totalClosure : ℝ)` | `rw [darkEnergyNum_eq_289]` + `simp` |
+
+**PhysicalConnect 命名裁定（`omega_Lambda` 不改名）**：实测 [PhysicalConnect.lean:55](CSQIT_W1/PhysicalConnect.lean#L55) 的定义是 `omega_Lambda : ℝ := 289 / (totalClosure : ℝ)`——**分数 289/420 ≈ 0.688，不是裸分子**。15/16 号审计记录的 "omega_Lambda : ℝ := 289" 是简写失真，**该审计条目在此更正**。命名 `omega_Lambda` 对该值语义正确（Ω_Λ 本就是分数），改名为 `darkEnergyNumerator` 反而会制造语义错误，且违背"不要凭空编造分数"的约束。处理方式：保留原名，补充 docstring 澄清"命名指分数整体而非分子"，并建桥接定理把分子 289 接到 `Foundation.darkEnergyNum`（= S² = 17²）。下游引用点 7 处（Main.lean:46、PhysicalConnect 内 6 处）**零改动**，影响定理为零。
+
+**代价登记**：WeaverPopulation.lean 新增 `import CSQIT_W1.Foundation`（原仅 Mathlib 四件），依赖足迹扩大一行；AlgebraicTimeCircle / PhysicalConnect 无新增依赖。
+
 ## §2 数值常数的语义独立性论证（"证否"部分）
 
 **形式化锚点（已证）**：[CSQIT_W1/IndependenceCheck.lean](CSQIT_W1/IndependenceCheck.lean)——在同一载体 (M,C)=(ℕ,ℕ) 上构造两个互不相同的 `CompilerAxiom` 实例（compose=加法 vs 左投影），定理 `IndependenceCheck.instances_differ` 已证二者不等。CompilerAxiom 五字段为纯语法等式，同一载体存在不等满足实例 ⇒ **五字段不唯一决定结构**。

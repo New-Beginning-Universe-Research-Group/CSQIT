@@ -27,6 +27,7 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import CSQIT_W1.Foundation
 
 namespace CSQIT_W1.WeaverPopulation
 
@@ -50,6 +51,24 @@ theorem closure_pos : (0 : ℝ) < closure_exact := by
 
 theorem denominator_pos : (0 : ℝ) < closure_exact * alpha_inv_exact := by
   exact mul_pos closure_pos alpha_inv_pos
+
+/-! ============================================================================
+   §1.5 桥接定理：与 Foundation 的重复定义收敛（第二轮步骤 1）
+   ============================================================================ -/
+
+/-- 桥接定理：alpha_inv_exact 与 Foundation.inverseFineStructure 是同一
+    闭式 137 + 9/250 的两种编码。两者定义体逐字相同，定义性相等（rfl）。 -/
+theorem alpha_inv_exact_eq_inverseFineStructure :
+    alpha_inv_exact = CSQIT_W1.Foundation.inverseFineStructure := rfl
+
+/-- 桥接定理：closure_exact = 420 与 Foundation.totalClosure
+    （三群阶 lcm(lcm(12,60),168)/2 的真推导值）是同一常数的两种编码。
+    lcm 展开非定义性相等，借 Foundation.totalClosure_eq_420 + norm_num 完成。 -/
+theorem closure_exact_eq_totalClosure :
+    closure_exact = (CSQIT_W1.Foundation.totalClosure : ℝ) := by
+  unfold closure_exact
+  rw [CSQIT_W1.Foundation.totalClosure_eq_420]
+  norm_num
 
 /-! ============================================================================
    §2. w_DE(N) 的定义

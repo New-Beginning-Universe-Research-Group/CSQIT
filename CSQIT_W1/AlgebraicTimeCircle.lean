@@ -152,6 +152,16 @@ def OurUniverse : TimeCircleWeave :=
   , local_order := local_causal_order
   }
 
+/-- 桥接定理（第二轮步骤 1）：OurUniverse.period 的字面值 420 与
+    Foundation.totalClosure（三群阶 lcm(lcm(12,60),168)/2 的真推导值）
+    是同一常数的两种编码。lcm 展开非定义性相等，
+    借 totalClosure_eq_420 + 结构实例投影的 rfl 完成。 -/
+theorem ourUniverse_period_eq_totalClosure :
+    OurUniverse.period = totalClosure := by
+  have h : totalClosure = 420 := totalClosure_eq_420
+  rw [h]
+  rfl
+
 /-! ============================================================================
    §7. 扩展闭包能标预言（W1 严格定义）
    ============================================================================ -/
