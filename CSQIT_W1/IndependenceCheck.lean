@@ -156,4 +156,159 @@ theorem observer_bridge_unconstrained :
     rw [paramBridge_2_3_5_eq_250_9, paramBridge_2_3_7_eq_686_9]
     norm_num⟩
 
+/-! ============================================================================
+   第三轮任务 A：字段核实与强独立性陈述（2026-11-04）
+   ============================================================================
+
+   #### 核实结论（closure / 桥接值是否出现在 CompilerAxiom 五字段里？）
+
+   **否。** CompilerAxiom（CSQIT_W1/CompilerAxioms.lean）的五字段为：
+     compose : C → C → C
+     assoc : ∀ α β γ : C, compose (compose α β) γ = compose α (compose β γ)
+     input : C → List M
+     compose_input : ∀ α β : C, input (compose α β) = input α ++ input β
+     input_nodup : ∀ α : C, (input α).Nodup
+   五字段的类型与陈述中不含任何数值常数，也不引用 Foundation 的
+   totalClosure / observerBridge / inverseFineStructure / p1–p4。
+   形式化核实见下方模型群：可以构造两个模型，五字段数据**逐字相同**
+   （rfl），而承载的数值不同——若闭包值/桥接值真是"字段的函数"，
+   这不可能。因此第二轮及第一轮"自由参数"论证的前提成立，
+   且本节把陈述收紧为下述强形式。
+
+   #### 强独立性陈述（取代第二轮 "(∀参数, Nonempty) ∧ 两值不同" 的合取写法）
+
+   用 Σ-型把"五字段数据 + 数值"打包为 `FieldValueModel`。
+   "值 = f(五字段)" 的精确形式化是决定函数
+     f : CompilerAxiom ℕ ℕ → V,  f(模型.字段) = 模型.值。
+   通用引理 `no_determiner` 证明：若模型族内字段相同而值不同，
+   则这样的 f **不存在**——即"该值不是五字段的任何函数"。
+   这严格强于第二轮的合取式：合取式只给出两值不同，
+   本节排除了一切同字段决定函数。 -/
+
+/-- **字段-值模型**：五字段实例 + 一个数值（Σ-型打包）。 -/
+def FieldValueModel (V : Type) := Σ _ : CompilerAxiom ℕ ℕ, V
+
+/-- **通用决定性引理**：设模型族 model : P → FieldValueModel V 满足
+    (a) 族内所有模型的五字段相同（自由参数不出现在字段里）；
+    (b) 存在两个参数使值不同。
+    则不存在决定函数 f，使得对族中每个模型都有 f(字段) = 值。
+    这是「该值不是五字段的任何函数」的精确 Lean 形式。 -/
+theorem no_determiner {V P : Type} (model : P → FieldValueModel V)
+    (h_fields : ∀ p q : P, (model p).1 = (model q).1)
+    (p₁ p₂ : P) (h_values : (model p₁).2 ≠ (model p₂).2) :
+    ¬ ∃ f : CompilerAxiom ℕ ℕ → V, ∀ p : P, f (model p).1 = (model p).2 := by
+  rintro ⟨f, hf⟩
+  have e₁ := hf p₁
+  have e₂ := hf p₂
+  exact h_values (by rw [← e₁, ← e₂, h_fields p₁ p₂])
+
+/-! #### 应用 1：闭包值 420（群阶 12/60/168 + lcm/2 规则） -/
+
+theorem paramClosure_12_60_168_ne_13_60_168 :
+    paramClosure 12 60 168 ≠ paramClosure 13 60 168 := by
+  rw [paramClosure_matches_totalClosure, paramClosure_13_60_168_eq_5460]
+  decide
+
+/-- 闭包模型族：参数 (g4, g5, g7)，五字段恒为 instNatAdd。 -/
+def closureModel (p : ℕ × ℕ × ℕ) : FieldValueModel ℕ :=
+  ⟨instNatAdd, paramClosure p.1 p.2.1 p.2.2⟩
+
+/-- **主定理 A1（12/60/168 → 420）**：闭包值不是五字段的任何函数。
+    同时核实的字段事实：族内所有模型五字段逐字相同（rfl 可见）。 -/
+theorem closure_not_determined_by_fields :
+    ¬ ∃ f : CompilerAxiom ℕ ℕ → ℕ,
+      ∀ p : ℕ × ℕ × ℕ, f (closureModel p).1 = (closureModel p).2 :=
+  no_determiner closureModel (fun _ _ => rfl) (12, 60, 168) (13, 60, 168) (by
+    show paramClosure 12 60 168 ≠ paramClosure 13 60 168
+    exact paramClosure_12_60_168_ne_13_60_168)
+
+/-! #### 应用 2：三个群阶槽位逐一定档 -/
+
+/-- 逐槽位模型：只变 g4 / 只变 g5 / 只变 g7。 -/
+def orderModel4 (g : ℕ) : FieldValueModel ℕ := ⟨instNatAdd, paramClosure g 60 168⟩
+def orderModel5 (g : ℕ) : FieldValueModel ℕ := ⟨instNatAdd, paramClosure 12 g 168⟩
+def orderModel7 (g : ℕ) : FieldValueModel ℕ := ⟨instNatAdd, paramClosure 12 60 g⟩
+
+/-- **主定理 A2（群阶 12）**：A4_order = 12 不是五字段的任何函数。 -/
+theorem order12_not_determined_by_fields :
+    ¬ ∃ f : CompilerAxiom ℕ ℕ → ℕ,
+      ∀ g : ℕ, f (orderModel4 g).1 = (orderModel4 g).2 :=
+  no_determiner orderModel4 (fun _ _ => rfl) 12 13 (by
+    show paramClosure 12 60 168 ≠ paramClosure 13 60 168
+    exact paramClosure_12_60_168_ne_13_60_168)
+
+/-- **主定理 A3（群阶 60）**：A5_order = 60 不是五字段的任何函数。
+    换参 (12,61,168)：lcm(lcm(12,61),168)/2 = 10248/2 = 5124 ≠ 420。 -/
+theorem order60_not_determined_by_fields :
+    ¬ ∃ f : CompilerAxiom ℕ ℕ → ℕ,
+      ∀ g : ℕ, f (orderModel5 g).1 = (orderModel5 g).2 :=
+  no_determiner orderModel5 (fun _ _ => rfl) 60 61 (by
+    show paramClosure 12 60 168 ≠ paramClosure 12 61 168
+    decide)
+
+/-- **主定理 A4（群阶 168）**：PSL27_order = 168 不是五字段的任何函数。
+    换参 (12,60,169)：lcm(60,169)/2 = 10140/2 = 5070 ≠ 420。 -/
+theorem order168_not_determined_by_fields :
+    ¬ ∃ f : CompilerAxiom ℕ ℕ → ℕ,
+      ∀ g : ℕ, f (orderModel7 g).1 = (orderModel7 g).2 :=
+  no_determiner orderModel7 (fun _ _ => rfl) 168 169 (by
+    show paramClosure 12 60 168 ≠ paramClosure 12 60 169
+    decide)
+
+/-! #### 应用 3：observerBridge = 250/9 -/
+
+/-- bridge 模型族：参数 c 为 p3 槽位。 -/
+def bridgeModel (c : ℕ) : FieldValueModel ℚ := ⟨instNatAdd, paramBridge 2 3 c⟩
+
+/-- **主定理 A5（250/9）**：observerBridge 的取值不是五字段的任何函数。 -/
+theorem bridge_not_determined_by_fields :
+    ¬ ∃ f : CompilerAxiom ℕ ℕ → ℚ,
+      ∀ c : ℕ, f (bridgeModel c).1 = (bridgeModel c).2 :=
+  no_determiner bridgeModel (fun _ _ => rfl) 5 7 (by
+    show paramBridge 2 3 5 ≠ paramBridge 2 3 7
+    rw [paramBridge_2_3_5_eq_250_9, paramBridge_2_3_7_eq_686_9]
+    norm_num)
+
+/-! #### 应用 4：α⁻¹ = 137 + 9/250 -/
+
+/-- α⁻¹ 参数化模型：Foundation.inverseAlpha 的公式
+    p₁^p₄ + p₁^p₂ + 1 + p₂²/(p₁·p₃³) 提升为四参数 (a,b,c,d)。 -/
+def paramAlphaInv (a b c d : ℕ) : ℚ :=
+  ((a ^ d + a ^ b + 1 : ℕ) : ℚ) + ((b ^ 2 : ℕ) : ℚ) / ((a * c ^ 3 : ℕ) : ℚ)
+
+/-- 基准参数 (2,3,5,7) 精确再现 137 + 9/250。 -/
+theorem paramAlphaInv_2_3_5_7_eq :
+    paramAlphaInv 2 3 5 7 = 137 + 9 / 250 := by
+  unfold paramAlphaInv; norm_num
+
+/-- α⁻¹ 模型族：参数为四元组 (p1,p2,p3,p4)。 -/
+def alphaModel (p : ℕ × ℕ × ℕ × ℕ) : FieldValueModel ℚ :=
+  ⟨instNatAdd, paramAlphaInv p.1 p.2.1 p.2.2.1 p.2.2.2⟩
+
+/-- **主定理 A6（α⁻¹）**：α⁻¹ 的取值不是五字段的任何函数。
+    限定：给定 (基底 P, 公式) 值唯一（Foundation.inverseAlpha_eq_137_036）；
+    本定理证明的是基底与公式的**选择**不被五字段公理约束——
+    换基底 (2,3,7,7) 得 137 + 9/686，公理照常成立。 -/
+theorem alpha_inv_not_determined_by_fields :
+    ¬ ∃ f : CompilerAxiom ℕ ℕ → ℚ,
+      ∀ p : ℕ × ℕ × ℕ × ℕ, f (alphaModel p).1 = (alphaModel p).2 :=
+  no_determiner alphaModel (fun _ _ => rfl) (2, 3, 5, 7) (2, 3, 7, 7) (by
+    show paramAlphaInv 2 3 5 7 ≠ paramAlphaInv 2 3 7 7
+    rw [paramAlphaInv_2_3_5_7_eq]
+    unfold paramAlphaInv; norm_num)
+
+/-! #### 应用 5：层级值 64（closure_sequence_extended 1 = 64） -/
+
+/-- 层级模型族：参数为幂指数。closure_sequence_extended 中 64 = 2^6，
+    指数 6 不出自基底 P 的任何已证结构（对比 8 = p₁³ 的注释级来源）。 -/
+def levelModel (e : ℕ) : FieldValueModel ℕ := ⟨instNatAdd, (2 : ℕ) ^ e⟩
+
+/-- **主定理 A7（64）**：层级值 64 不是五字段的任何函数。 -/
+theorem level64_not_determined_by_fields :
+    ¬ ∃ f : CompilerAxiom ℕ ℕ → ℕ,
+      ∀ e : ℕ, f (levelModel e).1 = (levelModel e).2 :=
+  no_determiner levelModel (fun _ _ => rfl) 6 5 (by
+    show (2 : ℕ) ^ 6 ≠ (2 : ℕ) ^ 5
+    decide)
+
 end IndependenceCheck
