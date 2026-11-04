@@ -550,8 +550,8 @@ theorem ClosureSystem.eval_cons (cs : ClosureSystem) (x : ℕ) :
 
 /-- **参数单调性（除数方向，具体判定式）**：同一基底下，
     除数按整除变大时值按整除变小（840/6 = 140 ∣ 840/2 = 420）。
-    限定：此处只给出可判定实例；一般形式（∀ d₁ ∣ d₂ ∣ L, L/d₂ ∣ L/d₁）
-    本轮未给出证明，不虚报。 -/
+    限定：此处只给出可判定实例；一般形式已在本文件第四轮任务 C 补齐
+    （nat_div_div_dvd），并由下方 eval_anti_mono_divisor 接入本结构。 -/
 theorem ClosureSystem.eval_anti_mono_concrete :
     ([12, 60, 168].foldr Nat.lcm 1) / 6 ∣ ([12, 60, 168].foldr Nat.lcm 1) / 2 := by
   decide
@@ -939,5 +939,54 @@ theorem nat_div_div_dvd_corollary (d₁ d₂ L : ℕ) (h₁ : d₁ ∣ d₂) (h�
     exact hd2 (ht.trans (Nat.zero_mul t)))
   have hle : d₁ ≤ d₂ := Nat.le_of_dvd (Nat.pos_of_ne_zero hd2) ⟨t, ht⟩
   exact ⟨nat_div_div_dvd d₁ d₂ (d₂ * c) ⟨t, ht⟩ ⟨c, rfl⟩, Nat.div_le_div_left hle hd1⟩
+
+/-! ============================================================================
+   第四轮任务 D：通用层收尾——两条非平凡通用引理（2026-11-04）
+   ============================================================================
+
+   D1：基底扩张单调性（cs.eval ≤ 并入 x 后的 eval）——用 lcm 上界 + 除法保序。
+   D2：除数反单调的一般形式（消费任务 C 的 nat_div_div_dvd），取代
+       第三轮"只留可判定实例"的欠账。
+   证明什么：这两条是纯代数性质，与物理叙事无关，对一切 ClosureSystem 成立。
+   不证明什么：任何基底/除数的取值来源。 -/
+
+/-- **D1 基底扩张单调性**：向基底并入新元素 x（x > 0），闭包值不减（≤）。
+    证明：fold(l) ∣ lcm x fold(l)，fold > 0 时由 x > 0 ∧ fold > 0 得
+    lcm > 0（Nat.lcm_ne_zero）→ fold ≤ lcm（Nat.le_of_dvd），
+    再由除法对被除数保序；fold = 0 时直接 zero_le。
+    前提如实写明：x = 0 时结论**失效**（lcm 0 fold = 0 会减小闭包值），
+    故需要正性假设。 -/
+theorem ClosureSystem.eval_mono_cons (cs : ClosureSystem) (x : ℕ) (hx : 0 < x) :
+    cs.eval ≤ (⟨x :: cs.basis, cs.divisor, cs.divisor_pos⟩ : ClosureSystem).eval := by
+  have h1 : cs.basis.foldr Nat.lcm 1 ≤ Nat.lcm x (cs.basis.foldr Nat.lcm 1) := by
+    rcases Nat.eq_zero_or_pos (cs.basis.foldr Nat.lcm 1) with h0 | hpos
+    · rw [h0]; exact Nat.zero_le _
+    · have hlcm_pos : 0 < Nat.lcm x (cs.basis.foldr Nat.lcm 1) :=
+        Nat.pos_of_ne_zero
+          (Nat.lcm_ne_zero (ne_of_gt hx) (ne_of_gt hpos))
+      exact Nat.le_of_dvd hlcm_pos (Nat.dvd_lcm_right x (cs.basis.foldr Nat.lcm 1))
+  calc cs.eval = cs.basis.foldr Nat.lcm 1 / cs.divisor := rfl
+    _ ≤ Nat.lcm x (cs.basis.foldr Nat.lcm 1) / cs.divisor := Nat.div_le_div_right h1
+    _ = (⟨x :: cs.basis, cs.divisor, cs.divisor_pos⟩ : ClosureSystem).eval :=
+      (ClosureSystem.eval_cons cs x).symm
+
+/-- **D2 除数反单调（一般形式）**：整除链 divisor ∣ d ∣ L 上，
+    L/d ∣ L/divisor——第三轮 eval_anti_mono_concrete（840/6 ∣ 840/2）
+    的一般化。前提如实写明：需要 d 整除基底 lcm（d = 6 ∣ 840 型）；
+    不整除 L 的 d 无此结论（如 840/9 = 93 ∤ 840/3 = 280）。 -/
+theorem ClosureSystem.eval_anti_mono_divisor (cs : ClosureSystem) (d : ℕ)
+    (h₁ : cs.divisor ∣ d) (h₂ : d ∣ cs.basis.foldr Nat.lcm 1) (hd : 0 < d) :
+    (⟨cs.basis, d, hd⟩ : ClosureSystem).eval ∣ cs.eval := by
+  show (cs.basis.foldr Nat.lcm 1) / d ∣ (cs.basis.foldr Nat.lcm 1) / cs.divisor
+  exact nat_div_div_dvd cs.divisor d (cs.basis.foldr Nat.lcm 1) h₁ h₂
+
+/-- D2 的具体回放：canonical 系统（÷2）与 ÷6：840/6 = 140 ∣ 840/2 = 420，
+    与第三轮可判定实例一致（该实例保留作交叉验证）。 -/
+theorem ClosureSystem.eval_anti_mono_divisor_canonical :
+    (⟨[12, 60, 168], 6, by norm_num⟩ : ClosureSystem).eval
+      ∣ canonicalClosureSystem.eval := by
+  show ([12, 60, 168].foldr Nat.lcm 1) / 6 ∣ ([12, 60, 168].foldr Nat.lcm 1) / 2
+  exact ClosureSystem.eval_anti_mono_divisor canonicalClosureSystem 6
+    (by decide) (by decide) (by norm_num)
 
 end IndependenceCheck
