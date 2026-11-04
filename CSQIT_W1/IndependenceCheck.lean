@@ -825,4 +825,71 @@ theorem solsAnyUpTo_12_count : (solsAnyUpTo 12).length = 144 := by
   set_option maxHeartbeats 4000000 in
   decide
 
+/-! ============================================================================
+   第四轮任务 B：把「数值巧合」升级为可检验的等价陈述（2026-11-04）
+   ============================================================================
+
+   已知：Ω 三分子 (20, 111, 289) 固定时，和 = 1 依赖闭包恰为 420
+   （20+111+289 = 420）；群阶换 (13,60,168) 时闭包 5460、Ω-和 1/13 ≠ 1
+   （第三轮 altOmegaSum_5460_ne_one）。
+   本节给出精确等价：**分子固定时**，Ω-和 = 1 ↔ 闭包 = 分子之和；
+   并如实给出反例说明：跨分子族，"和 = 1" 单独**不**刻画 420。 -/
+
+/-- **一般充要条件（ℚ 域，真证明）**：对任意分子 (a,b,c) 与正分母 N，
+    a/N + b/N + c/N = 1 ↔ N = a + b + c。
+    这就是「和为 1」的全部内容：它把 N 钉在分子和上，仅此而已。 -/
+theorem frac_sum_eq_one_iff (a b c N : ℕ) (hN : 0 < N) :
+    ((a : ℚ) / N + (b : ℚ) / N + (c : ℚ) / N = 1) ↔ N = a + b + c := by
+  have hNq : ((N : ℕ) : ℚ) ≠ 0 := by exact_mod_cast ne_of_gt hN
+  have hsum : ((a : ℚ) / N + (b : ℚ) / N + (c : ℚ) / N)
+      = ((a + b + c : ℕ) : ℚ) / ((N : ℕ) : ℚ) := by
+    field_simp
+    push_cast
+    ring
+  rw [hsum]
+  constructor
+  · intro h
+    exact_mod_cast ((div_eq_one_iff_eq hNq).mp h).symm
+  · intro h
+    subst h
+    exact div_self (by exact_mod_cast ne_of_gt hN)
+
+/-- **主等价定理（任务 B）**：分子固定为 CSQIT 的 (20, 111, 289) 时，
+    Ω-和 = 1 ↔ 闭包值 = 420。前提明确：hN : 0 < N（分母为正）。
+    证明什么：等价成立，且等价的数值内容恰为 20+111+289 = 420 这一等式。
+    不证明什么：① 分子 (20,111,289) 本身的取值来源（它们是定义选择，
+    见第三轮逐值独立性）；② 跨分子族的刻画力——见下方反例。 -/
+theorem altOmegaSum_eq_one_iff (N : ℕ) (hN : 0 < N) :
+    altOmegaSum N = 1 ↔ N = 420 := by
+  unfold altOmegaSum
+  have hNq : ((N : ℕ) : ℚ) ≠ 0 := by exact_mod_cast ne_of_gt hN
+  have hsum : (20 : ℚ) / N + 111 / N + 289 / N = 420 / ((N : ℕ) : ℚ) := by
+    field_simp
+    norm_num
+  rw [hsum]
+  constructor
+  · intro h
+    have h2 := (div_eq_one_iff_eq hNq).mp h
+    exact_mod_cast h2.symm
+  · intro h
+    have hq2 : ((N : ℕ) : ℚ) = 420 := by rw [h]; norm_num
+    rw [hq2]
+    norm_num
+
+/-- **反例（如实陈述等价的边界）**：换一组分子 (1,1,1)，N = 3 ≠ 420
+    同样给出和 = 1。故「Ω-和 = 1」单独不刻画闭包 420；
+    等价必须以分子固定（且分子和 = 420）为前提。
+    证明的是：等价的适用范围。不证明的是：任何物理结论。 -/
+theorem omega_sum_one_with_N_ne_420 :
+    ((1 : ℚ) / 3 + 1 / 3 + 1 / 3 = 1) ∧ (3 : ℕ) ≠ 420 := by
+  constructor <;> norm_num
+
+/-- 与 PhysicalConnect.cosmic_sum_eq_one 的对接说明（定理层面）：
+    取 N = totalClosure = 420（paramClosure_matches_totalClosure 锚定），
+    altOmegaSum 420 = 1 即 cosmic_sum_eq_one 的 ℚ 版本
+    （PhysicalConnect 版本在 ℝ 上，分子同值 20/111/289）。 -/
+theorem altOmegaSum_420_eq_one : altOmegaSum 420 = 1 := by
+  unfold altOmegaSum
+  norm_num
+
 end IndependenceCheck
