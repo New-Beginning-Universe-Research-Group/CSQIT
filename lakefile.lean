@@ -61,5 +61,6 @@ lean_lib CSQIT_W1 where
 lean_lib CSQIT_Enhanced where
   roots := #[
     `CSQIT_Enhanced.Axioms,
-    `CSQIT_Enhanced.EnhancedModels
+    `CSQIT_Enhanced.EnhancedModels,
+    `CSQIT_Enhanced.Bridge
   ]
