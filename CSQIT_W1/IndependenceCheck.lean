@@ -1,6 +1,7 @@
 import CSQIT_W1.CompilerAxioms
 import CSQIT_W1.MinimalCost
 import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Nat.Factors
 import Mathlib.Tactic.IntervalCases
 
 open CSQIT_W1.CompilerAxioms
@@ -1224,5 +1225,173 @@ theorem mkBase_is_min_prime_solution :
           (a = 2 ∧ b = 3 ∧ 5 < c) ∨ (a = 2 ∧ b = 3 ∧ c = 5 ∧ 7 < d)) :=
   ⟨sat_family_2_3_5_7, fun a b c d h ha hb hc hd =>
     prime_solution_lex_min a b c d h ha hb hc hd⟩
+
+/-! ============================================================================
+   第六轮：宇宙层级性——不可无限分解与层级决定性（2026-11-05）
+
+   命题（用户理论的三层结构）：
+   (1) 宇宙有基础层级，且**不可无限分解**——分解链必终止于原子层；
+   (2) 基础层级的规律固定、基本——原子 = 素数，算术基本定理保证
+       原子层的唯一刻画（分解结果不依赖分解路径）；
+   (3) 越往上累积越体现集合整体性：个体依旧遵循基本律（第五轮
+       satisfiesQ_iff_weaving：编织恒等式 ↔ 基本律），上层量由下层量
+       唯一决定（组成性），而基本公理**不直接决定**全集层的取值
+       （第三轮 no_determiner 机制）——"集合们的规律是另一层的规律"。
+
+   形式化什么（真证明，全部无范围限制）：
+   · no_infinite_decomposition：无穷真因子分解链不存在——ℕ 分解结构
+     良基，链长 ≤ f 0 − 1；
+   · exists_prime_factor_ge2：每个 ≥ 2 的数都有素因子（原子层可达）；
+   · prime_factorization_unique：素分解在置换意义下唯一（FTA；
+     Mathlib Nat.primeFactorsList_unique 的显式重述）——原子层固定；
+   · prime_lt_7：7 之下的素数恰为 2,3,5（基础层"最小原子"局部刻画）；
+   · mkBase_slots_are_atoms：理论基底 (2,3,5,7) 的四槽位全是原子；
+   · tower_determined_by_individuals：层级塔 个体 → 群阶 → closure_N
+     的组成性（个体相同则各层全同）；
+   · closure_tower_accumulates：理论历史中的层间严格递增 8 < 64 < 420 < 840
+     （向上累积的具体实例，复用 Foundation 既有定理）；
+   · hierarchy_picture：打包定理。
+
+   不证明什么（如实登记）：
+   · "物理宇宙不可无限分解"——本文件证明的是形式模型（ℕ 分解结构）
+     内的良基性；模型 → 物理宇宙的映射是诠释假设（DETERMINACY 假设 7）；
+   · "每层适用规律不同 / 基本律影响递减"的**定量**意义——此处只形式化
+     定性分离：组成性（上层 = 下层量的函数）+ 分离性（全集层值不被
+     基本公理直接决定）。"影响度量随层级递减"未定义、未证；
+   · 基础规律"最高级"——诠释层语词，不形式化。 -/
+
+/-! #### 层 0：不可无限分解（ℕ 分解结构的良基性） -/
+
+/-- **不可无限分解定理（全局）**：无穷真因子分解链不存在。
+    设 f 0 ≥ 2，且每步 f(i+1) 整除 f(i)、≥ 2 且严格更小
+    （"分解"的形式化：每个复合体给出更小的非平凡因子）。则矛盾：
+    归纳证 f i + i ≤ f 0（严格递减每步至少让链值 −1），
+    取 i = f 0 得 f (f 0) ≤ 0，与 f (f 0) ≥ 2 矛盾。
+    证明什么：形式模型内向下分解必终止（不可无限分解）。
+    不证明什么：物理宇宙的有限可分解性（诠释映射，见节头）。 -/
+theorem no_infinite_decomposition (f : ℕ → ℕ) (hn : 2 ≤ f 0)
+    (hstep : ∀ i, f (i + 1) ∣ f i ∧ 2 ≤ f (i + 1) ∧ f (i + 1) < f i) : False := by
+  have key : ∀ i, f i + i ≤ f 0 := by
+    intro i
+    induction i with
+    | zero => omega
+    | succ k ih =>
+      have h1 := hstep k
+      omega
+  have hlast := key (f 0 + 1)
+  have h2last : 2 ≤ f (f 0 + 1) := (hstep (f 0)).2.1
+  omega
+
+/-- **原子可达性**：每个 ≥ 2 的数都有素因子 p（p ∣ n 且 p ≤ n）——
+    分解链向下必达素原子（与 no_infinite_decomposition 合读：
+    链终止处恰是不可再分的原子层）。 -/
+theorem exists_prime_factor_ge2 (n : ℕ) (hn : 2 ≤ n) :
+    ∃ p, Nat.Prime p ∧ p ∣ n ∧ p ≤ n := by
+  have hn0 : n ≠ 0 := by omega
+  have hlist : n.primeFactorsList ≠ [] :=
+    (Nat.primeFactorsList_ne_nil n).2 (by omega)
+  obtain ⟨p, hp⟩ := List.exists_mem_of_ne_nil n.primeFactorsList hlist
+  exact ⟨p, Nat.prime_of_mem_primeFactorsList hp,
+    Nat.dvd_of_mem_primeFactorsList hp, Nat.le_of_mem_primeFactorsList hp⟩
+
+/-- **原子层规律固定（算术基本定理）**：任何素数分解在置换意义下唯一——
+    分解结果不依赖分解路径。原子层不是任意选的：它被唯一刻画。
+    （Mathlib Nat.primeFactorsList_unique 的显式重述。） -/
+theorem prime_factorization_unique (n : ℕ) (hn : n ≠ 0) (l : List ℕ)
+    (h₁ : List.prod l = n) (h₂ : ∀ p ∈ l, Nat.Prime p) :
+    List.Perm l n.primeFactorsList :=
+  Nat.primeFactorsList_unique h₁ h₂
+
+/-! #### 层 0 的固定性：理论基底落在原子层上 -/
+
+/-- **基础层的局部刻画**：小于 7 的素数只有 2、3、5——
+    (2,3,5,7) 的前三个槽位正是"7 之下的全部原子"。 -/
+theorem prime_lt_7 (p : ℕ) (hp : Nat.Prime p) (hlt : p < 7) :
+    p = 2 ∨ p = 3 ∨ p = 5 := by
+  have h2 : 2 ≤ p := hp.two_le
+  interval_cases p
+  · exact Or.inl rfl
+  · exact Or.inr (Or.inl rfl)
+  · exact absurd hp (by decide)
+  · exact Or.inr (Or.inr rfl)
+  · exact absurd hp (by decide)
+
+/-- **基础层的原子身份**：理论基底 (2,3,5,7) 的四个槽位全部是 ℕ 的
+    原子（素数）——CSQIT 的基础层级就落在分解结构的原子层上，
+    结合第五轮 prime_solution_lex_min：且是素数基底类的最小取值。 -/
+theorem mkBase_slots_are_atoms :
+    Nat.Prime 2 ∧ Nat.Prime 3 ∧ Nat.Prime 5 ∧ Nat.Prime 7 := by
+  decide
+
+/-! #### 层级组成性：上层量 = 下层量的函数（集合整体性） -/
+
+/-- **层级组成性（集合整体性）**：层级塔
+      个体层 (p₁,p₂,p₃,p₄) → 集合层 (e₁..e₄, A₄/A₅/PSL 群阶)
+      → 全集层 closure_N = lcm(A₄,A₅,PSL)/2
+    的每一层量都是下层量的函数：个体分量相同 ⇒ 所有层量相同。
+    这把"越往上累积越体现集合整体性"形式化为**决定性**：
+    上层取值完全由下层取值决定；同时个体层的基本律仍被每个个体满足
+    （satisfiesQ_iff_weaving，第五轮）——"集合内的个体依旧遵循基本规律"。 -/
+theorem tower_determined_by_individuals
+    (B B' : CSQIT_W1.MinimalCost.WeavingBase)
+    (h1 : B.p1 = B'.p1) (h2 : B.p2 = B'.p2) (h3 : B.p3 = B'.p3) (h4 : B.p4 = B'.p4) :
+    CSQIT_W1.MinimalCost.WeavingBase.e1 B = CSQIT_W1.MinimalCost.WeavingBase.e1 B' ∧
+    CSQIT_W1.MinimalCost.WeavingBase.e2 B = CSQIT_W1.MinimalCost.WeavingBase.e2 B' ∧
+    CSQIT_W1.MinimalCost.WeavingBase.e3 B = CSQIT_W1.MinimalCost.WeavingBase.e3 B' ∧
+    CSQIT_W1.MinimalCost.WeavingBase.e4 B = CSQIT_W1.MinimalCost.WeavingBase.e4 B' ∧
+    CSQIT_W1.MinimalCost.WeavingBase.A4_order_B B =
+      CSQIT_W1.MinimalCost.WeavingBase.A4_order_B B' ∧
+    CSQIT_W1.MinimalCost.WeavingBase.A5_order_B B =
+      CSQIT_W1.MinimalCost.WeavingBase.A5_order_B B' ∧
+    CSQIT_W1.MinimalCost.WeavingBase.PSL27_order_B B =
+      CSQIT_W1.MinimalCost.WeavingBase.PSL27_order_B B' ∧
+    CSQIT_W1.MinimalCost.WeavingBase.closure_N B =
+      CSQIT_W1.MinimalCost.WeavingBase.closure_N B' := by
+  cases B with
+  | mk a1 a2 a3 a4 _ _ _ _ =>
+    subst h1
+    subst h2
+    subst h3
+    subst h4
+    exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-- **向上累积（具体实例）**：理论历史中的层级塔严格递增——
+    closure_sequence_extended 0 = 8（= p₁³，W1 注释级链接）<
+    closure_sequence_extended 1 = 64 < totalClosure = 420 <
+    closure_sequence_extended 3 = 840。层间数值关系复用 Foundation
+    既有定理（closure_sequence_extended_values、totalClosure_eq_420）。 -/
+theorem closure_tower_accumulates :
+    8 < CSQIT_W1.Foundation.closure_sequence_extended 1 ∧
+    CSQIT_W1.Foundation.closure_sequence_extended 1 <
+      CSQIT_W1.Foundation.totalClosure ∧
+    CSQIT_W1.Foundation.totalClosure <
+      CSQIT_W1.Foundation.closure_sequence_extended 3 := by
+  have h1 : CSQIT_W1.Foundation.closure_sequence_extended 1 = 64 :=
+    CSQIT_W1.Foundation.closure_sequence_extended_values.2.1
+  have h3 : CSQIT_W1.Foundation.closure_sequence_extended 3 = 840 :=
+    CSQIT_W1.Foundation.closure_sequence_extended_values.2.2.2.1
+  rw [h1, h3, CSQIT_W1.Foundation.totalClosure_eq_420]
+  norm_num
+
+/-! #### 层级分离：集合层的规律是另一层的规律 -/
+
+/-- **层级图景（打包定理）**：三条分层证据合一——
+    (1) 不可无限分解：无穷真因子分解链不存在（no_infinite_decomposition）；
+    (2) 原子层固定：素分解在置换意义下唯一（FTA）；
+    (3) 分离性：基本公理（CompilerAxiom 五字段）**不直接决定**全集层
+        闭包值（复用第三轮 closure_not_determined_by_fields）——
+        集合层量由集合层规则（lcm/2）作用于个体值而得
+        （tower_determined_by_individuals 的组成性），
+        不是基本公理的推论。"集合们的规律是另一层的规律"。 -/
+theorem hierarchy_picture :
+    (∀ f : ℕ → ℕ, 2 ≤ f 0 →
+        (∀ i, f (i + 1) ∣ f i ∧ 2 ≤ f (i + 1) ∧ f (i + 1) < f i) → False) ∧
+    (∀ n : ℕ, n ≠ 0 → ∀ l : List ℕ, List.prod l = n →
+        (∀ p ∈ l, Nat.Prime p) → List.Perm l n.primeFactorsList) ∧
+    ¬ ∃ f : CompilerAxiom ℕ ℕ → ℕ,
+      ∀ p : ℕ × ℕ × ℕ, f (closureModel p).1 = (closureModel p).2 :=
+  ⟨no_infinite_decomposition,
+    fun n hn l h₁ h₂ => Nat.primeFactorsList_unique h₁ h₂,
+    closure_not_determined_by_fields⟩
 
 end IndependenceCheck
