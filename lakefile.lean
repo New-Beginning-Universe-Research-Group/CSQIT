@@ -7,6 +7,17 @@ package CSQIT_W1 where
 require mathlib from git
   "https://github.com/leanprover-community/mathlib4.git" @ "6fc4d4f887b81826d7e577d31ff43075f0833dc9"
 
+/-! 第八轮任务 2：全量构建验收。
+
+roots 已扩展到 CSQIT_W1/ 下的全部模块（31 个 .lean），包括此前
+不在构建内的检验文件（IndependenceCheck、AxiomAudit、
+CurvatureEnergyRefutation）与修复后的 GenerationBridge 墓碑、
+TheoryFoundations（纯注释）。
+
+排除项（不参与构建，原因见 BOUNDARIES §8）：
+  · GenerationBridge_legacy.lean.disabled —— 原 GB 1948 行残骸，
+    从未编译通过，扩展名非 .lean，Lake 不识别。 -/
+
 @[default_target]
 lean_lib CSQIT_W1 where
   roots := #[
@@ -14,5 +25,32 @@ lean_lib CSQIT_W1 where
     `CSQIT_W1.GroupTheoreticOrigin,
     `CSQIT_W1.MinimalCost,
     `CSQIT_W1.AttractorPrototype,
-    `CSQIT_W1.PhysicalPredictions
+    `CSQIT_W1.PhysicalPredictions,
+    `CSQIT_W1.CompilerAxioms,
+    `CSQIT_W1.CoreCollapse,
+    `CSQIT_W1.AxiomIndependence,
+    `CSQIT_W1.AxiomDerivation,
+    `CSQIT_W1.QuantumCorrection,
+    `CSQIT_W1.ObserverLayering,
+    `CSQIT_W1.PhysicalConnect,
+    `CSQIT_W1.WeaverPopulation,
+    `CSQIT_W1.AlgebraicTimeCircle,
+    `CSQIT_W1.GenerationBridge,
+    `CSQIT_W1.TheoryFoundations,
+    `CSQIT_W1.SequenceStructure,
+    `CSQIT_W1.TwoAdicStructure,
+    `CSQIT_W1.TopologicalTime,
+    `CSQIT_W1.QuantumTimeCircle,
+    `CSQIT_W1.TwoAspect,
+    `CSQIT_W1.TwoAspectNoFinite,
+    `CSQIT_W1.CrossConsistency,
+    `CSQIT_W1.Declaration,
+    `CSQIT_W1.AxionDarkEnergy,
+    `CSQIT_W1.GravitationalAnomaly,
+    `CSQIT_W1.CSQITWeaver,
+    `CSQIT_W1.Main,
+    `CSQIT_W1.IndependenceCheck,
+    `CSQIT_W1.SolsAnyFamilies,
+    `CSQIT_W1.CurvatureEnergyRefutation,
+    `CSQIT_W1.AxiomAudit
   ]
