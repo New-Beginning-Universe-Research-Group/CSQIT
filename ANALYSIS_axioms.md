@@ -102,7 +102,7 @@
 | `AxiomC`（振幅） | 4 | [Foundation.lean:66-74](CSQIT_W1/Foundation.lean#L66-L74) | 相位/振幅相关模块 |
 
 `CompilerAxioms.lean` 的文件注释声称旧 `AxiomA` 的 output 是"派生概念、不再需要"，
-但**旧类并未被删除**，下游仍有 9 个文件引用 `AxiomA`。本轮只按要求解析五字段的
+但**旧类并未被删除**，下游仍有 8 个文件引用 `AxiomA`。本轮只按要求解析五字段的
 `CompilerAxiom`；`AxiomA` 的 7 字段不在本表范围内，但列入 §4-F10 的待清理项。
 
 ---
@@ -226,7 +226,7 @@ DETERMINACY 将其列为 Free（动机为经验 H₀），本轮确认：**它�
 - 论文称 "unique prime basis"（[:48](paper_revision/csqit_w1_paper.tex#L48)）——见 F2。
 
 ### F10（待清理，非本轮任务）
-`AxiomA`（7 字段）与 `CompilerAxiom`（5 字段）并存，9 个下游文件仍用旧类；
+`AxiomA`（7 字段）与 `CompilerAxiom`（5 字段）并存，8 个下游文件仍用旧类；
 `CompilerAxioms.lean` 的注释宣称 output 已"不再需要"，但旧结构仍在构建内。
 不是错误，是技术债。
 
