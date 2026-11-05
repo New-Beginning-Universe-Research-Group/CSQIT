@@ -1,0 +1,597 @@
+warning: batteries: repository '/mnt/d/CSQIT-v23-fix/.lake/packages/batteries' has local changes
+'CSQIT.V12.AlgebraicTimeCircle.phase_angle_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.V12.AlgebraicTimeCircle.curvature_energy_log_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.V12.AlgebraicTimeCircle.weaver_mass_scale_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.V12.AlgebraicTimeCircle.time_reversal_symmetry_conditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT.V12.AlgebraicTimeCircle.ourUniverse_period_eq_totalClosure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT.V12.AlgebraicTimeCircle.weaver_modulation_amplitude_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT.V12.AlgebraicTimeCircle.weaver_modulation_amplitude_lt_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT.V12.AlgebraicTimeCircle.cp_phase_zero_at_dark_energy_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT.V12.AlgebraicTimeCircle.radial_modulation_at_dark_energy_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT.V12.AlgebraicTimeCircle.observed_energy_at_dark_energy_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT.V12.AlgebraicTimeCircle.cp_phase_zero_at_gut_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.V12.AlgebraicTimeCircle.strong_cp_naturalness_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.V12.AlgebraicTimeCircle.weak_parity_violation_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.V12.AlgebraicTimeCircle.strong_cp_phase_lt_weak_cp_phase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.AttractorPrototype.lock_p1_eq_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.AttractorPrototype.lock_p2_eq_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.AttractorPrototype.lock_p4_eq_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.AttractorPrototype.lock_p3_eq_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.AttractorPrototype.attractor_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.V12.AxiomDerivation.weave_fixed_point_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.V12.AxiomDerivation.consensus_rate_eq_speedOfLight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.V12.AxiomDerivation.consensus_rate_nonincreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.V12.AxiomDerivation.consensus_iterate_all_amplitude_equal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT.V12.AxiomDerivation.consensus_discrepancy_nonincreasing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.AxiomIndependence.minimal_core_collapse' depends on axioms: [propext]
+'CSQIT.V12.Unified.Models.AxionDarkEnergy.total_action_linear_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT.V12.Unified.Models.AxionDarkEnergy.axion_mass_topological_solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT.V12.Unified.Models.AxionDarkEnergy.axion_mass_Hubble_locking' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT.V12.Unified.Models.AxionDarkEnergy.axion_mass_prediction_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT.V12.CSQITWeaver.dark_energy_eq_of_state_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.V12.CSQITWeaver.weaver_phase_is_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.CompilerAxioms.core_collapse' depends on axioms: [propext]
+'CSQIT_W1.CompilerAxioms.core_collapse_length_zero' depends on axioms: [propext]
+'CSQIT_W1.CompilerAxioms.no_dependency' depends on axioms: [propext]
+'CSQIT_W1.CompilerAxioms.no_nonempty_dependency' depends on axioms: [propext]
+'CSQIT_W1.CompilerAxioms.core_collapse_independent_of_output' depends on axioms: [propext]
+'CSQIT_W1.CompilerAxioms.compiler_theorem_summary' depends on axioms: [propext]
+'CSQIT_W1.CoreCollapse.input_must_be_empty' depends on axioms: [propext]
+'CSQIT_W1.CoreCollapse.input_length_zero' depends on axioms: [propext]
+'CSQIT_W1.CoreCollapse.no_causal_input' depends on axioms: [propext]
+'CSQIT_W1.CoreCollapse.no_satisfiable_weaving_premise' depends on axioms: [propext]
+'CSQIT_W1.CoreCollapse.axiomD_weaving_premise_false' depends on axioms: [propext]
+'CSQIT_W1.CoreCollapse.hypothetical_weaving_axiom_equivalent_to_true' depends on axioms: [propext]
+'CSQIT_W1.CoreCollapse.output_compose_is_right' does not depend on any axioms
+'CSQIT_W1.CoreCollapse.core_collapse_summary' depends on axioms: [propext]
+'CSQIT_W1.CrossConsistency.base_e1' does not depend on any axioms
+'CSQIT_W1.CrossConsistency.base_e4' does not depend on any axioms
+'CSQIT_W1.CrossConsistency.base_N' does not depend on any axioms
+'CSQIT_W1.CrossConsistency.alpha_int_part' does not depend on any axioms
+'CSQIT_W1.CrossConsistency.alpha_fraction_cross' does not depend on any axioms
+'CSQIT_W1.CrossConsistency.alpha_fraction_denom' does not depend on any axioms
+'CSQIT_W1.CrossConsistency.Omega_b_cross' does not depend on any axioms
+'CSQIT_W1.CrossConsistency.Omega_Lambda_sq' does not depend on any axioms
+'CSQIT_W1.CrossConsistency.Omega_Lambda_growth' does not depend on any axioms
+'CSQIT_W1.CrossConsistency.Omega_DM_cross' does not depend on any axioms
+'CSQIT_W1.CrossConsistency.Omega_sum_int' does not depend on any axioms
+'CSQIT_W1.CrossConsistency.duality' does not depend on any axioms
+'CSQIT_W1.CrossConsistency.M_P0_num_pos' does not depend on any axioms
+'CSQIT_W1.CrossConsistency.M_P0_denom_pos' does not depend on any axioms
+'CSQIT_W1.CrossConsistency.primes_pos' does not depend on any axioms
+'CSQIT_W1.CrossConsistency.derived_pos' does not depend on any axioms
+'CSQIT_W1.CrossConsistency.global_consistency_Z' does not depend on any axioms
+'CSQIT_W1.CurvatureEnergyRefutation.ce_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.CurvatureEnergyRefutation.ce_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.CurvatureEnergyRefutation.rpow_eighth_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.CurvatureEnergyRefutation.curvature_energy_not_strict_decreasing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.CurvatureEnergyRefutation.curvature_energy_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.declaration_closure0_eq_8' depends on axioms: [propext]
+'CSQIT_W1.declaration_closure1_eq_64' depends on axioms: [propext]
+'CSQIT_W1.declaration_totalClosure_eq_420' does not depend on any axioms
+'CSQIT_W1.declaration_p1_eq_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.declaration_p2_eq_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.declaration_p3_eq_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.declaration_p4_eq_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.declaration_inverseAlpha_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.declaration_alpha_inv_mkBase_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.declaration_attractor_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.declaration_alpha_inv_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.declaration_e4_eq_210' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.declaration_closureN_eq_2e4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.amplitude_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.totalClosure_eq_420' does not depend on any axioms
+'CSQIT_W1.Foundation.totalClosure_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.inverseAlpha_eq_137_036' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.hubbleConstant_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.inverseAlpha_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.observerBridge_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.darkEnergyNum_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.S_eq_17' depends on axioms: [propext]
+'CSQIT_W1.Foundation.darkEnergyNum_eq_289' depends on axioms: [propext]
+'CSQIT_W1.Foundation.weavingStiffnessBase_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.projectiveScale_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.projectiveScale_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.projectiveScale_lt_two_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.tendsto_n_over_n_plus_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.projective_scale_tendsto_two_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.speedOfLight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.speedOfLight_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.speedOfLight_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.speedOfLight_current_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.speedOfLight_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.speedOfLight_same_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.speedOfLight_QCD_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.entangled_iff_same_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.entangled_phaseDistance_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.entangled_same_speedOfLight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.entangled_relative_speed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.entangled_is_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.closure_sequence_extended_values' depends on axioms: [propext]
+'CSQIT_W1.Foundation.closure_sequence_extended_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.ClosureMap8.SU3_generators_eq_8' depends on axioms: [propext]
+'CSQIT_W1.Foundation.ClosureMap8.period2_eq_8' does not depend on any axioms
+'CSQIT_W1.Foundation.ClosureMap8.period3_eq_8' does not depend on any axioms
+'CSQIT_W1.Foundation.ClosureMap8.shell_n2_eq_8' does not depend on any axioms
+'CSQIT_W1.Foundation.ClosureMap8.closure8_eq_SU3_generators' depends on axioms: [propext]
+'CSQIT_W1.Foundation.ClosureMap64.genetic_code_eq_64' depends on axioms: [propext]
+'CSQIT_W1.Foundation.ClosureMap64.Fin8_closure_eq_64' depends on axioms: [propext]
+'CSQIT_W1.Foundation.ClosureMap64.closure64_eq_genetic_code' depends on axioms: [propext]
+'CSQIT_W1.Foundation.ClosureMap64.closure64_eq_Fin8_closure' depends on axioms: [propext]
+'CSQIT_W1.Foundation.ClosureMap420.codon_distribution_eq_420_over_7_plus_1' does not depend on any axioms
+'CSQIT_W1.Foundation.ClosureMap420.totalClosure_eq_7_times_60' does not depend on any axioms
+'CSQIT_W1.Foundation.ClosureMap420.totalClosure_eq_8_times_52_plus_4' does not depend on any axioms
+'CSQIT_W1.Foundation.ClosureMap420.totalClosure_over_8_eq_52p5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.Foundation.ClosureMap840.closure840_eq_2_times_420' does not depend on any axioms
+'CSQIT_W1.Foundation.ClosureMap840.triple_group_lcm_eq_840' does not depend on any axioms
+'CSQIT_W1.Foundation.ClosureMap840.closure840_eq_triple_group_lcm' does not depend on any axioms
+'CSQIT_W1.Foundation.ExtendedClosureMaps.closure8_plus_64_eq_72' does not depend on any axioms
+'CSQIT_W1.Foundation.ExtendedClosureMaps.closure8_plus_64_eq_hafnium' does not depend on any axioms
+'CSQIT_W1.Foundation.ExtendedClosureMaps.closure8_times_64_eq_512' does not depend on any axioms
+'CSQIT_W1.Foundation.ExtendedClosureMaps.closure420_minus_64_eq_356' does not depend on any axioms
+'CSQIT_W1.Foundation.ExtendedClosureMaps.closure840_minus_420_eq_420' does not depend on any axioms
+'CSQIT_W1.Foundation.ExtendedClosureMaps.closure840_over_8_eq_105' does not depend on any axioms
+'CSQIT_W1.Foundation.ExtendedClosureMaps.closure8_times_7_eq_56' does not depend on any axioms
+'CSQIT_W1.Foundation.ExtendedClosureMaps.closure8_times_7_eq_barium' does not depend on any axioms
+'CSQIT_W1.Foundation.ExtendedClosureMaps.closure64_over_8_eq_8' does not depend on any axioms
+'CSQIT_W1.Foundation.ExtendedClosureMaps.closure64_over_8_eq_p1_cube' depends on axioms: [propext]
+'CSQIT_W1.Foundation.ExtendedClosureMaps.closure840_over_420_eq_2' does not depend on any axioms
+'CSQIT_W1.Foundation.PeriodicTableMaps.period1_eq_closure8_div_4' does not depend on any axioms
+'CSQIT_W1.Foundation.PeriodicTableMaps.period2_eq_closure8' does not depend on any axioms
+'CSQIT_W1.Foundation.PeriodicTableMaps.period3_eq_closure8' does not depend on any axioms
+'CSQIT_W1.Foundation.PeriodicTableMaps.total_periods_eq_7' does not depend on any axioms
+'CSQIT_W1.Foundation.PeriodicTableMaps.periods_times_A5_eq_totalClosure' does not depend on any axioms
+'CSQIT_W1.Foundation.PeriodicTableMaps.periods_times_totalClosure_eq_2940' does not depend on any axioms
+'CSQIT_W1.Foundation.PlanckMassDerivation.weavingStiffnessBase_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.Foundation.PlanckMassDerivation.timeCircleCircumference_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.Foundation.PlanckMassDerivation.totalClosure_prime_factorization' depends on axioms: [propext]
+'CSQIT_W1.Foundation.PlanckMassDerivation.spinNetworkExponent_eq_5' does not depend on any axioms
+'CSQIT_W1.Foundation.PlanckMassDerivation.spinNetworkDimension_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.Foundation.PlanckMassDerivation.planckMass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Foundation.PlanckMassDerivation.weavingStiffnessBase_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.Foundation.PlanckMassDerivation.timeCircleCircumference_from_topology' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.Foundation.PlanckMassDerivation.meaningfulCodons_from_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.Foundation.PlanckMassDerivation.planckMass_full_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.Foundation.PlanckMassDerivation.gravitationalConstant_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.Foundation.PlanckMassDerivation.planckMass_sqrt_c_over_G' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.GenerationBridge.A4_order_decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.GenerationBridge.A5_order_decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.GenerationBridge.PSL27_order_decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.GenerationBridge.hurwitz_orders_eq_base_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.V12.GravitationalAnomaly.weave_curvature_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.V12.GravitationalAnomaly.weave_curvature_strictly_decreasing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT.V12.GravitationalAnomaly.curvature_jump_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.V12.GravitationalAnomaly.curvature_jump_at_8_conditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT.V12.GravitationalAnomaly.curvature_jump_at_420_conditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT.V12.GravitationalAnomaly.gravitational_anomaly_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.p1_common_to_all_groups' depends on axioms: [propext]
+'CSQIT.p2_common_to_all_groups' depends on axioms: [propext]
+'CSQIT.p3_unique_to_A5' depends on axioms: [propext]
+'CSQIT.p4_unique_to_PSL27' depends on axioms: [propext]
+'CSQIT.baseP_is_union_of_group_prime_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.triangle_233_is_spherical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.triangle_235_is_compact_hurwitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.triangle_237_is_hyperbolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.three_triangle_types_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.three_minimal_quotient_orders' does not depend on any axioms
+'CSQIT.three_quotient_prime_factors' depends on axioms: [propext]
+'CSQIT.three_triangle_quotients_give_baseP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.baryon_numerator_eq_A5_3cycle_count' depends on axioms: [propext]
+'CSQIT.Omega_b_eq_20_div_420' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.dark_energy_eq_S_sq' depends on axioms: [propext]
+'CSQIT.Omega_Lambda_eq_289_div_420' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.dark_matter_eq_111' depends on axioms: [propext]
+'CSQIT.dark_matter_eq_3_times_S_plus_baryon' depends on axioms: [propext]
+'CSQIT.Omega_DM_eq_111_div_420' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.three_locks_sum_eq_total' depends on axioms: [propext]
+'CSQIT.three_locks_sum_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.DM_plus_DE_eq_baryon_sq' depends on axioms: [propext]
+'CSQIT.S_plus_baryon_eq_37' depends on axioms: [propext]
+'CSQIT.v11_Omega_b_eq_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.v11_Omega_DM_eq_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.v11_Omega_Lambda_eq_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.ideal_count_eq_137' depends on axioms: [propext]
+'CSQIT.measurement_cost_eq_9_250' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.inverseAlpha_from_group_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.inverseAlpha_all_from_baseP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.PSL27_max_irrep_eq_closure0' does not depend on any axioms
+'CSQIT.PSL27_has_p4' depends on axioms: [propext, Quot.sound]
+'CSQIT.PSL27_has_p2' depends on axioms: [propext, Quot.sound]
+'CSQIT.A5_max_irrep_eq_p3' does not depend on any axioms
+'CSQIT.A4_max_irrep_eq_p2' does not depend on any axioms
+'CSQIT.three_max_irreps_eq_baseP_and_closure0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.PSL27_cc_sum_eq_order' depends on axioms: [propext]
+'CSQIT.PSL27_first3_cc_sum_eq_closure1' depends on axioms: [propext]
+'CSQIT.PSL27_first3_cc_from_baseP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.scale_rational_eq_53_50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.scale_rational_all_from_baseP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.instances_differ' does not depend on any axioms
+'IndependenceCheck.axioms_hold_for_all_params' does not depend on any axioms
+'IndependenceCheck.paramClosure_matches_totalClosure' does not depend on any axioms
+'IndependenceCheck.paramClosure_13_60_168_eq_5460' does not depend on any axioms
+'IndependenceCheck.group_orders_unconstrained' does not depend on any axioms
+'IndependenceCheck.paramBridge_2_3_5_eq_250_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.paramBridge_2_3_7_eq_686_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.observer_bridge_unconstrained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.no_determiner' does not depend on any axioms
+'IndependenceCheck.paramClosure_12_60_168_ne_13_60_168' does not depend on any axioms
+'IndependenceCheck.closure_not_determined_by_fields' does not depend on any axioms
+'IndependenceCheck.order12_not_determined_by_fields' does not depend on any axioms
+'IndependenceCheck.order60_not_determined_by_fields' does not depend on any axioms
+'IndependenceCheck.order168_not_determined_by_fields' does not depend on any axioms
+'IndependenceCheck.bridge_not_determined_by_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.paramAlphaInv_2_3_5_7_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.alpha_inv_not_determined_by_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.level64_not_determined_by_fields' depends on axioms: [propext]
+'IndependenceCheck.forty_two_unique_of_base' depends on axioms: [propext]
+'IndependenceCheck.one_o_five_unique_of_base' depends on axioms: [propext]
+'IndependenceCheck.two_eighty_nine_unique_of_base' depends on axioms: [propext]
+'IndependenceCheck.eight_unique_of_base' depends on axioms: [propext]
+'IndependenceCheck.eight_forty_unique_of_orders' does not depend on any axioms
+'IndependenceCheck.totalClosure_unique_of_orders' does not depend on any axioms
+'IndependenceCheck.omega_Lambda_encoding_unique_of_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.hubbleModel_30_eq_hubbleConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.hubble_not_determined_by_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.altBase_e1_eq_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.altBase_e3_eq_309' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.identity_42_fails_on_altBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.identity_p1p2p4_fails_on_altBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.div3_rule_gives_280_not_420' does not depend on any axioms
+'IndependenceCheck.lcm_redundancy_of_12' does not depend on any axioms
+'IndependenceCheck.omega_sum_fails_on_alt_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.ClosureSystem.eval_determined' does not depend on any axioms
+'IndependenceCheck.ClosureSystem.eval_cons' does not depend on any axioms
+'IndependenceCheck.ClosureSystem.eval_anti_mono_concrete' depends on axioms: [propext]
+'IndependenceCheck.canonicalClosureSystem_eval_eq_420' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.drop12_eval_eq_420' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.drop60_eval_ne_420' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.drop168_eval_ne_420' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.canonicalClosure_minimal_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.satisfiesQ_iff_nat_add' depends on axioms: [propext, Quot.sound]
+'IndependenceCheck.nat_quad_char' depends on axioms: [propext]
+'IndependenceCheck.quad_char_int' depends on axioms: [propext, Quot.sound]
+'IndependenceCheck.vieta_partner' depends on axioms: [propext, Quot.sound]
+'IndependenceCheck.a_le_abs_K_plus_abs_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.solsUpTo_12_eq' depends on axioms: [propext]
+'IndependenceCheck.satisfiesQ_iff_quad' depends on axioms: [propext, Quot.sound]
+'IndependenceCheck.sat_family_2_3_5_7' depends on axioms: [propext]
+'IndependenceCheck.sat_family_2_3_5_10' depends on axioms: [propext]
+'IndependenceCheck.sat_family_2_3_7_6' depends on axioms: [propext]
+'IndependenceCheck.sat_family_2_3_12_7' depends on axioms: [propext]
+'IndependenceCheck.sat_family_1_3_11_12' depends on axioms: [propext]
+'IndependenceCheck.sat_family_2_9_1_9' depends on axioms: [propext]
+'IndependenceCheck.sat_family_2_4_6_4' depends on axioms: [propext]
+'IndependenceCheck.sols_outside_range_17_2_7_3' depends on axioms: [propext]
+'IndependenceCheck.sols_outside_range_60_3_5_7' depends on axioms: [propext]
+'IndependenceCheck.sols_outside_range_42_2_5_7' depends on axioms: [propext]
+'IndependenceCheck.solsAnyUpTo_12_count' depends on axioms: [propext]
+'IndependenceCheck.frac_sum_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.altOmegaSum_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.omega_sum_one_with_N_ne_420' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.altOmegaSum_420_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.nat_div_div_dvd' depends on axioms: [propext]
+'IndependenceCheck.nat_div_div_dvd_corollary' depends on axioms: [propext]
+'IndependenceCheck.ClosureSystem.eval_mono_cons' depends on axioms: [propext, Quot.sound]
+'IndependenceCheck.ClosureSystem.eval_anti_mono_divisor' depends on axioms: [propext]
+'IndependenceCheck.ClosureSystem.eval_anti_mono_divisor_canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'IndependenceCheck.no_sol_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.no_sol_232' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.no_sol_233' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.no_sol_235_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.prime_solution_lex_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.primeSolsUpTo_12_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.satisfiesQ_iff_weaving' depends on axioms: [propext, Quot.sound]
+'IndependenceCheck.mkBase_is_min_prime_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.no_infinite_decomposition' depends on axioms: [propext, Quot.sound]
+'IndependenceCheck.exists_prime_factor_ge2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.prime_factorization_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.prime_lt_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.mkBase_slots_are_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.tower_determined_by_individuals' depends on axioms: [propext]
+'IndependenceCheck.closure_tower_accumulates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependenceCheck.hierarchy_picture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Main.csqit_w1_final_synthesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.Main.csqit_w1_no_external_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.MinimalCost.WeavingBase.e1_mkBase_eq_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.MinimalCost.WeavingBase.e2_mkBase_eq_101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.MinimalCost.WeavingBase.e3_mkBase_eq_247' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.MinimalCost.WeavingBase.e4_mkBase_eq_210' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.MinimalCost.WeavingBase.closure_N_mkBase_eq_420' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.MinimalCost.WeavingBase.closure_N_is_2_times_e4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.MinimalCost.WeavingBase.alpha_inv_mkBase_eq_137p036' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.MinimalCost.WeavingBase.alpha_inv_integer_mkBase_eq_137' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.MinimalCost.WeavingBase.alpha_inv_fraction_mkBase_eq_9_over_250' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.MinimalCost.WeavingBase.alpha_inv_formula_base_in_P' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.MinimalCost.WeavingBase.closure_N_mkBase_eq_420'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.MinimalCost.WeavingBase.Omega_Lambda_mkBase_eq_289_over_420' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.MinimalCost.WeavingBase.Omega_baryon_mkBase_eq_20_over_420' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.MinimalCost.WeavingBase.Omega_darkmatter_mkBase_eq_111_over_420' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.MinimalCost.WeavingBase.Omega_total_is_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.MinimalCost.WeavingBase.Weaver_G_mkBase_eq_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.MinimalCost.WeavingBase.Weaver_Delta_mkBase_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.MinimalCost.WeavingBase.w_DE_mkBase_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.MinimalCost.WeavingBase.Weaver_Delta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.MinimalCost.WeavingBase.unification_summary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.ObserverLayering.alpha_level_n_eq_105' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.ObserverLayering.alpha_level_n_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.ObserverLayering.alpha_level_dvd_totalClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.ObserverLayering.alpha_level_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.ObserverLayering.cos_at_alpha_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.ObserverLayering.sin_at_alpha_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.ObserverLayering.weaver_radial_at_alpha_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.ObserverLayering.cp_phase_at_alpha_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.ObserverLayering.observed_equals_bare_at_alpha_level' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.ObserverLayering.observerBridge_mkBase_eq_250_over_9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.ObserverLayering.alpha_fraction_is_inv_observerBridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.ObserverLayering.alpha_inv_absolute_error_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.ObserverLayering.weaver_radial_at_DE_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.ObserverLayering.observed_energy_at_DE_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalConnect.darkEnergyEOS_eq_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalConnect.darkEnergyEOS_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalConnect.cosmic_sum_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalConnect.omega_values_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalConnect.omega_Lambda_eq_darkEnergyNum_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.PhysicalConnect.csqit_scaleFactor_eq_frac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalConnect.csqit_scaleFactor_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalConnect.csqit_w1_unified_summary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalPredictions.alpha_inv_rat_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalPredictions.alpha_inv_rat_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalPredictions.alpha_inv_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalPredictions.alpha_inv_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalPredictions.Omega_Lambda_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalPredictions.Omega_b_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalPredictions.sin2theta_W_candidate_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalPredictions.sin2theta_W_candidate_error_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.PhysicalPredictions.mp_over_me_integer_value' depends on axioms: [propext]
+'CSQIT_W1.PhysicalPredictions.mp_over_me_integer_factorization' depends on axioms: [propext]
+'CSQIT_W1.PhysicalPredictions.sin2theta_W_forced_by_attractor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.PhysicalPredictions.mp_over_me_integer_forced_by_attractor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.PhysicalPredictions.neutrinoMassRatioPrediction_eq_33' depends on axioms: [propext]
+'CSQIT_W1.PhysicalPredictions.theta13ratioPrediction_eq_16_over_105' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.PhysicalPredictions.theta23ratioPrediction_eq_89_over_105' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.PhysicalPredictions.theta13_plus_theta23_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalPredictions.theta12ratioPrediction_eq_7_over_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.PhysicalPredictions.mpMeFractionPrediction_eq_c1_over_c2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.PhysicalPredictions.cos2theta_W_candidate_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalPredictions.cos2theta_W_candidate_error_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.PhysicalPredictions.cos2theta_W_forced_by_attractor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.PhysicalPredictions.sin2theta_C_candidate_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalPredictions.sin2theta_C_candidate_error_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.PhysicalPredictions.lambda_CKM_candidate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalPredictions.H0_candidate_rat_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalPredictions.H0_candidate_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalPredictions.alpha_s_candidate_rat_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalPredictions.alpha_s_candidate_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalPredictions.r_p_candidate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalPredictions.Omega_DM_candidate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalPredictions.Sum_m_nu_candidate_rat_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalPredictions.cos_theta_W_tree_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.PhysicalPredictions.mW_over_mZ_candidate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.QuantumCorrection.e1_sq_sub_e3_eq_p1p2p4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.QuantumCorrection.e3_from_e1_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.QuantumCorrection.Omega_Lambda_obs_mol_eq_267' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.QuantumCorrection.Omega_Lambda_obs_mkBase_eq_267_over_420' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.QuantumCorrection.Omega_b_obs_mol_eq_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.QuantumCorrection.Omega_b_obs_mkBase_eq_21_over_420' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.QuantumCorrection.Omega_DM_obs_mkBase_eq_132_over_420' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.QuantumCorrection.Omega_sum_obs_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.QuantumCorrection.obs_molecular_sum_eq_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.V12.QuantumTimeCircle.step_phase_shift_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.V12.QuantumTimeCircle.step_phase_shift_lt_two_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.V12.QuantumTimeCircle.time_reversal_conjugates_amplitude' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT.V12.QuantumTimeCircle.berry_phase_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.SequenceStructure.seq_0_eq_2' does not depend on any axioms
+'CSQIT_W1.SequenceStructure.seq_1_eq_3' does not depend on any axioms
+'CSQIT_W1.SequenceStructure.seq_2_eq_5' does not depend on any axioms
+'CSQIT_W1.SequenceStructure.seq_3_eq_7' does not depend on any axioms
+'CSQIT_W1.SequenceStructure.seq_4_eq_9' does not depend on any axioms
+'CSQIT_W1.SequenceStructure.seq_5_eq_11' does not depend on any axioms
+'CSQIT_W1.SequenceStructure.seq_6_eq_13' does not depend on any axioms
+'CSQIT_W1.SequenceStructure.seq_7_eq_15' does not depend on any axioms
+'CSQIT_W1.SequenceStructure.first_four_terms_eq_base' depends on axioms: [propext, Quot.sound]
+'CSQIT_W1.SequenceStructure.sum_first_four_eq_17' does not depend on any axioms
+'CSQIT_W1.SequenceStructure.sum_square_eq_289' depends on axioms: [propext]
+'CSQIT_W1.SequenceStructure.product_terms_234_eq_105' does not depend on any axioms
+'CSQIT_W1.SequenceStructure.closure_from_sequence' depends on axioms: [propext]
+'CSQIT_W1.SequenceStructure.closure_equals_4_times_105' depends on axioms: [propext]
+'CSQIT_W1.SequenceStructure.A4_from_sequence' depends on axioms: [propext]
+'CSQIT_W1.SequenceStructure.A5_from_sequence' depends on axioms: [propext]
+'CSQIT_W1.SequenceStructure.PSL_from_sequence' depends on axioms: [propext]
+'CSQIT_W1.SequenceStructure.seq_0_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.SequenceStructure.seq_1_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.SequenceStructure.seq_2_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.SequenceStructure.seq_3_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.SequenceStructure.seq_4_not_prime' depends on axioms: [propext]
+'CSQIT_W1.SequenceStructure.first_four_all_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.SequenceStructure.seq_4_first_composite' depends on axioms: [propext]
+'CSQIT_W1.SequenceStructure.union_of_prime_factors_eq_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.SequenceStructure.first_four_eq_union_of_group_factors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.SequenceStructure.trunc3_misses_PSL' depends on axioms: [propext, Quot.sound]
+'CSQIT_W1.SequenceStructure.seq_68_eq_137' does not depend on any axioms
+'CSQIT_W1.SequenceStructure.nat_prime_137' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.SequenceStructure.MUST_HAVE_eq_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.SequenceStructure.base_23_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.SequenceStructure.base_235_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.SequenceStructure.base_237_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.SequenceStructure.base_2_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.SequenceStructure.base_2357_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.SequenceStructure.eleven_not_in_MUST_HAVE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.SequenceStructure.base_235711_has_redundancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.SequenceStructure.base_uniqueness_by_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.SequenceStructure.unique_base_is_2357' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.SequenceStructure.removing_2_breaks_A4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.SequenceStructure.removing_3_breaks_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.SequenceStructure.removing_5_breaks_A5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.SequenceStructure.removing_7_breaks_PSL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.V12.TopologicalTime.projective_time_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.V12.TopologicalTime.projective_time_tends_to_two_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.V12.TopologicalTime.projective_time_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.V12.TopologicalTime.time_emergent_holds' does not depend on any axioms
+'CSQIT_W1.TwoAdicStructure.Omega_odd_core_eq_105' does not depend on any axioms
+'CSQIT_W1.TwoAdicStructure.Omega_odd_core_eq_formula' does not depend on any axioms
+'CSQIT_W1.TwoAdicStructure.A4_odd_part_divides_Omega' depends on axioms: [propext]
+'CSQIT_W1.TwoAdicStructure.A5_odd_part_divides_Omega' depends on axioms: [propext]
+'CSQIT_W1.TwoAdicStructure.PSL27_odd_part_divides_Omega' depends on axioms: [propext]
+'CSQIT_W1.TwoAdicStructure.all_odd_parts_divide_Omega' depends on axioms: [propext]
+'CSQIT_W1.TwoAdicStructure.lcm_of_three' does not depend on any axioms
+'CSQIT_W1.TwoAdicStructure.totalClosure_2adic' does not depend on any axioms
+'CSQIT_W1.TwoAdicStructure.totalClosure_is_lcm_div2' does not depend on any axioms
+'CSQIT_W1.TwoAdicStructure.e4_2adic' does not depend on any axioms
+'CSQIT_W1.TwoAdicStructure.totalClosure_eq_2xe4' does not depend on any axioms
+'CSQIT_W1.TwoAdicStructure.closure0_eq_8' does not depend on any axioms
+'CSQIT_W1.TwoAdicStructure.closure0_eq_2_cubed' depends on axioms: [propext]
+'CSQIT_W1.TwoAdicStructure.closure1_eq_64' does not depend on any axioms
+'CSQIT_W1.TwoAdicStructure.closure1_eq_2_sixth' depends on axioms: [propext]
+'CSQIT_W1.TwoAdicStructure.closure1_eq_closure0_squared' depends on axioms: [propext]
+'CSQIT_W1.TwoAdicStructure.closure2_decomp' depends on axioms: [propext]
+'CSQIT_W1.TwoAdicStructure.closure3_decomp' depends on axioms: [propext]
+'CSQIT_W1.TwoAdicStructure.closure4_decomp' depends on axioms: [propext]
+'CSQIT_W1.TwoAdicStructure.closure5_decomp' depends on axioms: [propext]
+'CSQIT_W1.TwoAdicStructure.closure6_decomp' depends on axioms: [propext]
+'CSQIT_W1.TwoAdicStructure.closure7_decomp' depends on axioms: [propext]
+'CSQIT_W1.TwoAdicStructure.closure_recurrence' does not depend on any axioms
+'CSQIT_W1.TwoAdicStructure.why_4_and_8' depends on axioms: [propext]
+'CSQIT_W1.TwoAdicStructure.global_two_adic_consistency' depends on axioms: [propext]
+'CSQIT_W1.TwoAspect.output_degenerate_theorem' does not depend on any axioms
+'CSQIT_W1.TwoAspect.amplitude_injective_implies_left_mul_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.TwoAspect.amplitude_injective_implies_left_transitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.TwoAspect.standard_theory_two_aspect_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.TwoAspect.standard_theory_no_two_aspect_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.TwoAspect.two_aspect_summary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.TwoAspectNoFinite.amplitude_injective_implies_compose_comm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.TwoAspectNoFinite.compose_comm_implies_output_const' does not depend on any axioms
+'CSQIT_W1.TwoAspectNoFinite.two_aspect_dichotomy_no_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.TwoAspectNoFinite.no_two_aspect_balance_no_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.WeaverPopulation.alpha_inv_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.WeaverPopulation.closure_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.WeaverPopulation.denominator_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.WeaverPopulation.alpha_inv_exact_eq_inverseFineStructure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.WeaverPopulation.closure_exact_eq_totalClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.WeaverPopulation.w_DE_at_1_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.WeaverPopulation.w_DE_at_8_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.WeaverPopulation.weaver_maintenance_cost_strictly_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_W1.WeaverPopulation.w_DE_always_gt_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.WeaverPopulation.w_DE_strictly_increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_W1.WeaverPopulation.w_DE_tendsto_neg_one_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

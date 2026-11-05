@@ -1,0 +1,475 @@
+full_name	axioms
+CSQIT.V12.AlgebraicTimeCircle.phase_angle_strictMono	propext, Classical.choice, Quot.sound
+CSQIT.V12.AlgebraicTimeCircle.curvature_energy_log_normal	propext, Classical.choice, Quot.sound
+CSQIT.V12.AlgebraicTimeCircle.weaver_mass_scale_conditional	propext, Classical.choice, Quot.sound
+CSQIT.V12.AlgebraicTimeCircle.time_reversal_symmetry_conditional	propext, Classical.choice, Quot.sound
+CSQIT.V12.AlgebraicTimeCircle.ourUniverse_period_eq_totalClosure	propext, Classical.choice, Quot.sound
+CSQIT.V12.AlgebraicTimeCircle.weaver_modulation_amplitude_pos	propext, Classical.choice, Quot.sound
+CSQIT.V12.AlgebraicTimeCircle.weaver_modulation_amplitude_lt_1	propext, Classical.choice, Quot.sound
+CSQIT.V12.AlgebraicTimeCircle.cp_phase_zero_at_dark_energy_closure	propext, Classical.choice, Quot.sound
+CSQIT.V12.AlgebraicTimeCircle.radial_modulation_at_dark_energy_closure	propext, Classical.choice, Quot.sound
+CSQIT.V12.AlgebraicTimeCircle.observed_energy_at_dark_energy_closure	propext, Classical.choice, Quot.sound
+CSQIT.V12.AlgebraicTimeCircle.cp_phase_zero_at_gut_closure	propext, Classical.choice, Quot.sound
+CSQIT.V12.AlgebraicTimeCircle.strong_cp_naturalness_theorem	propext, Classical.choice, Quot.sound
+CSQIT.V12.AlgebraicTimeCircle.weak_parity_violation_theorem	propext, Classical.choice, Quot.sound
+CSQIT.V12.AlgebraicTimeCircle.strong_cp_phase_lt_weak_cp_phase	propext, Classical.choice, Quot.sound
+CSQIT_W1.AttractorPrototype.lock_p1_eq_2	propext, Classical.choice, Quot.sound
+CSQIT_W1.AttractorPrototype.lock_p2_eq_3	propext, Classical.choice, Quot.sound
+CSQIT_W1.AttractorPrototype.lock_p4_eq_7	propext, Classical.choice, Quot.sound
+CSQIT_W1.AttractorPrototype.lock_p3_eq_5	propext, Classical.choice, Quot.sound
+CSQIT_W1.AttractorPrototype.attractor_unique	propext, Classical.choice, Quot.sound
+CSQIT.V12.AxiomDerivation.weave_fixed_point_unique	propext, Classical.choice, Quot.sound
+CSQIT.V12.AxiomDerivation.consensus_rate_eq_speedOfLight	propext, Classical.choice, Quot.sound
+CSQIT.V12.AxiomDerivation.consensus_rate_nonincreasing	propext, Classical.choice, Quot.sound
+CSQIT.V12.AxiomDerivation.consensus_iterate_all_amplitude_equal	propext, Classical.choice, Quot.sound
+CSQIT.V12.AxiomDerivation.consensus_discrepancy_nonincreasing	propext, Classical.choice, Quot.sound
+CSQIT_W1.AxiomIndependence.minimal_core_collapse	propext
+CSQIT.V12.Unified.Models.AxionDarkEnergy.total_action_linear_decomposition	propext, Classical.choice, Quot.sound
+CSQIT.V12.Unified.Models.AxionDarkEnergy.axion_mass_topological_solution	propext, Classical.choice, Quot.sound
+CSQIT.V12.Unified.Models.AxionDarkEnergy.axion_mass_Hubble_locking	propext, Classical.choice, Quot.sound
+CSQIT.V12.Unified.Models.AxionDarkEnergy.axion_mass_prediction_value	propext, Classical.choice, Quot.sound
+CSQIT.V12.CSQITWeaver.dark_energy_eq_of_state_conditional	propext, Classical.choice, Quot.sound
+CSQIT.V12.CSQITWeaver.weaver_phase_is_pi	propext, Classical.choice, Quot.sound
+CSQIT_W1.CompilerAxioms.core_collapse	propext
+CSQIT_W1.CompilerAxioms.core_collapse_length_zero	propext
+CSQIT_W1.CompilerAxioms.no_dependency	propext
+CSQIT_W1.CompilerAxioms.no_nonempty_dependency	propext
+CSQIT_W1.CompilerAxioms.core_collapse_independent_of_output	propext
+CSQIT_W1.CompilerAxioms.compiler_theorem_summary	propext
+CSQIT_W1.CoreCollapse.input_must_be_empty	propext
+CSQIT_W1.CoreCollapse.input_length_zero	propext
+CSQIT_W1.CoreCollapse.no_causal_input	propext
+CSQIT_W1.CoreCollapse.no_satisfiable_weaving_premise	propext
+CSQIT_W1.CoreCollapse.axiomD_weaving_premise_false	propext
+CSQIT_W1.CoreCollapse.hypothetical_weaving_axiom_equivalent_to_true	propext
+CSQIT_W1.CoreCollapse.output_compose_is_right	none
+CSQIT_W1.CoreCollapse.core_collapse_summary	propext
+CSQIT_W1.CrossConsistency.base_e1	none
+CSQIT_W1.CrossConsistency.base_e4	none
+CSQIT_W1.CrossConsistency.base_N	none
+CSQIT_W1.CrossConsistency.alpha_int_part	none
+CSQIT_W1.CrossConsistency.alpha_fraction_cross	none
+CSQIT_W1.CrossConsistency.alpha_fraction_denom	none
+CSQIT_W1.CrossConsistency.Omega_b_cross	none
+CSQIT_W1.CrossConsistency.Omega_Lambda_sq	none
+CSQIT_W1.CrossConsistency.Omega_Lambda_growth	none
+CSQIT_W1.CrossConsistency.Omega_DM_cross	none
+CSQIT_W1.CrossConsistency.Omega_sum_int	none
+CSQIT_W1.CrossConsistency.duality	none
+CSQIT_W1.CrossConsistency.M_P0_num_pos	none
+CSQIT_W1.CrossConsistency.M_P0_denom_pos	none
+CSQIT_W1.CrossConsistency.primes_pos	none
+CSQIT_W1.CrossConsistency.derived_pos	none
+CSQIT_W1.CrossConsistency.global_consistency_Z	none
+CSQIT_W1.CurvatureEnergyRefutation.ce_eight	propext, Classical.choice, Quot.sound
+CSQIT_W1.CurvatureEnergyRefutation.ce_one	propext, Classical.choice, Quot.sound
+CSQIT_W1.CurvatureEnergyRefutation.rpow_eighth_lt_one	propext, Classical.choice, Quot.sound
+CSQIT_W1.CurvatureEnergyRefutation.curvature_energy_not_strict_decreasing	propext, Classical.choice, Quot.sound
+CSQIT_W1.CurvatureEnergyRefutation.curvature_energy_counterexample	propext, Classical.choice, Quot.sound
+CSQIT_W1.declaration_closure0_eq_8	propext
+CSQIT_W1.declaration_closure1_eq_64	propext
+CSQIT_W1.declaration_totalClosure_eq_420	none
+CSQIT_W1.declaration_p1_eq_2	propext, Classical.choice, Quot.sound
+CSQIT_W1.declaration_p2_eq_3	propext, Classical.choice, Quot.sound
+CSQIT_W1.declaration_p3_eq_5	propext, Classical.choice, Quot.sound
+CSQIT_W1.declaration_p4_eq_7	propext, Classical.choice, Quot.sound
+CSQIT_W1.declaration_inverseAlpha_eq	propext, Classical.choice, Quot.sound
+CSQIT_W1.declaration_alpha_inv_mkBase_eq	propext, Classical.choice, Quot.sound
+CSQIT_W1.declaration_attractor_unique	propext, Classical.choice, Quot.sound
+CSQIT_W1.declaration_alpha_inv_consistency	propext, Classical.choice, Quot.sound
+CSQIT_W1.declaration_e4_eq_210	propext, Classical.choice, Quot.sound
+CSQIT_W1.declaration_closureN_eq_2e4	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.amplitude_ne_zero	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.totalClosure_eq_420	none
+CSQIT_W1.Foundation.totalClosure_pos	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.inverseAlpha_eq_137_036	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.hubbleConstant_eq	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.inverseAlpha_pos	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.observerBridge_pos	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.darkEnergyNum_pos	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.S_eq_17	propext
+CSQIT_W1.Foundation.darkEnergyNum_eq_289	propext
+CSQIT_W1.Foundation.weavingStiffnessBase_pos	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.projectiveScale_nonneg	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.projectiveScale_strictMono	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.projectiveScale_lt_two_pi	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.tendsto_n_over_n_plus_one	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.projective_scale_tendsto_two_pi	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.speedOfLight_pos	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.speedOfLight_strictAnti	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.speedOfLight_tendsto_zero	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.speedOfLight_current_eq	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.speedOfLight_ratio	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.speedOfLight_same_n	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.speedOfLight_QCD_ratio	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.entangled_iff_same_n	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.entangled_phaseDistance_zero	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.entangled_same_speedOfLight	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.entangled_relative_speed_zero	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.entangled_is_equivalence	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.closure_sequence_extended_values	propext
+CSQIT_W1.Foundation.closure_sequence_extended_pos	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.ClosureMap8.SU3_generators_eq_8	propext
+CSQIT_W1.Foundation.ClosureMap8.period2_eq_8	none
+CSQIT_W1.Foundation.ClosureMap8.period3_eq_8	none
+CSQIT_W1.Foundation.ClosureMap8.shell_n2_eq_8	none
+CSQIT_W1.Foundation.ClosureMap8.closure8_eq_SU3_generators	propext
+CSQIT_W1.Foundation.ClosureMap64.genetic_code_eq_64	propext
+CSQIT_W1.Foundation.ClosureMap64.Fin8_closure_eq_64	propext
+CSQIT_W1.Foundation.ClosureMap64.closure64_eq_genetic_code	propext
+CSQIT_W1.Foundation.ClosureMap64.closure64_eq_Fin8_closure	propext
+CSQIT_W1.Foundation.ClosureMap420.codon_distribution_eq_420_over_7_plus_1	none
+CSQIT_W1.Foundation.ClosureMap420.totalClosure_eq_7_times_60	none
+CSQIT_W1.Foundation.ClosureMap420.totalClosure_eq_8_times_52_plus_4	none
+CSQIT_W1.Foundation.ClosureMap420.totalClosure_over_8_eq_52p5	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.ClosureMap840.closure840_eq_2_times_420	none
+CSQIT_W1.Foundation.ClosureMap840.triple_group_lcm_eq_840	none
+CSQIT_W1.Foundation.ClosureMap840.closure840_eq_triple_group_lcm	none
+CSQIT_W1.Foundation.ExtendedClosureMaps.closure8_plus_64_eq_72	none
+CSQIT_W1.Foundation.ExtendedClosureMaps.closure8_plus_64_eq_hafnium	none
+CSQIT_W1.Foundation.ExtendedClosureMaps.closure8_times_64_eq_512	none
+CSQIT_W1.Foundation.ExtendedClosureMaps.closure420_minus_64_eq_356	none
+CSQIT_W1.Foundation.ExtendedClosureMaps.closure840_minus_420_eq_420	none
+CSQIT_W1.Foundation.ExtendedClosureMaps.closure840_over_8_eq_105	none
+CSQIT_W1.Foundation.ExtendedClosureMaps.closure8_times_7_eq_56	none
+CSQIT_W1.Foundation.ExtendedClosureMaps.closure8_times_7_eq_barium	none
+CSQIT_W1.Foundation.ExtendedClosureMaps.closure64_over_8_eq_8	none
+CSQIT_W1.Foundation.ExtendedClosureMaps.closure64_over_8_eq_p1_cube	propext
+CSQIT_W1.Foundation.ExtendedClosureMaps.closure840_over_420_eq_2	none
+CSQIT_W1.Foundation.PeriodicTableMaps.period1_eq_closure8_div_4	none
+CSQIT_W1.Foundation.PeriodicTableMaps.period2_eq_closure8	none
+CSQIT_W1.Foundation.PeriodicTableMaps.period3_eq_closure8	none
+CSQIT_W1.Foundation.PeriodicTableMaps.total_periods_eq_7	none
+CSQIT_W1.Foundation.PeriodicTableMaps.periods_times_A5_eq_totalClosure	none
+CSQIT_W1.Foundation.PeriodicTableMaps.periods_times_totalClosure_eq_2940	none
+CSQIT_W1.Foundation.PlanckMassDerivation.weavingStiffnessBase_pos	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.PlanckMassDerivation.timeCircleCircumference_pos	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.PlanckMassDerivation.totalClosure_prime_factorization	propext
+CSQIT_W1.Foundation.PlanckMassDerivation.spinNetworkExponent_eq_5	none
+CSQIT_W1.Foundation.PlanckMassDerivation.spinNetworkDimension_pos	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.PlanckMassDerivation.planckMass_pos	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.PlanckMassDerivation.weavingStiffnessBase_factorization	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.PlanckMassDerivation.timeCircleCircumference_from_topology	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.PlanckMassDerivation.meaningfulCodons_from_closure	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.PlanckMassDerivation.planckMass_full_expansion	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.PlanckMassDerivation.gravitationalConstant_pos	propext, Classical.choice, Quot.sound
+CSQIT_W1.Foundation.PlanckMassDerivation.planckMass_sqrt_c_over_G	propext, Classical.choice, Quot.sound
+CSQIT_W1.GenerationBridge.A4_order_decompose	propext, Classical.choice, Quot.sound
+CSQIT_W1.GenerationBridge.A5_order_decompose	propext, Classical.choice, Quot.sound
+CSQIT_W1.GenerationBridge.PSL27_order_decompose	propext, Classical.choice, Quot.sound
+CSQIT_W1.GenerationBridge.hurwitz_orders_eq_base_subset	propext, Classical.choice, Quot.sound
+CSQIT.V12.GravitationalAnomaly.weave_curvature_pos	propext, Classical.choice, Quot.sound
+CSQIT.V12.GravitationalAnomaly.weave_curvature_strictly_decreasing	propext, Classical.choice, Quot.sound
+CSQIT.V12.GravitationalAnomaly.curvature_jump_pos	propext, Classical.choice, Quot.sound
+CSQIT.V12.GravitationalAnomaly.curvature_jump_at_8_conditional	propext, Classical.choice, Quot.sound
+CSQIT.V12.GravitationalAnomaly.curvature_jump_at_420_conditional	propext, Classical.choice, Quot.sound
+CSQIT.V12.GravitationalAnomaly.gravitational_anomaly_zero	propext, Classical.choice, Quot.sound
+CSQIT.p1_common_to_all_groups	propext
+CSQIT.p2_common_to_all_groups	propext
+CSQIT.p3_unique_to_A5	propext
+CSQIT.p4_unique_to_PSL27	propext
+CSQIT.baseP_is_union_of_group_prime_factors	propext, Classical.choice, Quot.sound
+CSQIT.triangle_233_is_spherical	propext, Classical.choice, Quot.sound
+CSQIT.triangle_235_is_compact_hurwitz	propext, Classical.choice, Quot.sound
+CSQIT.triangle_237_is_hyperbolic	propext, Classical.choice, Quot.sound
+CSQIT.three_triangle_types_distinct	propext, Classical.choice, Quot.sound
+CSQIT.three_minimal_quotient_orders	none
+CSQIT.three_quotient_prime_factors	propext
+CSQIT.three_triangle_quotients_give_baseP	propext, Classical.choice, Quot.sound
+CSQIT.baryon_numerator_eq_A5_3cycle_count	propext
+CSQIT.Omega_b_eq_20_div_420	propext, Classical.choice, Quot.sound
+CSQIT.dark_energy_eq_S_sq	propext
+CSQIT.Omega_Lambda_eq_289_div_420	propext, Classical.choice, Quot.sound
+CSQIT.dark_matter_eq_111	propext
+CSQIT.dark_matter_eq_3_times_S_plus_baryon	propext
+CSQIT.Omega_DM_eq_111_div_420	propext, Classical.choice, Quot.sound
+CSQIT.three_locks_sum_eq_total	propext
+CSQIT.three_locks_sum_eq_one	propext, Classical.choice, Quot.sound
+CSQIT.DM_plus_DE_eq_baryon_sq	propext
+CSQIT.S_plus_baryon_eq_37	propext
+CSQIT.v11_Omega_b_eq_strict	propext, Classical.choice, Quot.sound
+CSQIT.v11_Omega_DM_eq_strict	propext, Classical.choice, Quot.sound
+CSQIT.v11_Omega_Lambda_eq_strict	propext, Classical.choice, Quot.sound
+CSQIT.ideal_count_eq_137	propext
+CSQIT.measurement_cost_eq_9_250	propext, Classical.choice, Quot.sound
+CSQIT.inverseAlpha_from_group_theory	propext, Classical.choice, Quot.sound
+CSQIT.inverseAlpha_all_from_baseP	propext, Classical.choice, Quot.sound
+CSQIT.PSL27_max_irrep_eq_closure0	none
+CSQIT.PSL27_has_p4	propext, Quot.sound
+CSQIT.PSL27_has_p2	propext, Quot.sound
+CSQIT.A5_max_irrep_eq_p3	none
+CSQIT.A4_max_irrep_eq_p2	none
+CSQIT.three_max_irreps_eq_baseP_and_closure0	propext, Classical.choice, Quot.sound
+CSQIT.PSL27_cc_sum_eq_order	propext
+CSQIT.PSL27_first3_cc_sum_eq_closure1	propext
+CSQIT.PSL27_first3_cc_from_baseP	propext, Classical.choice, Quot.sound
+CSQIT.scale_rational_eq_53_50	propext, Classical.choice, Quot.sound
+CSQIT.scale_rational_all_from_baseP	propext, Classical.choice, Quot.sound
+IndependenceCheck.instances_differ	none
+IndependenceCheck.axioms_hold_for_all_params	none
+IndependenceCheck.paramClosure_matches_totalClosure	none
+IndependenceCheck.paramClosure_13_60_168_eq_5460	none
+IndependenceCheck.group_orders_unconstrained	none
+IndependenceCheck.paramBridge_2_3_5_eq_250_9	propext, Classical.choice, Quot.sound
+IndependenceCheck.paramBridge_2_3_7_eq_686_9	propext, Classical.choice, Quot.sound
+IndependenceCheck.observer_bridge_unconstrained	propext, Classical.choice, Quot.sound
+IndependenceCheck.no_determiner	none
+IndependenceCheck.paramClosure_12_60_168_ne_13_60_168	none
+IndependenceCheck.closure_not_determined_by_fields	none
+IndependenceCheck.order12_not_determined_by_fields	none
+IndependenceCheck.order60_not_determined_by_fields	none
+IndependenceCheck.order168_not_determined_by_fields	none
+IndependenceCheck.bridge_not_determined_by_fields	propext, Classical.choice, Quot.sound
+IndependenceCheck.paramAlphaInv_2_3_5_7_eq	propext, Classical.choice, Quot.sound
+IndependenceCheck.alpha_inv_not_determined_by_fields	propext, Classical.choice, Quot.sound
+IndependenceCheck.level64_not_determined_by_fields	propext
+IndependenceCheck.forty_two_unique_of_base	propext
+IndependenceCheck.one_o_five_unique_of_base	propext
+IndependenceCheck.two_eighty_nine_unique_of_base	propext
+IndependenceCheck.eight_unique_of_base	propext
+IndependenceCheck.eight_forty_unique_of_orders	none
+IndependenceCheck.totalClosure_unique_of_orders	none
+IndependenceCheck.omega_Lambda_encoding_unique_of_base	propext, Classical.choice, Quot.sound
+IndependenceCheck.hubbleModel_30_eq_hubbleConstant	propext, Classical.choice, Quot.sound
+IndependenceCheck.hubble_not_determined_by_fields	propext, Classical.choice, Quot.sound
+IndependenceCheck.altBase_e1_eq_19	propext, Classical.choice, Quot.sound
+IndependenceCheck.altBase_e3_eq_309	propext, Classical.choice, Quot.sound
+IndependenceCheck.identity_42_fails_on_altBase	propext, Classical.choice, Quot.sound
+IndependenceCheck.identity_p1p2p4_fails_on_altBase	propext, Classical.choice, Quot.sound
+IndependenceCheck.div3_rule_gives_280_not_420	none
+IndependenceCheck.lcm_redundancy_of_12	none
+IndependenceCheck.omega_sum_fails_on_alt_orders	propext, Classical.choice, Quot.sound
+IndependenceCheck.ClosureSystem.eval_determined	none
+IndependenceCheck.ClosureSystem.eval_cons	none
+IndependenceCheck.ClosureSystem.eval_anti_mono_concrete	propext
+IndependenceCheck.canonicalClosureSystem_eval_eq_420	propext, Classical.choice, Quot.sound
+IndependenceCheck.drop12_eval_eq_420	propext, Classical.choice, Quot.sound
+IndependenceCheck.drop60_eval_ne_420	propext, Classical.choice, Quot.sound
+IndependenceCheck.drop168_eval_ne_420	propext, Classical.choice, Quot.sound
+IndependenceCheck.canonicalClosure_minimal_basis	propext, Classical.choice, Quot.sound
+IndependenceCheck.satisfiesQ_iff_nat_add	propext, Quot.sound
+IndependenceCheck.nat_quad_char	propext
+IndependenceCheck.quad_char_int	propext, Quot.sound
+IndependenceCheck.vieta_partner	propext, Quot.sound
+IndependenceCheck.a_le_abs_K_plus_abs_M	propext, Classical.choice, Quot.sound
+IndependenceCheck.solsUpTo_12_eq	propext
+IndependenceCheck.satisfiesQ_iff_quad	propext, Quot.sound
+IndependenceCheck.sat_family_2_3_5_7	propext
+IndependenceCheck.sat_family_2_3_5_10	propext
+IndependenceCheck.sat_family_2_3_7_6	propext
+IndependenceCheck.sat_family_2_3_12_7	propext
+IndependenceCheck.sat_family_1_3_11_12	propext
+IndependenceCheck.sat_family_2_9_1_9	propext
+IndependenceCheck.sat_family_2_4_6_4	propext
+IndependenceCheck.sols_outside_range_17_2_7_3	propext
+IndependenceCheck.sols_outside_range_60_3_5_7	propext
+IndependenceCheck.sols_outside_range_42_2_5_7	propext
+IndependenceCheck.solsAnyUpTo_12_count	propext
+IndependenceCheck.frac_sum_eq_one_iff	propext, Classical.choice, Quot.sound
+IndependenceCheck.altOmegaSum_eq_one_iff	propext, Classical.choice, Quot.sound
+IndependenceCheck.omega_sum_one_with_N_ne_420	propext, Classical.choice, Quot.sound
+IndependenceCheck.altOmegaSum_420_eq_one	propext, Classical.choice, Quot.sound
+IndependenceCheck.nat_div_div_dvd	propext
+IndependenceCheck.nat_div_div_dvd_corollary	propext
+IndependenceCheck.ClosureSystem.eval_mono_cons	propext, Quot.sound
+IndependenceCheck.ClosureSystem.eval_anti_mono_divisor	propext
+IndependenceCheck.ClosureSystem.eval_anti_mono_divisor_canonical	propext, Classical.choice, Quot.sound
+IndependenceCheck.no_sol_22	propext, Classical.choice, Quot.sound
+IndependenceCheck.no_sol_232	propext, Classical.choice, Quot.sound
+IndependenceCheck.no_sol_233	propext, Classical.choice, Quot.sound
+IndependenceCheck.no_sol_235_small	propext, Classical.choice, Quot.sound
+IndependenceCheck.prime_solution_lex_min	propext, Classical.choice, Quot.sound
+IndependenceCheck.primeSolsUpTo_12_eq	propext, Classical.choice, Quot.sound
+IndependenceCheck.satisfiesQ_iff_weaving	propext, Quot.sound
+IndependenceCheck.mkBase_is_min_prime_solution	propext, Classical.choice, Quot.sound
+IndependenceCheck.no_infinite_decomposition	propext, Quot.sound
+IndependenceCheck.exists_prime_factor_ge2	propext, Classical.choice, Quot.sound
+IndependenceCheck.prime_factorization_unique	propext, Classical.choice, Quot.sound
+IndependenceCheck.prime_lt_7	propext, Classical.choice, Quot.sound
+IndependenceCheck.mkBase_slots_are_atoms	propext, Classical.choice, Quot.sound
+IndependenceCheck.tower_determined_by_individuals	propext
+IndependenceCheck.closure_tower_accumulates	propext, Classical.choice, Quot.sound
+IndependenceCheck.hierarchy_picture	propext, Classical.choice, Quot.sound
+CSQIT_W1.Main.csqit_w1_final_synthesis	propext, Classical.choice, Quot.sound
+CSQIT_W1.Main.csqit_w1_no_external_constants	propext, Classical.choice, Quot.sound
+CSQIT_W1.MinimalCost.WeavingBase.e1_mkBase_eq_17	propext, Classical.choice, Quot.sound
+CSQIT_W1.MinimalCost.WeavingBase.e2_mkBase_eq_101	propext, Classical.choice, Quot.sound
+CSQIT_W1.MinimalCost.WeavingBase.e3_mkBase_eq_247	propext, Classical.choice, Quot.sound
+CSQIT_W1.MinimalCost.WeavingBase.e4_mkBase_eq_210	propext, Classical.choice, Quot.sound
+CSQIT_W1.MinimalCost.WeavingBase.closure_N_mkBase_eq_420	propext, Classical.choice, Quot.sound
+CSQIT_W1.MinimalCost.WeavingBase.closure_N_is_2_times_e4	propext, Classical.choice, Quot.sound
+CSQIT_W1.MinimalCost.WeavingBase.alpha_inv_mkBase_eq_137p036	propext, Classical.choice, Quot.sound
+CSQIT_W1.MinimalCost.WeavingBase.alpha_inv_integer_mkBase_eq_137	propext, Classical.choice, Quot.sound
+CSQIT_W1.MinimalCost.WeavingBase.alpha_inv_fraction_mkBase_eq_9_over_250	propext, Classical.choice, Quot.sound
+CSQIT_W1.MinimalCost.WeavingBase.alpha_inv_formula_base_in_P	propext, Classical.choice, Quot.sound
+CSQIT_W1.MinimalCost.WeavingBase.closure_N_mkBase_eq_420'	propext, Classical.choice, Quot.sound
+CSQIT_W1.MinimalCost.WeavingBase.Omega_Lambda_mkBase_eq_289_over_420	propext, Classical.choice, Quot.sound
+CSQIT_W1.MinimalCost.WeavingBase.Omega_baryon_mkBase_eq_20_over_420	propext, Classical.choice, Quot.sound
+CSQIT_W1.MinimalCost.WeavingBase.Omega_darkmatter_mkBase_eq_111_over_420	propext, Classical.choice, Quot.sound
+CSQIT_W1.MinimalCost.WeavingBase.Omega_total_is_one	propext, Classical.choice, Quot.sound
+CSQIT_W1.MinimalCost.WeavingBase.Weaver_G_mkBase_eq_8	propext, Classical.choice, Quot.sound
+CSQIT_W1.MinimalCost.WeavingBase.Weaver_Delta_mkBase_eq	propext, Classical.choice, Quot.sound
+CSQIT_W1.MinimalCost.WeavingBase.w_DE_mkBase_eq	propext, Classical.choice, Quot.sound
+CSQIT_W1.MinimalCost.WeavingBase.Weaver_Delta_pos	propext, Classical.choice, Quot.sound
+CSQIT_W1.MinimalCost.WeavingBase.unification_summary	propext, Classical.choice, Quot.sound
+CSQIT_W1.ObserverLayering.alpha_level_n_eq_105	propext, Classical.choice, Quot.sound
+CSQIT_W1.ObserverLayering.alpha_level_n_pos	propext, Classical.choice, Quot.sound
+CSQIT_W1.ObserverLayering.alpha_level_dvd_totalClosure	propext, Classical.choice, Quot.sound
+CSQIT_W1.ObserverLayering.alpha_level_angle	propext, Classical.choice, Quot.sound
+CSQIT_W1.ObserverLayering.cos_at_alpha_level	propext, Classical.choice, Quot.sound
+CSQIT_W1.ObserverLayering.sin_at_alpha_level	propext, Classical.choice, Quot.sound
+CSQIT_W1.ObserverLayering.weaver_radial_at_alpha_level	propext, Classical.choice, Quot.sound
+CSQIT_W1.ObserverLayering.cp_phase_at_alpha_level	propext, Classical.choice, Quot.sound
+CSQIT_W1.ObserverLayering.observed_equals_bare_at_alpha_level	propext, Classical.choice, Quot.sound
+CSQIT_W1.ObserverLayering.observerBridge_mkBase_eq_250_over_9	propext, Classical.choice, Quot.sound
+CSQIT_W1.ObserverLayering.alpha_fraction_is_inv_observerBridge	propext, Classical.choice, Quot.sound
+CSQIT_W1.ObserverLayering.alpha_inv_absolute_error_bounded	propext, Classical.choice, Quot.sound
+CSQIT_W1.ObserverLayering.weaver_radial_at_DE_level	propext, Classical.choice, Quot.sound
+CSQIT_W1.ObserverLayering.observed_energy_at_DE_level	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalConnect.darkEnergyEOS_eq_explicit	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalConnect.darkEnergyEOS_approx	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalConnect.cosmic_sum_eq_one	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalConnect.omega_values_exact	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalConnect.omega_Lambda_eq_darkEnergyNum_ratio	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalConnect.csqit_scaleFactor_eq_frac	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalConnect.csqit_scaleFactor_strictMono	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalConnect.csqit_w1_unified_summary	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.alpha_inv_rat_value	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.alpha_inv_rat_numeric	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.alpha_inv_value	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.alpha_inv_error_bound	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.Omega_Lambda_value	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.Omega_b_value	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.sin2theta_W_candidate_value	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.sin2theta_W_candidate_error_bound	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.mp_over_me_integer_value	propext
+CSQIT_W1.PhysicalPredictions.mp_over_me_integer_factorization	propext
+CSQIT_W1.PhysicalPredictions.sin2theta_W_forced_by_attractor	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.mp_over_me_integer_forced_by_attractor	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.neutrinoMassRatioPrediction_eq_33	propext
+CSQIT_W1.PhysicalPredictions.theta13ratioPrediction_eq_16_over_105	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.theta23ratioPrediction_eq_89_over_105	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.theta13_plus_theta23_eq_one	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.theta12ratioPrediction_eq_7_over_12	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.mpMeFractionPrediction_eq_c1_over_c2	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.cos2theta_W_candidate_value	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.cos2theta_W_candidate_error_bound	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.cos2theta_W_forced_by_attractor	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.sin2theta_C_candidate_value	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.sin2theta_C_candidate_error_bound	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.lambda_CKM_candidate_pos	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.H0_candidate_rat_value	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.H0_candidate_numeric	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.alpha_s_candidate_rat_value	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.alpha_s_candidate_numeric	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.r_p_candidate_pos	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.Omega_DM_candidate_pos	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.Sum_m_nu_candidate_rat_value	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.cos_theta_W_tree_pos	propext, Classical.choice, Quot.sound
+CSQIT_W1.PhysicalPredictions.mW_over_mZ_candidate_pos	propext, Classical.choice, Quot.sound
+CSQIT_W1.QuantumCorrection.e1_sq_sub_e3_eq_p1p2p4	propext, Classical.choice, Quot.sound
+CSQIT_W1.QuantumCorrection.e3_from_e1_sq	propext, Classical.choice, Quot.sound
+CSQIT_W1.QuantumCorrection.Omega_Lambda_obs_mol_eq_267	propext, Classical.choice, Quot.sound
+CSQIT_W1.QuantumCorrection.Omega_Lambda_obs_mkBase_eq_267_over_420	propext, Classical.choice, Quot.sound
+CSQIT_W1.QuantumCorrection.Omega_b_obs_mol_eq_21	propext, Classical.choice, Quot.sound
+CSQIT_W1.QuantumCorrection.Omega_b_obs_mkBase_eq_21_over_420	propext, Classical.choice, Quot.sound
+CSQIT_W1.QuantumCorrection.Omega_DM_obs_mkBase_eq_132_over_420	propext, Classical.choice, Quot.sound
+CSQIT_W1.QuantumCorrection.Omega_sum_obs_eq_one	propext, Classical.choice, Quot.sound
+CSQIT_W1.QuantumCorrection.obs_molecular_sum_eq_N	propext, Classical.choice, Quot.sound
+CSQIT.V12.QuantumTimeCircle.step_phase_shift_positive	propext, Classical.choice, Quot.sound
+CSQIT.V12.QuantumTimeCircle.step_phase_shift_lt_two_pi	propext, Classical.choice, Quot.sound
+CSQIT.V12.QuantumTimeCircle.time_reversal_conjugates_amplitude	propext, Classical.choice, Quot.sound
+CSQIT.V12.QuantumTimeCircle.berry_phase_residual	propext, Classical.choice, Quot.sound
+CSQIT_W1.SequenceStructure.seq_0_eq_2	none
+CSQIT_W1.SequenceStructure.seq_1_eq_3	none
+CSQIT_W1.SequenceStructure.seq_2_eq_5	none
+CSQIT_W1.SequenceStructure.seq_3_eq_7	none
+CSQIT_W1.SequenceStructure.seq_4_eq_9	none
+CSQIT_W1.SequenceStructure.seq_5_eq_11	none
+CSQIT_W1.SequenceStructure.seq_6_eq_13	none
+CSQIT_W1.SequenceStructure.seq_7_eq_15	none
+CSQIT_W1.SequenceStructure.first_four_terms_eq_base	propext, Quot.sound
+CSQIT_W1.SequenceStructure.sum_first_four_eq_17	none
+CSQIT_W1.SequenceStructure.sum_square_eq_289	propext
+CSQIT_W1.SequenceStructure.product_terms_234_eq_105	none
+CSQIT_W1.SequenceStructure.closure_from_sequence	propext
+CSQIT_W1.SequenceStructure.closure_equals_4_times_105	propext
+CSQIT_W1.SequenceStructure.A4_from_sequence	propext
+CSQIT_W1.SequenceStructure.A5_from_sequence	propext
+CSQIT_W1.SequenceStructure.PSL_from_sequence	propext
+CSQIT_W1.SequenceStructure.seq_0_prime	propext, Classical.choice, Quot.sound
+CSQIT_W1.SequenceStructure.seq_1_prime	propext, Classical.choice, Quot.sound
+CSQIT_W1.SequenceStructure.seq_2_prime	propext, Classical.choice, Quot.sound
+CSQIT_W1.SequenceStructure.seq_3_prime	propext, Classical.choice, Quot.sound
+CSQIT_W1.SequenceStructure.seq_4_not_prime	propext
+CSQIT_W1.SequenceStructure.first_four_all_prime	propext, Classical.choice, Quot.sound
+CSQIT_W1.SequenceStructure.seq_4_first_composite	propext
+CSQIT_W1.SequenceStructure.union_of_prime_factors_eq_base	propext, Classical.choice, Quot.sound
+CSQIT_W1.SequenceStructure.first_four_eq_union_of_group_factors	propext, Classical.choice, Quot.sound
+CSQIT_W1.SequenceStructure.trunc3_misses_PSL	propext, Quot.sound
+CSQIT_W1.SequenceStructure.seq_68_eq_137	none
+CSQIT_W1.SequenceStructure.nat_prime_137	propext, Classical.choice, Quot.sound
+CSQIT_W1.SequenceStructure.MUST_HAVE_eq_base	propext, Classical.choice, Quot.sound
+CSQIT_W1.SequenceStructure.base_23_excluded	propext, Classical.choice, Quot.sound
+CSQIT_W1.SequenceStructure.base_235_excluded	propext, Classical.choice, Quot.sound
+CSQIT_W1.SequenceStructure.base_237_excluded	propext, Classical.choice, Quot.sound
+CSQIT_W1.SequenceStructure.base_2_excluded	propext, Classical.choice, Quot.sound
+CSQIT_W1.SequenceStructure.base_2357_covers	propext, Classical.choice, Quot.sound
+CSQIT_W1.SequenceStructure.eleven_not_in_MUST_HAVE	propext, Classical.choice, Quot.sound
+CSQIT_W1.SequenceStructure.base_235711_has_redundancy	propext, Classical.choice, Quot.sound
+CSQIT_W1.SequenceStructure.base_uniqueness_by_exclusion	propext, Classical.choice, Quot.sound
+CSQIT_W1.SequenceStructure.unique_base_is_2357	propext, Classical.choice, Quot.sound
+CSQIT_W1.SequenceStructure.removing_2_breaks_A4	propext, Classical.choice, Quot.sound
+CSQIT_W1.SequenceStructure.removing_3_breaks_all	propext, Classical.choice, Quot.sound
+CSQIT_W1.SequenceStructure.removing_5_breaks_A5	propext, Classical.choice, Quot.sound
+CSQIT_W1.SequenceStructure.removing_7_breaks_PSL	propext, Classical.choice, Quot.sound
+CSQIT.V12.TopologicalTime.projective_time_strictMono	propext, Classical.choice, Quot.sound
+CSQIT.V12.TopologicalTime.projective_time_tends_to_two_pi	propext, Classical.choice, Quot.sound
+CSQIT.V12.TopologicalTime.projective_time_range	propext, Classical.choice, Quot.sound
+CSQIT.V12.TopologicalTime.time_emergent_holds	none
+CSQIT_W1.TwoAdicStructure.Omega_odd_core_eq_105	none
+CSQIT_W1.TwoAdicStructure.Omega_odd_core_eq_formula	none
+CSQIT_W1.TwoAdicStructure.A4_odd_part_divides_Omega	propext
+CSQIT_W1.TwoAdicStructure.A5_odd_part_divides_Omega	propext
+CSQIT_W1.TwoAdicStructure.PSL27_odd_part_divides_Omega	propext
+CSQIT_W1.TwoAdicStructure.all_odd_parts_divide_Omega	propext
+CSQIT_W1.TwoAdicStructure.lcm_of_three	none
+CSQIT_W1.TwoAdicStructure.totalClosure_2adic	none
+CSQIT_W1.TwoAdicStructure.totalClosure_is_lcm_div2	none
+CSQIT_W1.TwoAdicStructure.e4_2adic	none
+CSQIT_W1.TwoAdicStructure.totalClosure_eq_2xe4	none
+CSQIT_W1.TwoAdicStructure.closure0_eq_8	none
+CSQIT_W1.TwoAdicStructure.closure0_eq_2_cubed	propext
+CSQIT_W1.TwoAdicStructure.closure1_eq_64	none
+CSQIT_W1.TwoAdicStructure.closure1_eq_2_sixth	propext
+CSQIT_W1.TwoAdicStructure.closure1_eq_closure0_squared	propext
+CSQIT_W1.TwoAdicStructure.closure2_decomp	propext
+CSQIT_W1.TwoAdicStructure.closure3_decomp	propext
+CSQIT_W1.TwoAdicStructure.closure4_decomp	propext
+CSQIT_W1.TwoAdicStructure.closure5_decomp	propext
+CSQIT_W1.TwoAdicStructure.closure6_decomp	propext
+CSQIT_W1.TwoAdicStructure.closure7_decomp	propext
+CSQIT_W1.TwoAdicStructure.closure_recurrence	none
+CSQIT_W1.TwoAdicStructure.why_4_and_8	propext
+CSQIT_W1.TwoAdicStructure.global_two_adic_consistency	propext
+CSQIT_W1.TwoAspect.output_degenerate_theorem	none
+CSQIT_W1.TwoAspect.amplitude_injective_implies_left_mul_injective	propext, Classical.choice, Quot.sound
+CSQIT_W1.TwoAspect.amplitude_injective_implies_left_transitive	propext, Classical.choice, Quot.sound
+CSQIT_W1.TwoAspect.standard_theory_two_aspect_dichotomy	propext, Classical.choice, Quot.sound
+CSQIT_W1.TwoAspect.standard_theory_no_two_aspect_balance	propext, Classical.choice, Quot.sound
+CSQIT_W1.TwoAspect.two_aspect_summary	propext, Classical.choice, Quot.sound
+CSQIT_W1.TwoAspectNoFinite.amplitude_injective_implies_compose_comm	propext, Classical.choice, Quot.sound
+CSQIT_W1.TwoAspectNoFinite.compose_comm_implies_output_const	none
+CSQIT_W1.TwoAspectNoFinite.two_aspect_dichotomy_no_finite	propext, Classical.choice, Quot.sound
+CSQIT_W1.TwoAspectNoFinite.no_two_aspect_balance_no_finite	propext, Classical.choice, Quot.sound
+CSQIT_W1.WeaverPopulation.alpha_inv_pos	propext, Classical.choice, Quot.sound
+CSQIT_W1.WeaverPopulation.closure_pos	propext, Classical.choice, Quot.sound
+CSQIT_W1.WeaverPopulation.denominator_pos	propext, Classical.choice, Quot.sound
+CSQIT_W1.WeaverPopulation.alpha_inv_exact_eq_inverseFineStructure	propext, Classical.choice, Quot.sound
+CSQIT_W1.WeaverPopulation.closure_exact_eq_totalClosure	propext, Classical.choice, Quot.sound
+CSQIT_W1.WeaverPopulation.w_DE_at_1_formula	propext, Classical.choice, Quot.sound
+CSQIT_W1.WeaverPopulation.w_DE_at_8_formula	propext, Classical.choice, Quot.sound
+CSQIT_W1.WeaverPopulation.weaver_maintenance_cost_strictly_pos	propext, Classical.choice, Quot.sound
+CSQIT_W1.WeaverPopulation.w_DE_always_gt_neg_one	propext, Classical.choice, Quot.sound
+CSQIT_W1.WeaverPopulation.w_DE_strictly_increasing	propext, Classical.choice, Quot.sound
+CSQIT_W1.WeaverPopulation.w_DE_tendsto_neg_one_at_zero	propext, Classical.choice, Quot.sound
