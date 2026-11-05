@@ -33,7 +33,7 @@ totalClosure / observerBridge / inverseFineStructure / p1–p4
 
 | 量 | 档 | 定理（Lean 名） | 证明机制 | 依赖的假设清单 |
 |---|---|---|---|---|
-| 42 = e₁²−e₃ | Forced | `IndependenceCheck.forty_two_unique_of_base`；值定理 `QuantumCorrection.e1_sq_sub_e3_eq_p1p2p4` | 唯一性：∀ 基底=(2,3,5,7) 的模型，e₁²−e₃=42 | 素基底取值（必要性：任务 C 测试 1 反模型）。**第四轮补充（§5.1/ IndependenceCheck solsUpTo_12_eq）**：满足 e₁²−e₃=p₁p₂p₄ 的基底 {2,3,5,7} **不唯一**（[1,12]⁴ 内 36 解 7 族，全局 Vieta 无穷链）——但本行 Forced 档证的是"给定基底 (2,3,5,7) 时值必为 42"，两者不冲突 |
+| 42 = e₁²−e₃ | Forced | `IndependenceCheck.forty_two_unique_of_base`；值定理 `QuantumCorrection.e1_sq_sub_e3_eq_p1p2p4` | 唯一性：∀ 基底=(2,3,5,7) 的模型，e₁²−e₃=42 | 素基底取值（必要性：任务 C 测试 1 反模型）。**第四/五轮补充**：满足 e₁²−e₃=p₁p₂p₄ 的基底 {2,3,5,7} **不唯一**（[1,12]⁴ 内 36 解 7 族，全局 Vieta 无穷链）；但在**素数基底类**中它是**字典序最小解**（`prime_solution_lex_min`，全局定理）+ [1,12]⁴ 内素数解恰为其六排列（`primeSolsUpTo_12_eq`）——基底由"最小素数解"原理刻画（原理本身是诠释假设，见假设清单 6）。与 Forced 档不冲突：本行证"给定基底 (2,3,5,7) 时值必为 42" |
 | 105 = p₂·p₃·p₄ | Forced | `IndependenceCheck.one_o_five_unique_of_base`；值定理 `ObserverLayering.alpha_level_n_eq_105` | 唯一性：同上形式 | 素基底取值 |
 | 420 = lcm(12,60,168)/2 | Forced | `IndependenceCheck.totalClosure_unique_of_orders`；值定理 `Foundation.totalClosure_eq_420` | 唯一性：∀ 群阶=(12,60,168) 的模型，paramClosure=420 | 群阶取值（Free，见其行）+ "/2" 规则（必要性：任务 C 测试 2） |
 | 840 = lcm(12,60,168) | Forced | `IndependenceCheck.eight_forty_unique_of_orders` | 唯一性 + 840 = 2·totalClosure | 群阶取值 |
@@ -67,10 +67,17 @@ totalClosure / observerBridge / inverseFineStructure / p1–p4
    ——8 有注释级来源 p₁³；64 的指数 6 无来源（Free，有定理）。
 5. **CODATA 2018 / Planck 2018 经验数据**
    ——只以定理前提出现（如 h_obs），不进入任何 W1 定理结论。
+6. **基元选择原理"宇宙取最小素数解"**（第五轮新增）
+   ——地位：诠释/声明假设。最小性本身**已证**
+   （`prime_solution_lex_min`：(2,3,5,7) 是 42-关系在素数基底类中的
+   字典序最小解；[1,12]⁴ 内素数解恰为其六排列）；
+   "宇宙如此选择"是诠释层主张，未形式化。
 
 ## 本图谱不证明什么
 
-- 不证明素基底必须是前四个素数（只证它对 42-恒等式必要）。
+- 不证明素基底必须是前四个素数（只证它对 42-恒等式必要；
+  第五轮补强：在素数基底类中它是字典序最小解——最小性已证，
+  "宇宙取最小素数解"这一选择原理本身仍是诠释假设）。
 - 不证明 "/2" 是正确规则（只证 420 依赖它）。
 - 不证明任何量的物理取值正确（W2/W3 层，需经验输入）。
 - 不把 Ω_Λ/H₀ 的物理诠释当作已形式化结论。
