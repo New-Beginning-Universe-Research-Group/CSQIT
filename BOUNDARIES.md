@@ -2,8 +2,11 @@
 
 > 工作区：`D:\CSQIT-v23-fix`。日期：2026-11-04（第一轮；同日第二轮步骤 1/2 追补，见 §1.5、§2.1）。
 > 判定四档：**已证** / **依赖声明假设** / **未证且已知不可由现有公理推出** / **无法判定**。
-> 硬约束现状：零 axiom、唯一真 sorry（GenerationBridge:1427，W2 条件性）、无新增变体。
-> 三个残件现状（2026-11-04 实测）：ObserverLayering **已修，实测 0 错**（`lake env lean`，仅风格警告）；GenerationBridge **未修**（30 硬错，未编译）；TheoryFoundations **未修**（注释失衡，纯注释文档不进构建）。修复细节与语义妥协清单见 `D:\CSQIT历史脉络\14_v23修复记录.md`；若该记录未含 OL 修复的全部妥协条目，第二轮补录至此。
+> 硬约束现状（第八轮，2026-11-05）：零 axiom、**构建内零 sorry**（唯一真 sorry 随
+> GenerationBridge 墓碑化退役，见 §8）、无新增变体。
+> 三个残件现状：ObserverLayering **已修（0 错）**；GenerationBridge **已判定核心命题为假并墓碑化**
+> （原文退役至 `.disabled`，§8）；TheoryFoundations **已修注释闭合，作为纯注释模块可编译**（0 定理）。
+> 修复细节与语义妥协清单见 `D:\CSQIT历史脉络\14_v23修复记录.md`。
 
 ---
 
@@ -295,3 +298,130 @@ L/d₂ ≤ L/d₁，用 Nat.div_le_div_left）。
   "影响度量随层级递减"未定义、未证。
 - **"基础规律最高级"不形式化**：诠释层语词。
 - 新增 import：`Mathlib.Data.Nat.Factors`（primeFactorsList / FTA）。
+
+---
+
+## §8 第八轮：GenerationBridge 判定与降级（2026-11-05）
+
+本节单列，回答"GB 去留"。判定标准沿用四档：已证 / 依赖声明假设 /
+未证且已知不可由现有公理推出 / 无法判定。**结论：其核心命题为假，
+归入"已证否"（第四档之外新增的证否类别，不冒充尚未判定）。**
+
+### §8.1 判定命题
+
+原文（GB v17.0.0，唯一真 sorry 所在）：
+`curvature_energy_strict_decreasing : StrictAnti (fun n => curvature_energy n _)`
+——声称 `curvature_energy` 在全部 `n` 上严格递减。
+
+定义（[AlgebraicTimeCircle.lean](CSQIT_W1/AlgebraicTimeCircle.lean)）：
+`curvature_energy n = C · (8/n)^(¼·log₂(n/8))`，`C = 20/9 + 610/5`。
+这是**以 n = 8 为峰值的对数正态型函数**：n < 8 递增、n > 8 递减。
+
+### §8.2 判定依据（已证否，形式化）
+
+**反例（具体数值）**：`n = 1` 与 `n = 8`（`1 < 8`），但
+`f(1) = C·8^(-3/4) ≈ 0.2102·C < C = f(8)`。
+即 f 在 [1,8] 段**递增**，与"全定义域严格递减"矛盾。
+
+形式化证否（零 sorry、零新增 axiom）：
+[CSQIT_W1/CurvatureEnergyRefutation.lean](CSQIT_W1/CurvatureEnergyRefutation.lean)：
+
+| 定理 | 内容 |
+|---|---|
+| `ce_eight` | `f(8) = C`（峰值） |
+| `ce_one` | `f(1) = C·8^(¼·log₂(1/8))` |
+| `rpow_eighth_lt_one` | `8^(-3/4) < 1`（log₂(1/8) = −3 < 0，指数为负，底 > 1） |
+| `curvature_energy_not_strict_decreasing` | **否定**"∀ a<b, f(b)<f(a)" |
+| `curvature_energy_counterexample` | 存在 a=1 < b=8 且 f(a) < f(b) |
+
+补充：原陈述写作 `fun n => curvature_energy n (by omega)`——该 lambda 在
+`n = 0` 处无法通过类型检查（缺 `0 < n` 前提），本身即是未经形式化审视的痕迹。
+本文件证否其可类型化的最强形式（对全部 `a,b > 0, a < b` 的反单调）。
+
+### §8.3 处理方式：墓碑模块（不写定理）
+
+- 原 1948 行文件移入 `CSQIT_W1/GenerationBridge_legacy.lean.disabled`
+  （扩展名非 `.lean`，Lake 不识别、不参与构建；git 历史完整保留）。
+- 新建 [CSQIT_W1/GenerationBridge.lean](CSQIT_W1/GenerationBridge.lean) 墓碑：
+  文件头写明判定与依据，仅保留原 §1–§2 中**实测可编译**的纯数论事实
+  （`A4/A5/PSL27_order_decompose`、`hurwitzOrders`、
+  `hurwitz_orders_eq_base_subset`），其余内容全部退役。
+- **不**为假命题写任何定理；不为它保留 sorry。
+- 全库唯一真 sorry（原 GB:1427）随之退役；**当前构建内模块零 sorry**。
+
+### §8.4 论文修订建议（与 §7 衔接）
+
+1. **删除/改写** `curvature_energy_strict_decreasing` 的"严格递减"宣称。
+   若论文需要该性质，唯一可辩护的表述是
+   **"n ≥ 8 上严格递减"**（单调性方向在 n>8 成立，但本库尚未形式化此半轴命题；
+   在形式化之前只能标"未验证"）。
+2. **§7 的层级宣称不受影响**：§7 的"不可无限分解/原子层/层级组成性"
+   不依赖 GB 的 curvature 断言，仍成立。
+   但若论文用"curvature 能量逐层递减"来论证"层级能量递减"或
+   "基础规律影响递减"，该论证链**失效**——因为其前提（全定义域递减）已证否。
+   建议改为引用 §7.2 已登记的定性结果（组成性 + 分离性），
+   并明确"影响递减"仍是未定量的诠释。
+3. **GB 其余桥接/校准断言**（能标演化、观察者校准等）随原文退役，
+   一律按"未验证/已退役"处理，不得再作为论文证据引用；
+   若需恢复，须逐个重新形式化，不得缝补残骸。
+
+### §8.5 与前轮结论的衔接（需修正处）
+
+- **第七轮 LAWS.md D4** 原表述"（2,3,5,7）是素数基底类的字典序最小解"
+  易被读成"唯一最小解"。第八轮已校准为：
+  **"字典序最小解；最小 ≠ 唯一；全局素数类唯一性未证"**（LAWS.md 已改）。
+  第四/五轮 BOUNDARIES §5.1、§6.4 的"全局唯一性未证"表述正确，无需修正。
+- 第六轮 §7 未使用 GB 定理，无依赖，不需修正。
+- **新增 import/构建影响**：GB 不再是任何模块的依赖（实测全库无
+  `import CSQIT_W1.GenerationBridge`）；墓碑模块仅 import `MinimalCost`。
+
+---
+
+## §9 第八轮：全量构建验收（2026-11-05）
+
+### §9.1 构建方式与结果
+
+- `lakefile.lean` 的 `roots` 已扩展到全部模块；命令：`lake build`（wsl Ubuntu 24.04，
+  Lean v4.29.0-rc6，Mathlib @ 6fc4d4f8）。
+- **结果：Build completed successfully（2100 jobs），32/32 模块通过，0 失败、0 error。**
+- 完整日志：`C:\Users\DELL\AppData\Local\Temp\build_full.txt`（第一次全量，2099 jobs）
+  与增量复核（2100 jobs，新增 SolsAnyFamilies）。
+
+### §9.2 模块清单（32 个，全部生成 olean）
+
+Foundation、GroupTheoreticOrigin、MinimalCost、AttractorPrototype、PhysicalPredictions、
+CompilerAxioms、CoreCollapse、AxiomIndependence、AxiomDerivation、QuantumCorrection、
+ObserverLayering、PhysicalConnect、WeaverPopulation、AlgebraicTimeCircle、
+GenerationBridge（墓碑）、TheoryFoundations（纯注释）、SequenceStructure、TwoAdicStructure、
+TopologicalTime、QuantumTimeCircle、TwoAspect、TwoAspectNoFinite、CrossConsistency、
+Declaration、AxionDarkEnergy、GravitationalAnomaly、CSQITWeaver、Main、
+IndependenceCheck、SolsAnyFamilies、CurvatureEnergyRefutation、AxiomAudit。
+
+### §9.3 失败清单与排除项（"每个红都有据可查"）
+
+| 项 | 状态 | 归因 / 依据 |
+|---|---|---|
+| 全部 32 个 roots | **通过** | 本次全量实测 0 error；警告仅为未使用 tactic 等风格提示，不影响正确性 |
+| `GenerationBridge_legacy.lean.disabled` | **排除** | 原 GB 1948 行残骸：注释失衡 + 30+ 硬错 + 从未编译；扩展名非 `.lean`，Lake 不识别（§8） |
+| `CSQIT_W1.GenerationBridge`（墓碑） | **通过** | 仅保留实测可编译的 4 条纯数论事实（§8.3） |
+| `CSQIT_W1.TheoryFoundations` | **通过** | 第八轮修复：补齐 3 个缺失的注释闭合符并去除首行 BOM；纯注释模块，0 定理 |
+| 原 GB:1427 唯一真 sorry | **已退役** | 随 GB 墓碑化移出构建；构建内零 sorry（§8.3） |
+
+### §9.4 依赖环境说明
+
+- Mathlib 预构建依赖（batteries 等）不计入本项目模块统计；构建耗时主要在
+  Foundation/IndependenceCheck（约 3–5 分钟级），其余为秒到分钟级。
+- 无网络依赖：Mathlib 已在 `.lake/packages` 内。
+
+### §9.5 任务 4 登记：144 个 SatisfiesAnyQ 解的族结构
+
+- 新增 [CSQIT_W1/SolsAnyFamilies.lean](CSQIT_W1/SolsAnyFamilies.lean)（已入 roots，构建通过）。
+- **结论**：[1,12]⁴ 内 144 个 SatisfiesAnyQ 解的族集合为 7 个多重集族
+  {1,2,9,9}、{1,3,11,12}、{2,3,5,7}、{2,3,5,10}、{2,3,6,7}、{2,3,7,12}、{2,4,4,6}
+  ——与第四轮 SatisfiesQ（36 解）的 7 族**完全相同**。
+- **逐族计数（编译期 `#eval` 实测）**：12、24、24、24、24、24、12（合计 144）。
+- **证据等级（如实登记）**：这是**编译期计算 + 独立枚举复核**，
+  **不是** Lean 定理——`decide` 对排序/去重层归约超时（>570 s 实测）。
+  改用 `native_decide` 会引入不可审计的 `Lean.ofReduceBool`，
+  违背零新增 axiom 约束，故放弃；本条目标注为"计算证据，未形式化"。
+
