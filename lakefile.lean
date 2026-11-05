@@ -54,3 +54,11 @@ lean_lib CSQIT_W1 where
     `CSQIT_W1.CurvatureEnergyRefutation,
     `CSQIT_W1.AxiomAudit
   ]
+
+/-! 增强公理体系（v11.2.8 全量移植）。
+独立上层模块，与 CSQIT_W1 并存；不修改 CSQIT_W1 任何文件。 -/
+@[default_target]
+lean_lib CSQIT_Enhanced where
+  roots := #[
+    `CSQIT_Enhanced.Axioms
+  ]
