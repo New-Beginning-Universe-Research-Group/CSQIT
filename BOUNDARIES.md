@@ -65,6 +65,7 @@
 - **第三轮（2026-11-04）亦零新增妥协**：改动仅为 IndependenceCheck.lean 的新增小节（任务 A/B/C/D）、新增 DETERMINACY.md、新增一行 import `CSQIT_W1.MinimalCost`。现有定义与定理陈述零改动；零新增 axiom、零 sorry。GenerationBridge:1427 的唯一真 sorry 未触碰。
 - **第四轮（2026-11-04）亦零新增妥协**：改动仅为 IndependenceCheck.lean 的第四轮任务 A/B/C/D 新增小节、BOUNDARIES.md/DETERMINACY.md 的第四轮条目。现有定义与定理陈述零改动；零新增 axiom、零 sorry。GB 的唯一真 sorry（:1427）未触碰；GB 本轮完全未碰。
 - **第五轮（2026-11-05）亦零新增妥协**：改动仅为 IndependenceCheck.lean 的新增第五轮小节（最小素数解定理）、新增两行 import（Mathlib.Data.Nat.Prime.Basic、Mathlib.Tactic.IntervalCases）、两文档第五轮条目。现有定义与定理陈述零改动；零新增 axiom、零 sorry。GB 未碰。
+- **第六轮（2026-11-05）亦零新增妥协**：改动仅为 IndependenceCheck.lean 的新增第六轮小节（宇宙层级性：不可无限分解 + 原子层固定 + 层级组成性/分离性）、新增一行 import（Mathlib.Data.Nat.Factors）、两文档第六轮条目。现有定义与定理陈述零改动；零新增 axiom、零 sorry。GB 未碰。
 - 存量：ObserverLayering 修复（14 号任务）期间的妥协条目以 14 号修复记录为准；GenerationBridge/TheoryFoundations 未修复，其残缺状态本身就是边界（见文件头）。
 - IndependenceCheck.lean 为纯新增检验文件，不含于 lakefile roots，不影响构建。
 
@@ -255,3 +256,41 @@ L/d₂ ≤ L/d₁，用 Nat.div_le_div_left）。
   若接受该原理，则基元输出唯一且为 (2,3,5,7)。
 - 最小性刻画把基底从"纯定义选择"升级为"定义选择 + 可检验数学刻画"，
   **不是**必然性证明。
+
+## §7 第六轮：宇宙层级性——不可无限分解与层级决定性（2026-11-05）
+
+命题（用户理论）：宇宙是层级的；不可无限分解；基础层级规律固定、基本；
+越往上累积越体现集合整体性，个体仍遵循基本律，基本律对集合/全集影响变小，
+集合层有另一层规律。本轮把可检验部分形式化（IndependenceCheck 第六轮节）。
+
+### §7.1 已证部分（真证明，全局无范围）
+
+- **不可无限分解** `no_infinite_decomposition`：无穷真因子分解链不存在——
+  f 0 ≥ 2 且每步取更小的非平凡因子（≥2）时矛盾（归纳 f i + i ≤ f 0）。
+  ℕ 分解结构良基，链长 ≤ f 0 − 1。
+- **原子可达** `exists_prime_factor_ge2`：每个 ≥2 的数都有素因子（p ∣ n, p ≤ n）。
+- **原子层固定** `prime_factorization_unique`：素分解在置换意义下唯一
+  （FTA；Mathlib `Nat.primeFactorsList_unique` 显式重述）——
+  分解结果不依赖分解路径。
+- **基础层落在原子层**：`prime_lt_7`（7 之下素数恰为 2,3,5）、
+  `mkBase_slots_are_atoms`（(2,3,5,7) 四槽位全是原子）；
+  结合第五轮 `prime_solution_lex_min`（素数基底类的最小解）。
+- **层级组成性（集合整体性）** `tower_determined_by_individuals`：
+  个体 (p₁..p₄) → 集合 (e₁..e₄, A₄/A₅/PSL 群阶) → 全集 closure_N，
+  个体分量相同 ⇒ 所有层量相同——上层量 = 下层量的函数。
+  个体仍守基本律：`satisfiesQ_iff_weaving`（第五轮）。
+- **向上累积（实例）** `closure_tower_accumulates`：8 < 64 < 420 < 840
+  （复用 Foundation.closure_sequence_extended_values、totalClosure_eq_420）。
+- **层级分离（打包）** `hierarchy_picture`：不可无限分解 ∧ 原子层固定(FTA)
+  ∧ 基本公理不直接决定全集层闭包值（复用第三轮
+  `closure_not_determined_by_fields`）——"集合层的规律是另一层的规律"。
+
+### §7.2 如实登记（不虚报）
+
+- **"物理宇宙不可无限分解"未证**：已证的是形式模型（ℕ 分解结构）内的
+  良基性；模型 → 物理宇宙的映射是诠释假设（DETERMINACY 假设 7）。
+- **"基本律影响递减"未定量形式化**：已形式化的是定性分离——组成性
+  （上层 = 下层量的函数）+ 分离性（全集层值不被基本公理直接决定）。
+  "影响度量随层级递减"未定义、未证。
+- **"基础规律最高级"不形式化**：诠释层语词。
+- 新增 import：`Mathlib.Data.Nat.Factors`（primeFactorsList / FTA）。
