@@ -1,5 +1,7 @@
 import CSQIT_W1.CompilerAxioms
 import CSQIT_W1.MinimalCost
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Tactic.IntervalCases
 
 open CSQIT_W1.CompilerAxioms
 
@@ -988,5 +990,239 @@ theorem ClosureSystem.eval_anti_mono_divisor_canonical :
   show ([12, 60, 168].foldr Nat.lcm 1) / 6 ∣ ([12, 60, 168].foldr Nat.lcm 1) / 2
   exact ClosureSystem.eval_anti_mono_divisor canonicalClosureSystem 6
     (by decide) (by decide) (by norm_num)
+
+/-! ============================================================================
+   第五轮：宇宙基元的形式化——(2,3,5,7) 是最小素数解（2026-11-05）
+   ============================================================================
+
+   第四轮如实报告了"{2,3,5,7} 不是唯一解"。但唯一性从来不是正确的问法：
+   物理上要的是**基元的选择原理**。本节把 "{2,3,5,7} 是最小素数解" 形式化：
+
+   1. **全局定理（真证明，无范围限制）**：在全部全素数四元组中，
+      (2,3,5,7) 是 SatisfiesQ 的字典序最小解——任何字典序更小的
+      素数四元组逐槽位被排除（每槽位导出二次方程矛盾，非枚举）；
+   2. **范围定理（decide，范围在名与陈述中写明）**：[1,12]⁴ 内全素数解
+      恰为 {2,3,5,7} 的六个排列（c 槽固定为 5——RHS 排除 c 槽）；
+   3. **WeavingBase 衔接**：最小性接到 MinimalCost 的基底类型上。
+
+   证明什么：在"取最小素数解"这一选择原理下，基元输出唯一且为 (2,3,5,7)；
+   最小性是可检验的数学性质（定理，非枚举伪装）。
+   不证明什么：
+   · "宇宙必然取最小素数解"——选择原理本身是诠释/声明假设
+     （进 DETERMINACY 的假设清单，不是本文件能证明的对象）；
+   · 全素数解的**全局唯一性**——只证最小性 + [1,12]⁴ 内唯一性；
+     范围外是否存在其他全素数解未排除（韦达配对不保素性，
+     但也未证范围外无素数解，不虚报）；
+   · 不证明基底选择"有必然来源"——最小性刻画把纯定义选择升级为
+     "定义选择 + 可检验数学刻画"，不是必然性证明。 -/
+
+/-! #### 情形排除引理（全局真证明，二次方程矛盾法）
+
+思路：设全素数解字典序小于 (2,3,5,7)。素数 ≥ 2，故 a = 2；
+b < 3 → b = 2；或 b = 3 且 c < 5 → c ∈ {2,3}；或 c = 5 且 d < 7 → d ∈ {2,3,5}。
+每情形把 SatisfiesQ 展开为二次方程，用"平方和 ≥ 交叉项"的不等式导出矛盾。 -/
+
+/-- 情形 A：a = b = 2 无解（**无需素性**，任意 c,d）。
+    (4+c+d)² = 4c+8d+4cd ⟹ c²+d²+4c+16 = 2cd；
+    而 c²+d² ≥ 2cd（(c−d)² ≥ 0），故 4c+16 ≤ 0，矛盾。 -/
+theorem no_sol_22 (c d : ℕ) : ¬ SatisfiesQ 2 2 c d := by
+  intro h
+  rcases Nat.eq_zero_or_pos d with hd0 | hd0
+  · subst hd0
+    unfold SatisfiesQ at h
+    have e : (2 + 2 + c + 0) ^ 2 = c * c + 8 * c + 16 := by ring
+    omega
+  · rw [satisfiesQ_iff_nat_add 2 2 c d
+      (Nat.mul_pos (by norm_num : (0:ℕ) < 2 * 2) hd0)] at h
+    have hz : (((2:ℤ) + 2 + (c:ℤ) + (d:ℤ))^2 : ℤ) =
+        ((2:ℤ) * 2 * (c:ℤ) + (2:ℤ) * 2 * (d:ℤ) + (2:ℤ) * (c:ℤ) * (d:ℤ) +
+          (2:ℤ) * (c:ℤ) * (d:ℤ) + (2:ℤ) * 2 * (d:ℤ)) := by exact_mod_cast h
+    have key : ((c:ℤ))^2 + ((d:ℤ))^2 + 16 + 4 * (c:ℤ) = 2 * (c:ℤ) * (d:ℤ) := by
+      linear_combination hz
+    have ge : 2 * (c:ℤ) * (d:ℤ) ≤ ((c:ℤ))^2 + ((d:ℤ))^2 := by
+      nlinarith [sq_nonneg ((c:ℤ) - (d:ℤ))]
+    have hc0 : (0:ℤ) ≤ (c:ℤ) := Nat.cast_nonneg c
+    linarith
+
+/-- 情形 B：a=2, b=3, c=2 无解。二次方程 d² + 37 = 8d ⟹ d ≤ 8
+    （d ≥ 9 时 d² > 8d），素数 d ∈ {2,3,5,7}，逐一 norm_num 排除
+    （有限可判定命题，范围在陈述中写明）。 -/
+theorem no_sol_232 (d : ℕ) (hd : Nat.Prime d) : ¬ SatisfiesQ 2 3 2 d := by
+  intro h
+  have hpos : 0 < 2 * 3 * d :=
+    Nat.mul_pos (by norm_num : (0:ℕ) < 2 * 3)
+      (Nat.lt_of_lt_of_le (by norm_num : (0:ℕ) < 2) hd.two_le)
+  rw [satisfiesQ_iff_nat_add 2 3 2 d hpos] at h
+  have hkey : d * d + 37 = 8 * d := by linear_combination h
+  have hd8 : d ≤ 8 := by
+    by_contra hcon
+    have h9 : 9 ≤ d := by omega
+    have hbig : 9 * d ≤ d * d := Nat.mul_le_mul_right d h9
+    have hsmall : 8 * d < 9 * d := by omega
+    linarith
+  have h2 : 2 ≤ d := hd.two_le
+  interval_cases d
+  · exact absurd h (by decide)
+  · exact absurd h (by decide)
+  · exact absurd hd (by decide)
+  · exact absurd h (by decide)
+  · exact absurd hd (by decide)
+  · exact absurd h (by decide)
+  · exact absurd hd (by decide)
+
+/-- 情形 C：a=2, b=3, c=3 无解。二次方程 d² + 46 = 11d ⟹ d ≤ 11
+    （d ≥ 12 时 d² > 11d），素数 d ∈ {2,3,5,7,11}，逐一 norm_num 排除。 -/
+theorem no_sol_233 (d : ℕ) (hd : Nat.Prime d) : ¬ SatisfiesQ 2 3 3 d := by
+  intro h
+  have hpos : 0 < 2 * 3 * d :=
+    Nat.mul_pos (by norm_num : (0:ℕ) < 2 * 3)
+      (Nat.lt_of_lt_of_le (by norm_num : (0:ℕ) < 2) hd.two_le)
+  rw [satisfiesQ_iff_nat_add 2 3 3 d hpos] at h
+  have hkey : d * d + 46 = 11 * d := by linear_combination h
+  have hd11 : d ≤ 11 := by
+    by_contra hcon
+    have h12 : 12 ≤ d := by omega
+    have hbig : 11 * d ≤ d * d := Nat.mul_le_mul_right d (by omega)
+    have hsmall : 11 * d < 12 * d := by omega
+    linarith
+  have h2 : 2 ≤ d := hd.two_le
+  interval_cases d
+  · exact absurd h (by decide)
+  · exact absurd h (by decide)
+  · exact absurd hd (by decide)
+  · exact absurd h (by decide)
+  · exact absurd hd (by decide)
+  · exact absurd h (by decide)
+  · exact absurd hd (by decide)
+  · exact absurd h (by decide)
+  · exact absurd hd (by decide)
+  · exact absurd h (by decide)
+
+/-- 情形 D：a=2, b=3, c=5, d < 7 无解。素数 d ∈ {2,3,5}，
+    逐一 norm_num 排除（d = 7 时成立——那正是原基底，见 sat_family_2_3_5_7）。 -/
+theorem no_sol_235_small (d : ℕ) (hd : Nat.Prime d) (hlt : d < 7) :
+    ¬ SatisfiesQ 2 3 5 d := by
+  intro h
+  have h2 : 2 ≤ d := hd.two_le
+  interval_cases d
+  · exact absurd h (by decide)
+  · exact absurd h (by decide)
+  · exact absurd hd (by decide)
+  · exact absurd h (by decide)
+  · exact absurd hd (by decide)
+
+/-! #### 主定理：素数解的字典序最小性（全局，无范围限制） -/
+
+/-- **最小素数解定理（本轮核心）**：设 (a,b,c,d) 全部为素数且满足
+    SatisfiesQ（即 e₁²−e₃ = p₁p₂p₄ 的 ℕ 层编码），则
+    (a,b,c,d) = (2,3,5,7)，或它在字典序下严格大于 (2,3,5,7)。
+    结合 sat_family_2_3_5_7（(2,3,5,7) 本身是解）：
+    **(2,3,5,7) 是 42-关系在素数基底类中的字典序最小解**。
+    证明方式：逐槽位排除（no_sol_22/232/233/235_small）+ 素数 ≥ 2 的
+    槽位下界——全部是不等式/二次方程论证，无范围限制、无枚举伪装。
+    证明什么：最小性（全局）。不证明什么：全素数解全局唯一
+    （字典序更大处可能还有素数解，未排除）；选择原理本身。 -/
+theorem prime_solution_lex_min (a b c d : ℕ) (h : SatisfiesQ a b c d)
+    (ha : Nat.Prime a) (hb : Nat.Prime b) (hc : Nat.Prime c) (hd : Nat.Prime d) :
+    (a, b, c, d) = (2, 3, 5, 7) ∨ 2 < a ∨ (a = 2 ∧ 3 < b) ∨
+      (a = 2 ∧ b = 3 ∧ 5 < c) ∨ (a = 2 ∧ b = 3 ∧ c = 5 ∧ 7 < d) := by
+  rcases Nat.lt_or_ge a 3 with ha3 | ha3
+  · have ha2 : a = 2 := by
+      rcases Nat.lt_or_ge a 2 with hx | hx
+      · exact absurd hx (Nat.not_lt.2 (ha.two_le))
+      · omega
+    subst ha2
+    rcases Nat.lt_or_ge b 4 with hb4 | hb4
+    · rcases Nat.lt_or_ge b 3 with hx | hx
+      · have hb2 : b = 2 := by have := hb.two_le; omega
+        subst hb2
+        exact absurd h (no_sol_22 c d)
+      · have hb3 : b = 3 := by omega
+        subst hb3
+        rcases Nat.lt_or_ge c 6 with hc6 | hc6
+        · rcases Nat.lt_or_ge c 3 with hx | hx
+          · have hc2 : c = 2 := by have := hc.two_le; omega
+            subst hc2
+            exact absurd h (no_sol_232 d hd)
+          · rcases Nat.lt_or_ge c 4 with hx | hx
+            · have hc3 : c = 3 := by omega
+              subst hc3
+              exact absurd h (no_sol_233 d hd)
+            · rcases Nat.lt_or_ge c 5 with hx | hx
+              · have hc4 : c = 4 := by omega
+                subst hc4
+                exact absurd hc (by decide)
+              · have hc5 : c = 5 := by omega
+                subst hc5
+                rcases Nat.lt_or_ge d 8 with hx | hx
+                · rcases Nat.lt_or_ge d 7 with hx2 | hx2
+                  · exact absurd h (no_sol_235_small d hd hx2)
+                  · have hd7 : d = 7 := by omega
+                    subst hd7
+                    exact Or.inl rfl
+                · exact Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl, rfl, rfl, by omega⟩)))
+        · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, rfl, by omega⟩)))
+    · exact Or.inr (Or.inr (Or.inl ⟨rfl, by omega⟩))
+  · exact Or.inr (Or.inl ha3)
+
+/-! #### 范围定理：[1,12]⁴ 内全素数解恰为 (2,3,5,7) 的六个排列 -/
+
+/-- 全素数解过滤器（可计算）：solsUpTo 的输出中四槽位全素数者。 -/
+def primeSolsUpTo (N : ℕ) : List (ℕ × ℕ × ℕ × ℕ) :=
+  (solsUpTo N).filter fun q =>
+    Nat.Prime q.1 ∧ Nat.Prime q.2.1 ∧ Nat.Prime q.2.2.1 ∧ Nat.Prime q.2.2.2
+
+/-- **范围定理（[1,12]⁴，decide 只用于该有限可判定命题）**：
+    范围内全素数解**恰好**是 {2,3,5,7} 的六个排列（c 槽固定为 5，
+    因 RHS = p₁p₂p₄ 排除 c 槽；六排列即 (p₁,p₂,p₄) 位上 {2,3,7} 的全排列）。
+    与第四轮 solsUpTo_12_eq 的 36 解对照：其余 30 个解含合数或 1。
+    证明什么：范围内的素数解分类。不证明什么：范围外无其他素数解
+    （全局唯一性未证，见 prime_solution_lex_min 的 docstring）。 -/
+theorem primeSolsUpTo_12_eq :
+    primeSolsUpTo 12 =
+      [(2, 3, 5, 7), (2, 7, 5, 3), (3, 2, 5, 7), (3, 7, 5, 2), (7, 2, 5, 3), (7, 3, 5, 2)] := by
+  set_option maxRecDepth 10000 in
+  set_option maxHeartbeats 4000000 in
+  decide
+
+/-! #### WeavingBase 衔接与打包定理 -/
+
+/-- SatisfiesQ 与 WeavingBase 上 e₁²−e₃ = p₁p₂p₄ 的等价
+    （基底正性下 ℕ 截断减法无损）。 -/
+theorem satisfiesQ_iff_weaving (B : CSQIT_W1.MinimalCost.WeavingBase) :
+    CSQIT_W1.MinimalCost.WeavingBase.e1 B ^ 2 -
+        CSQIT_W1.MinimalCost.WeavingBase.e3 B = B.p1 * B.p2 * B.p4 ↔
+      SatisfiesQ B.p1 B.p2 B.p3 B.p4 := by
+  have hpos : 0 < B.p1 * B.p2 * B.p4 :=
+    Nat.mul_pos (Nat.mul_pos B.p1_pos B.p2_pos) B.p4_pos
+  rw [satisfiesQ_iff_nat_add B.p1 B.p2 B.p3 B.p4 hpos]
+  constructor
+  · intro hEq
+    simp only [CSQIT_W1.MinimalCost.WeavingBase.e1,
+      CSQIT_W1.MinimalCost.WeavingBase.e3] at hEq
+    omega
+  · intro hEq
+    simp only [CSQIT_W1.MinimalCost.WeavingBase.e1,
+      CSQIT_W1.MinimalCost.WeavingBase.e3]
+    omega
+
+/-- **基元选择原理的形式化锚点（本轮主结论）**：
+    MinimalCost.mkBase = (2,3,5,7) 是"满足 42-关系的最小素数基底"——
+    任何满足 e₁²−e₃ = p₁p₂p₄ 的全素数 WeavingBase 在字典序下
+    ≥ mkBase 的取值。这把第四轮"{2,3,5,7} 不是唯一解"升级为：
+    {2,3,5,7} 在素数基底类中由**最小性**唯一刻画——
+    宇宙基元 = 最小素数解，一个可检验的数学陈述。
+    证明什么：最小性刻画（全局定理 + 范围内恰六排列）。
+    不证明什么："宇宙必然取最小素数解"（选择原理是诠释/声明假设，
+    进 DETERMINACY 假设清单）；全素数解全局唯一性；基底选择的
+    物理必然性（那是 W3 层）。 -/
+theorem mkBase_is_min_prime_solution :
+    SatisfiesQ 2 3 5 7 ∧
+      (∀ a b c d : ℕ, SatisfiesQ a b c d → Nat.Prime a → Nat.Prime b →
+        Nat.Prime c → Nat.Prime d →
+        (a, b, c, d) = (2, 3, 5, 7) ∨ 2 < a ∨ (a = 2 ∧ 3 < b) ∨
+          (a = 2 ∧ b = 3 ∧ 5 < c) ∨ (a = 2 ∧ b = 3 ∧ c = 5 ∧ 7 < d)) :=
+  ⟨sat_family_2_3_5_7, fun a b c d h ha hb hc hd =>
+    prime_solution_lex_min a b c d h ha hb hc hd⟩
 
 end IndependenceCheck
