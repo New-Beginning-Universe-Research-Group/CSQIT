@@ -36,6 +36,7 @@ variable [Finite C] [DecidableEq C]
     (4) 群论闭包 = 420
     (5) 量子纠缠是等价关系
     (6) ΛCDM 三成分总和 = 1 -/
+-- 层级：W1 严格（沿用本文件 docstring 口径；各分项均由既有定理直接合取，零 sorry）。
 theorem csqit_w1_final_synthesis :
     (∀ α : C, A.input α = []) ∧
     ((∀ α β : C, A.output α = A.output β) ∨
@@ -54,6 +55,7 @@ theorem csqit_w1_final_synthesis :
   ⟩
 
 /-- **编译健康检查 theorem**（零 sorry，纯 rfl/norm_num）。 -/
+-- 层级：W1 严格（纯数值恒等式，由 inverseAlpha_eq_137_036 与 norm_num 完成）。
 theorem csqit_w1_no_external_constants :
     inverseAlpha = (2^7 : ℝ) + (2^3 : ℝ) + 1 + (3^2 : ℝ) / (2 * 5^3 : ℝ) := by
   exact inverseAlpha_eq_137_036 ▸ by norm_num
