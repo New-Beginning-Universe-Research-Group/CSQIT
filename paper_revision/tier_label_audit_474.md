@@ -1,335 +1,114 @@
-﻿# 474 条 theorem/lemma 层级标注核查（紧邻注释块口径）
+# 474 条 theorem/lemma 层级标注审计（定稿）
 
-- 总数：474；紧邻注释块/声明行带 W1/W2/W3：187；不带：287
-- 若按模块头（文件前 40 行）计：29/29 个模块均含层级标注，覆盖 474/474
+- 仓库：`D:\CSQIT-v23-fix`（WSL 侧 `/mnt/d/CSQIT-v23-fix`）
+- 基线：`b1e1e25`（判定标准 `TIER_CRITERIA.md` + 初版待补清单）
+- 当前：`12f6c04`（22 个逐文件补标提交之后）
+- 判定口径：`TIER_CRITERIA.md`（W1 严格 / W2 条件性 / W3 层诠释；混合取最弱档并注明）
+- 机器复核脚本：`.lake/audit_tiers.py`（未入库；算法见 §4，可手工复现）
 
-## 未标注清单（按文件分组）
+## 结论摘要
 
-### CSQIT_W1/AlgebraicTimeCircle.lean (1)
-- `CSQIT_W1/AlgebraicTimeCircle.lean:159` ourUniverse_period_eq_totalClosure
+| 指标 | 数值 | 复核依据 |
+|---|---|---|
+| theorem/lemma 声明总数 | **474** | 29 个命题模块（另 4 个增强模块不计） |
+| 带紧邻层级标签 | **474 / 474（100%）** | `audit_tiers.py CSQIT_W1` → `MISSING=0` |
+| 本轮新增标签注释 | **291 行** | `git diff b1e1e25..HEAD`（22 文件、+295/−0） |
+| 其中首次获得标签的声明 | **274 条** | 基线重算：200 已标注 / 274 未标注 |
+| 其中重复标注（原已有档位文字） | **17 条** | 16 条初版清单误列 + `Main.csqit_w1_final_synthesis` 1 条 |
+| 新增标签档位分布 | **W1 209 / W2 43 / W3 39** | 逐文件表求和 = 291 |
+| 全库最终档位分布 | **W1 379 / W2 55 / W3 40** | `audit_tiers.py CSQIT_W1` |
+| 改动规模 | **22 个文件，+295 / −0** | `git diff --ignore-cr-at-eol --numstat b1e1e25..HEAD` |
 
-### CSQIT_W1/AttractorPrototype.lean (5)
-- `CSQIT_W1/AttractorPrototype.lean:12` lock_p1_eq_2
-- `CSQIT_W1/AttractorPrototype.lean:45` lock_p2_eq_3
-- `CSQIT_W1/AttractorPrototype.lean:85` lock_p4_eq_7
-- `CSQIT_W1/AttractorPrototype.lean:105` lock_p3_eq_5
-- `CSQIT_W1/AttractorPrototype.lean:133` attractor_unique
+`+295` 行全部为注释/文档字符串行：其中 291 行为新增层级标签注释，4 行为 `QuantumCorrection.lean` 文档字符串正文续行。未改任何定理陈述、证明体、`import` 或 `lakefile.lean`。
 
-### CSQIT_W1/AxiomIndependence.lean (1)
-- `CSQIT_W1/AxiomIndependence.lean:65` minimal_core_collapse
+## 1. 逐文件分布（22 个有补标的文件）
 
-### CSQIT_W1/CompilerAxioms.lean (6)
-- `CSQIT_W1/CompilerAxioms.lean:127` core_collapse
-- `CSQIT_W1/CompilerAxioms.lean:144` core_collapse_length_zero
-- `CSQIT_W1/CompilerAxioms.lean:151` no_dependency
-- `CSQIT_W1/CompilerAxioms.lean:156` no_nonempty_dependency
-- `CSQIT_W1/CompilerAxioms.lean:190` core_collapse_independent_of_output
-- `CSQIT_W1/CompilerAxioms.lean:211` compiler_theorem_summary
+「新增行」严格等于 `git diff --numstat` 的插入行数；「新增标签」为其中标签注释条数（`QuantumCorrection` 的 4 行续行不计入标签）。「重复」指该声明在基线时已带档位文字（位于多行文档字符串内，初版工具遇空行截断未识别）。
 
-### CSQIT_W1/CoreCollapse.lean (2)
-- `CSQIT_W1/CoreCollapse.lean:56` input_must_be_empty
-- `CSQIT_W1/CoreCollapse.lean:81` no_causal_input
+| 文件 | commit | 新增行 | 新增标签 | W1/W2/W3 | 其中重复 | 声明数 | 基线未标注 |
+|---|---|---|---|---|---|---|---|
+| `CSQIT_W1/IndependenceCheck.lean` | `f1a9e0f` | 83 | 83 | 55/26/2 | 0 | 85 | 83 |
+| `CSQIT_W1/SequenceStructure.lean` | `fa21c26` | 43 | 43 | 39/2/2 | 0 | 43 | 43 |
+| `CSQIT_W1/PhysicalPredictions.lean` | `4674695` | 31 | 31 | 13/2/16 | 0 | 33 | 31 |
+| `CSQIT_W1/TwoAdicStructure.lean` | `20522a1` | 25 | 25 | 24/0/1 | 0 | 25 | 25 |
+| `CSQIT_W1/MinimalCost.lean` | `e19a203` | 20 | 20 | 10/0/10 | 0 | 20 | 20 |
+| `CSQIT_W1/CrossConsistency.lean` | `19a8d8c` | 17 | 17 | 16/0/1 | 0 | 17 | 17 |
+| `CSQIT_W1/WeaverPopulation.lean` | `dfd814c` | 11 | 11 | 8/3/0 | 0 | 11 | 11 |
+| `CSQIT_W1/ObserverLayering.lean` | `be733b5` | 10 | 10 | 6/1/3 | 6 | 14 | 4 |
+| `CSQIT_W1/PhysicalConnect.lean` | `3ca6549` | 8 | 8 | 5/0/3 | 0 | 8 | 8 |
+| `CSQIT_W1/CompilerAxioms.lean` | `4c8d1a5` | 6 | 6 | 6/0/0 | 0 | 6 | 6 |
+| `CSQIT_W1/QuantumCorrection.lean` | `eabcac7` | 10 | 6 | 5/1/0 | 2 | 9 | 4 |
+| `CSQIT_W1/AttractorPrototype.lean` | `0593b84` | 5 | 5 | 0/5/0 | 0 | 5 | 5 |
+| `CSQIT_W1/CurvatureEnergyRefutation.lean` | `742d4fb` | 5 | 5 | 5/0/0 | 0 | 5 | 5 |
+| `CSQIT_W1/GenerationBridge.lean` | `39db116` | 4 | 4 | 4/0/0 | 0 | 4 | 4 |
+| `CSQIT_W1/TwoAspectNoFinite.lean` | `433f699` | 4 | 4 | 1/3/0 | 0 | 4 | 4 |
+| `CSQIT_W1/Foundation.lean` | `e0a979a` | 3 | 3 | 3/0/0 | 2 | 75 | 1 |
+| `CSQIT_W1/GroupTheoreticOrigin.lean` | `f5f1163` | 3 | 3 | 3/0/0 | 3 | 41 | 0 |
+| `CSQIT_W1/Main.lean` | `72942f9` | 2 | 2 | 2/0/0 | 1 | 2 | 1 |
+| `CSQIT_W1/CoreCollapse.lean` | `52d824a` | 2 | 2 | 2/0/0 | 2 | 8 | 0 |
+| `CSQIT_W1/AxiomIndependence.lean` | `bcdad04` | 1 | 1 | 1/0/0 | 0 | 1 | 1 |
+| `CSQIT_W1/AlgebraicTimeCircle.lean` | `d6b0265` | 1 | 1 | 0/0/1 | 0 | 14 | 1 |
+| `CSQIT_W1/TwoAspect.lean` | `12f6c04` | 1 | 1 | 1/0/0 | 0 | 6 | 0 |
+| **合计（22 文件）** | — | **295** | **291** | **209/43/39** | **17** | **436** | **274** |
 
-### CSQIT_W1/CrossConsistency.lean (17)
-- `CSQIT_W1/CrossConsistency.lean:26` base_e1
-- `CSQIT_W1/CrossConsistency.lean:27` base_e4
-- `CSQIT_W1/CrossConsistency.lean:28` base_N
-- `CSQIT_W1/CrossConsistency.lean:43` alpha_int_part
-- `CSQIT_W1/CrossConsistency.lean:44` alpha_fraction_cross
-- `CSQIT_W1/CrossConsistency.lean:45` alpha_fraction_denom
-- `CSQIT_W1/CrossConsistency.lean:56` Omega_b_cross
-- `CSQIT_W1/CrossConsistency.lean:57` Omega_Lambda_sq
-- `CSQIT_W1/CrossConsistency.lean:58` Omega_Lambda_growth
-- `CSQIT_W1/CrossConsistency.lean:59` Omega_DM_cross
-- `CSQIT_W1/CrossConsistency.lean:60` Omega_sum_int
-- `CSQIT_W1/CrossConsistency.lean:68` duality
-- `CSQIT_W1/CrossConsistency.lean:78` M_P0_num_pos
-- `CSQIT_W1/CrossConsistency.lean:79` M_P0_denom_pos
-- `CSQIT_W1/CrossConsistency.lean:85` primes_pos
-- `CSQIT_W1/CrossConsistency.lean:88` derived_pos
-- `CSQIT_W1/CrossConsistency.lean:110` global_consistency_Z
+其余 7 个模块（`AxiomDerivation` 5、`AxionDarkEnergy` 4、`CSQITWeaver` 2、`Declaration` 13、`GravitationalAnomaly` 6、`QuantumTimeCircle` 4、`TopologicalTime` 4）共 38 条声明在基线时已全部带标，本轮无改动。436 + 38 = **474**。
 
-### CSQIT_W1/CurvatureEnergyRefutation.lean (5)
-- `CSQIT_W1/CurvatureEnergyRefutation.lean:39` ce_eight
-- `CSQIT_W1/CurvatureEnergyRefutation.lean:44` ce_one
-- `CSQIT_W1/CurvatureEnergyRefutation.lean:52` rpow_eighth_lt_one
-- `CSQIT_W1/CurvatureEnergyRefutation.lean:71` curvature_energy_not_strict_decreasing
-- `CSQIT_W1/CurvatureEnergyRefutation.lean:83` curvature_energy_counterexample
+## 2. 初版清单偏差说明（187/287 → 200/274）
 
-### CSQIT_W1/Foundation.lean (3)
-- `CSQIT_W1/Foundation.lean:368` speedOfLight_ratio
-- `CSQIT_W1/Foundation.lean:391` speedOfLight_QCD_ratio
-- `CSQIT_W1/Foundation.lean:724` triple_group_lcm_eq_840
+`b1e1e25` 提交的初版清单写「已标注 187 / 未标注 287」。用定稿口径对同一基线树（`git archive b1e1e25`）重算，结果为「**已标注 200 / 未标注 274**」。差额 13 = 16 − 3：
 
-### CSQIT_W1/GenerationBridge.lean (4)
-- `CSQIT_W1/GenerationBridge.lean:45` A4_order_decompose
-- `CSQIT_W1/GenerationBridge.lean:49` A5_order_decompose
-- `CSQIT_W1/GenerationBridge.lean:53` PSL27_order_decompose
-- `CSQIT_W1/GenerationBridge.lean:61` hurwitz_orders_eq_base_subset
+1. **16 条被初版工具误列为未标注**。这些声明的档位文字写在同一段多行文档字符串内，但工具按「声明前 ≤12 行、遇空行即止」扫描，被文档字符串中的空行截断：
+   - `CoreCollapse.input_must_be_empty`、`CoreCollapse.no_causal_input`
+   - `Foundation.speedOfLight_ratio`、`Foundation.speedOfLight_QCD_ratio`
+   - `GroupTheoreticOrigin.three_triangle_types_distinct`、`three_minimal_quotient_orders`、`three_triangle_quotients_give_baseP`
+   - `ObserverLayering.cos_at_alpha_level`、`sin_at_alpha_level`、`weaver_radial_at_alpha_level`、`cp_phase_at_alpha_level`、`observed_equals_bare_at_alpha_level`、`alpha_fraction_is_inv_observerBridge`
+   - `QuantumCorrection.e1_sq_sub_e3_eq_p1p2p4`、`obs_molecular_sum_eq_N`
+   - `TwoAspect.standard_theory_two_aspect_dichotomy`
+2. **4 条未列入初版清单**：
+   - `IndependenceCheck.satisfiesQ_iff_weaving`（确实无标签）
+   - `PhysicalConnect.csqit_w1_unified_summary`（确实无标签）
+   - `Main.csqit_w1_no_external_constants`（确实无标签）
+   - `Main.csqit_w1_final_synthesis`（原 docstring 标题已含「W1 严格」，补标为重复）
+   其中 `Main.lean` **整文件**在初版清单中无任何条目（缺陷 b）。
+3. 因此 `187 + 16 − 3 = 200`，`287 − 16 + 3 = 274`。本轮新增 291 行标签 = 274 条首次标注 + 17 条重复（16 条误列 + `Main.csqit_w1_final_synthesis`）。
 
-### CSQIT_W1/GroupTheoreticOrigin.lean (3)
-- `CSQIT_W1/GroupTheoreticOrigin.lean:186` three_triangle_types_distinct
-- `CSQIT_W1/GroupTheoreticOrigin.lean:200` three_minimal_quotient_orders
-- `CSQIT_W1/GroupTheoreticOrigin.lean:220` three_triangle_quotients_give_baseP
+工具缺陷归纳：
+- **缺陷 a（空行截断）**：扫描窗口不跨越文档字符串块，把多行 docstring 内已有档位文字判为无标签。
+- **缺陷 b（文件漏扫）**：`Main.lean` 未进入清单生成，2 条声明均未列出。
+- **缺陷 c（提交说明与内容不符）**：`f1a9e0f` 的提交说明写「82 条」，该提交实际插入 83 行（第 83 条 `satisfiesQ_iff_weaving` 已在同一提交内）。数字以 `git diff` 为准。
 
-### CSQIT_W1/IndependenceCheck.lean (82)
-- `CSQIT_W1/IndependenceCheck.lean:53` instances_differ
-- `CSQIT_W1/IndependenceCheck.lean:107` axioms_hold_for_all_params
-- `CSQIT_W1/IndependenceCheck.lean:112` paramClosure_matches_totalClosure
-- `CSQIT_W1/IndependenceCheck.lean:119` paramClosure_13_60_168_eq_5460
-- `CSQIT_W1/IndependenceCheck.lean:128` group_orders_unconstrained
-- `CSQIT_W1/IndependenceCheck.lean:143` paramBridge_2_3_5_eq_250_9
-- `CSQIT_W1/IndependenceCheck.lean:148` paramBridge_2_3_7_eq_686_9
-- `CSQIT_W1/IndependenceCheck.lean:156` observer_bridge_unconstrained
-- `CSQIT_W1/IndependenceCheck.lean:200` no_determiner
-- `CSQIT_W1/IndependenceCheck.lean:211` paramClosure_12_60_168_ne_13_60_168
-- `CSQIT_W1/IndependenceCheck.lean:222` closure_not_determined_by_fields
-- `CSQIT_W1/IndependenceCheck.lean:237` order12_not_determined_by_fields
-- `CSQIT_W1/IndependenceCheck.lean:246` order60_not_determined_by_fields
-- `CSQIT_W1/IndependenceCheck.lean:255` order168_not_determined_by_fields
-- `CSQIT_W1/IndependenceCheck.lean:268` bridge_not_determined_by_fields
-- `CSQIT_W1/IndependenceCheck.lean:284` paramAlphaInv_2_3_5_7_eq
-- `CSQIT_W1/IndependenceCheck.lean:296` alpha_inv_not_determined_by_fields
-- `CSQIT_W1/IndependenceCheck.lean:311` level64_not_determined_by_fields
-- `CSQIT_W1/IndependenceCheck.lean:337` forty_two_unique_of_base
-- `CSQIT_W1/IndependenceCheck.lean:345` one_o_five_unique_of_base
-- `CSQIT_W1/IndependenceCheck.lean:352` two_eighty_nine_unique_of_base
-- `CSQIT_W1/IndependenceCheck.lean:361` eight_unique_of_base
-- `CSQIT_W1/IndependenceCheck.lean:368` eight_forty_unique_of_orders
-- `CSQIT_W1/IndependenceCheck.lean:380` totalClosure_unique_of_orders
-- `CSQIT_W1/IndependenceCheck.lean:394` omega_Lambda_encoding_unique_of_base
-- `CSQIT_W1/IndependenceCheck.lean:409` hubbleModel_30_eq_hubbleConstant
-- `CSQIT_W1/IndependenceCheck.lean:414` hubble_not_determined_by_fields
-- `CSQIT_W1/IndependenceCheck.lean:443` altBase_e1_eq_19
-- `CSQIT_W1/IndependenceCheck.lean:447` altBase_e3_eq_309
-- `CSQIT_W1/IndependenceCheck.lean:454` identity_42_fails_on_altBase
-- `CSQIT_W1/IndependenceCheck.lean:465` identity_p1p2p4_fails_on_altBase
-- `CSQIT_W1/IndependenceCheck.lean:487` div3_rule_gives_280_not_420
-- `CSQIT_W1/IndependenceCheck.lean:501` lcm_redundancy_of_12
-- `CSQIT_W1/IndependenceCheck.lean:518` omega_sum_fails_on_alt_orders
-- `CSQIT_W1/IndependenceCheck.lean:545` ClosureSystem.eval_determined
-- `CSQIT_W1/IndependenceCheck.lean:550` ClosureSystem.eval_cons
-- `CSQIT_W1/IndependenceCheck.lean:558` ClosureSystem.eval_anti_mono_concrete
-- `CSQIT_W1/IndependenceCheck.lean:567` canonicalClosureSystem_eval_eq_420
-- `CSQIT_W1/IndependenceCheck.lean:572` drop12_eval_eq_420
-- `CSQIT_W1/IndependenceCheck.lean:577` drop60_eval_ne_420
-- `CSQIT_W1/IndependenceCheck.lean:582` drop168_eval_ne_420
-- `CSQIT_W1/IndependenceCheck.lean:590` canonicalClosure_minimal_basis
-- `CSQIT_W1/IndependenceCheck.lean:620` satisfiesQ_iff_nat_add
-- `CSQIT_W1/IndependenceCheck.lean:635` nat_quad_char
-- `CSQIT_W1/IndependenceCheck.lean:667` quad_char_int
-- `CSQIT_W1/IndependenceCheck.lean:680` vieta_partner
-- `CSQIT_W1/IndependenceCheck.lean:690` a_le_abs_K_plus_abs_M
-- `CSQIT_W1/IndependenceCheck.lean:742` solsUpTo_12_eq
-- `CSQIT_W1/IndependenceCheck.lean:761` satisfiesQ_iff_quad
-- `CSQIT_W1/IndependenceCheck.lean:773` sat_family_2_3_5_7
-- `CSQIT_W1/IndependenceCheck.lean:774` sat_family_2_3_5_10
-- `CSQIT_W1/IndependenceCheck.lean:775` sat_family_2_3_7_6
-- `CSQIT_W1/IndependenceCheck.lean:776` sat_family_2_3_12_7
-- `CSQIT_W1/IndependenceCheck.lean:777` sat_family_1_3_11_12
-- `CSQIT_W1/IndependenceCheck.lean:778` sat_family_2_9_1_9
-- `CSQIT_W1/IndependenceCheck.lean:779` sat_family_2_4_6_4
-- `CSQIT_W1/IndependenceCheck.lean:787` sols_outside_range_17_2_7_3
-- `CSQIT_W1/IndependenceCheck.lean:788` sols_outside_range_60_3_5_7
-- `CSQIT_W1/IndependenceCheck.lean:789` sols_outside_range_42_2_5_7
-- `CSQIT_W1/IndependenceCheck.lean:826` solsAnyUpTo_12_count
-- `CSQIT_W1/IndependenceCheck.lean:844` frac_sum_eq_one_iff
-- `CSQIT_W1/IndependenceCheck.lean:865` altOmegaSum_eq_one_iff
-- `CSQIT_W1/IndependenceCheck.lean:886` omega_sum_one_with_N_ne_420
-- `CSQIT_W1/IndependenceCheck.lean:894` altOmegaSum_420_eq_one
-- `CSQIT_W1/IndependenceCheck.lean:912` nat_div_div_dvd
-- `CSQIT_W1/IndependenceCheck.lean:932` nat_div_div_dvd_corollary
-- `CSQIT_W1/IndependenceCheck.lean:962` ClosureSystem.eval_mono_cons
-- `CSQIT_W1/IndependenceCheck.lean:980` ClosureSystem.eval_anti_mono_divisor
-- `CSQIT_W1/IndependenceCheck.lean:988` ClosureSystem.eval_anti_mono_divisor_canonical
-- `CSQIT_W1/IndependenceCheck.lean:1029` no_sol_22
-- `CSQIT_W1/IndependenceCheck.lean:1051` no_sol_232
-- `CSQIT_W1/IndependenceCheck.lean:1076` no_sol_233
-- `CSQIT_W1/IndependenceCheck.lean:1104` no_sol_235_small
-- `CSQIT_W1/IndependenceCheck.lean:1126` prime_solution_lex_min
-- `CSQIT_W1/IndependenceCheck.lean:1182` primeSolsUpTo_12_eq
-- `CSQIT_W1/IndependenceCheck.lean:1272` no_infinite_decomposition
-- `CSQIT_W1/IndependenceCheck.lean:1288` exists_prime_factor_ge2
-- `CSQIT_W1/IndependenceCheck.lean:1300` prime_factorization_unique
-- `CSQIT_W1/IndependenceCheck.lean:1309` prime_lt_7
-- `CSQIT_W1/IndependenceCheck.lean:1322` mkBase_slots_are_atoms
-- `CSQIT_W1/IndependenceCheck.lean:1335` tower_determined_by_individuals
-- `CSQIT_W1/IndependenceCheck.lean:1386` hierarchy_picture
+## 3. 判定算法（定稿口径）
 
-### CSQIT_W1/MinimalCost.lean (20)
-- `CSQIT_W1/MinimalCost.lean:121` e1_mkBase_eq_17
-- `CSQIT_W1/MinimalCost.lean:124` e2_mkBase_eq_101
-- `CSQIT_W1/MinimalCost.lean:127` e3_mkBase_eq_247
-- `CSQIT_W1/MinimalCost.lean:130` e4_mkBase_eq_210
-- `CSQIT_W1/MinimalCost.lean:173` closure_N_mkBase_eq_420
-- `CSQIT_W1/MinimalCost.lean:177` closure_N_is_2_times_e4
-- `CSQIT_W1/MinimalCost.lean:219` alpha_inv_mkBase_eq_137p036
-- `CSQIT_W1/MinimalCost.lean:223` alpha_inv_integer_mkBase_eq_137
-- `CSQIT_W1/MinimalCost.lean:227` alpha_inv_fraction_mkBase_eq_9_over_250
-- `CSQIT_W1/MinimalCost.lean:235` alpha_inv_formula_base_in_P
-- `CSQIT_W1/MinimalCost.lean:288` closure_N_mkBase_eq_420'
-- `CSQIT_W1/MinimalCost.lean:291` Omega_Lambda_mkBase_eq_289_over_420
-- `CSQIT_W1/MinimalCost.lean:299` Omega_baryon_mkBase_eq_20_over_420
-- `CSQIT_W1/MinimalCost.lean:309` Omega_darkmatter_mkBase_eq_111_over_420
-- `CSQIT_W1/MinimalCost.lean:320` Omega_total_is_one
-- `CSQIT_W1/MinimalCost.lean:347` Weaver_G_mkBase_eq_8
-- `CSQIT_W1/MinimalCost.lean:363` Weaver_Delta_mkBase_eq
-- `CSQIT_W1/MinimalCost.lean:370` w_DE_mkBase_eq
-- `CSQIT_W1/MinimalCost.lean:374` Weaver_Delta_pos
-- `CSQIT_W1/MinimalCost.lean:410` unification_summary
+对每个 `theorem` / `lemma` 声明行（排除 `def` / `structure` / `instance`）：
 
-### CSQIT_W1/ObserverLayering.lean (10)
-- `CSQIT_W1/ObserverLayering.lean:62` alpha_level_n_eq_105
-- `CSQIT_W1/ObserverLayering.lean:66` alpha_level_n_pos
-- `CSQIT_W1/ObserverLayering.lean:72` alpha_level_dvd_totalClosure
-- `CSQIT_W1/ObserverLayering.lean:95` cos_at_alpha_level
-- `CSQIT_W1/ObserverLayering.lean:103` sin_at_alpha_level
-- `CSQIT_W1/ObserverLayering.lean:112` weaver_radial_at_alpha_level
-- `CSQIT_W1/ObserverLayering.lean:122` cp_phase_at_alpha_level
-- `CSQIT_W1/ObserverLayering.lean:143` observed_equals_bare_at_alpha_level
-- `CSQIT_W1/ObserverLayering.lean:166` alpha_fraction_is_inv_observerBridge
-- `CSQIT_W1/ObserverLayering.lean:187` alpha_inv_absolute_error_bounded
+1. 从声明行向上逐行扫描；
+2. 遇到空行即停止（`-/` 例外：回跳到该文档字符串起始 `/--`，把整块一并检查）；
+3. 窗口内出现 `W1`、`W2` 或 `W3` 即计为该声明带层级标签；
+4. 全库统计：`TOTAL_DECL=474`、`MISSING=0`。
 
-### CSQIT_W1/PhysicalConnect.lean (7)
-- `CSQIT_W1/PhysicalConnect.lean:31` darkEnergyEOS_eq_explicit
-- `CSQIT_W1/PhysicalConnect.lean:36` darkEnergyEOS_approx
-- `CSQIT_W1/PhysicalConnect.lean:57` cosmic_sum_eq_one
-- `CSQIT_W1/PhysicalConnect.lean:63` omega_values_exact
-- `CSQIT_W1/PhysicalConnect.lean:74` omega_Lambda_eq_darkEnergyNum_ratio
-- `CSQIT_W1/PhysicalConnect.lean:87` csqit_scaleFactor_eq_frac
-- `CSQIT_W1/PhysicalConnect.lean:93` csqit_scaleFactor_strictMono
+脚本用同一函数在基线树与当前树上各跑一次，差异即「本轮首次获得标签的声明」。
 
-### CSQIT_W1/PhysicalPredictions.lean (31)
-- `CSQIT_W1/PhysicalPredictions.lean:74` alpha_inv_rat_value
-- `CSQIT_W1/PhysicalPredictions.lean:78` alpha_inv_rat_numeric
-- `CSQIT_W1/PhysicalPredictions.lean:85` alpha_inv_value
-- `CSQIT_W1/PhysicalPredictions.lean:89` alpha_inv_error_bound
-- `CSQIT_W1/PhysicalPredictions.lean:106` Omega_Lambda_value
-- `CSQIT_W1/PhysicalPredictions.lean:114` Omega_b_value
-- `CSQIT_W1/PhysicalPredictions.lean:138` sin2theta_W_candidate_value
-- `CSQIT_W1/PhysicalPredictions.lean:143` sin2theta_W_candidate_error_bound
-- `CSQIT_W1/PhysicalPredictions.lean:174` mp_over_me_integer_value
-- `CSQIT_W1/PhysicalPredictions.lean:178` mp_over_me_integer_factorization
-- `CSQIT_W1/PhysicalPredictions.lean:244` sin2theta_W_forced_by_attractor
-- `CSQIT_W1/PhysicalPredictions.lean:259` mp_over_me_integer_forced_by_attractor
-- `CSQIT_W1/PhysicalPredictions.lean:304` neutrinoMassRatioPrediction_eq_33
-- `CSQIT_W1/PhysicalPredictions.lean:350` theta13ratioPrediction_eq_16_over_105
-- `CSQIT_W1/PhysicalPredictions.lean:382` theta23ratioPrediction_eq_89_over_105
-- `CSQIT_W1/PhysicalPredictions.lean:420` theta12ratioPrediction_eq_7_over_12
-- `CSQIT_W1/PhysicalPredictions.lean:454` mpMeFractionPrediction_eq_c1_over_c2
-- `CSQIT_W1/PhysicalPredictions.lean:475` cos2theta_W_candidate_value
-- `CSQIT_W1/PhysicalPredictions.lean:480` cos2theta_W_candidate_error_bound
-- `CSQIT_W1/PhysicalPredictions.lean:525` sin2theta_C_candidate_value
-- `CSQIT_W1/PhysicalPredictions.lean:529` sin2theta_C_candidate_error_bound
-- `CSQIT_W1/PhysicalPredictions.lean:557` lambda_CKM_candidate_pos
-- `CSQIT_W1/PhysicalPredictions.lean:631` H0_candidate_rat_value
-- `CSQIT_W1/PhysicalPredictions.lean:643` H0_candidate_numeric
-- `CSQIT_W1/PhysicalPredictions.lean:674` alpha_s_candidate_rat_value
-- `CSQIT_W1/PhysicalPredictions.lean:686` alpha_s_candidate_numeric
-- `CSQIT_W1/PhysicalPredictions.lean:719` r_p_candidate_pos
-- `CSQIT_W1/PhysicalPredictions.lean:763` Omega_DM_candidate_pos
-- `CSQIT_W1/PhysicalPredictions.lean:858` Sum_m_nu_candidate_rat_value
-- `CSQIT_W1/PhysicalPredictions.lean:907` cos_theta_W_tree_pos
-- `CSQIT_W1/PhysicalPredictions.lean:918` mW_over_mZ_candidate_pos
+## 4. 复现命令
 
-### CSQIT_W1/QuantumCorrection.lean (6)
-- `CSQIT_W1/QuantumCorrection.lean:57` e1_sq_sub_e3_eq_p1p2p4
-- `CSQIT_W1/QuantumCorrection.lean:111` Omega_Lambda_obs_mkBase_eq_267_over_420
-- `CSQIT_W1/QuantumCorrection.lean:124` Omega_b_obs_mol_eq_21
-- `CSQIT_W1/QuantumCorrection.lean:136` Omega_b_obs_mkBase_eq_21_over_420
-- `CSQIT_W1/QuantumCorrection.lean:150` Omega_DM_obs_mkBase_eq_132_over_420
-- `CSQIT_W1/QuantumCorrection.lean:183` obs_molecular_sum_eq_N
+```bash
+cd /mnt/d/CSQIT-v23-fix
+export GIT_CEILING_DIRECTORIES=/mnt/d
 
-### CSQIT_W1/SequenceStructure.lean (43)
-- `CSQIT_W1/SequenceStructure.lean:81` seq_0_eq_2
-- `CSQIT_W1/SequenceStructure.lean:82` seq_1_eq_3
-- `CSQIT_W1/SequenceStructure.lean:83` seq_2_eq_5
-- `CSQIT_W1/SequenceStructure.lean:84` seq_3_eq_7
-- `CSQIT_W1/SequenceStructure.lean:85` seq_4_eq_9
-- `CSQIT_W1/SequenceStructure.lean:86` seq_5_eq_11
-- `CSQIT_W1/SequenceStructure.lean:87` seq_6_eq_13
-- `CSQIT_W1/SequenceStructure.lean:88` seq_7_eq_15
-- `CSQIT_W1/SequenceStructure.lean:97` first_four_terms_eq_base
-- `CSQIT_W1/SequenceStructure.lean:110` sum_first_four_eq_17
-- `CSQIT_W1/SequenceStructure.lean:116` sum_square_eq_289
-- `CSQIT_W1/SequenceStructure.lean:131` product_terms_234_eq_105
-- `CSQIT_W1/SequenceStructure.lean:146` closure_from_sequence
-- `CSQIT_W1/SequenceStructure.lean:152` closure_equals_4_times_105
-- `CSQIT_W1/SequenceStructure.lean:173` A4_from_sequence
-- `CSQIT_W1/SequenceStructure.lean:176` A5_from_sequence
-- `CSQIT_W1/SequenceStructure.lean:179` PSL_from_sequence
-- `CSQIT_W1/SequenceStructure.lean:249` seq_0_prime
-- `CSQIT_W1/SequenceStructure.lean:252` seq_1_prime
-- `CSQIT_W1/SequenceStructure.lean:255` seq_2_prime
-- `CSQIT_W1/SequenceStructure.lean:258` seq_3_prime
-- `CSQIT_W1/SequenceStructure.lean:261` seq_4_not_prime
-- `CSQIT_W1/SequenceStructure.lean:267` first_four_all_prime
-- `CSQIT_W1/SequenceStructure.lean:273` seq_4_first_composite
-- `CSQIT_W1/SequenceStructure.lean:288` union_of_prime_factors_eq_base
-- `CSQIT_W1/SequenceStructure.lean:293` first_four_eq_union_of_group_factors
-- `CSQIT_W1/SequenceStructure.lean:301` trunc3_misses_PSL
-- `CSQIT_W1/SequenceStructure.lean:326` seq_68_eq_137
-- `CSQIT_W1/SequenceStructure.lean:329` nat_prime_137
-- `CSQIT_W1/SequenceStructure.lean:362` MUST_HAVE_eq_base
-- `CSQIT_W1/SequenceStructure.lean:369` base_23_excluded
-- `CSQIT_W1/SequenceStructure.lean:376` base_235_excluded
-- `CSQIT_W1/SequenceStructure.lean:383` base_237_excluded
-- `CSQIT_W1/SequenceStructure.lean:390` base_2_excluded
-- `CSQIT_W1/SequenceStructure.lean:399` base_2357_covers
-- `CSQIT_W1/SequenceStructure.lean:406` eleven_not_in_MUST_HAVE
-- `CSQIT_W1/SequenceStructure.lean:411` base_235711_has_redundancy
-- `CSQIT_W1/SequenceStructure.lean:429` base_uniqueness_by_exclusion
-- `CSQIT_W1/SequenceStructure.lean:436` unique_base_is_2357
-- `CSQIT_W1/SequenceStructure.lean:455` removing_2_breaks_A4
-- `CSQIT_W1/SequenceStructure.lean:464` removing_3_breaks_all
-- `CSQIT_W1/SequenceStructure.lean:479` removing_5_breaks_A5
-- `CSQIT_W1/SequenceStructure.lean:488` removing_7_breaks_PSL
+# 改动规模（须为 22 files / 295 insertions / 0 deletions）
+git diff --ignore-cr-at-eol --numstat b1e1e25..HEAD
 
-### CSQIT_W1/TwoAdicStructure.lean (25)
-- `CSQIT_W1/TwoAdicStructure.lean:32` Omega_odd_core_eq_105
-- `CSQIT_W1/TwoAdicStructure.lean:33` Omega_odd_core_eq_formula
-- `CSQIT_W1/TwoAdicStructure.lean:46` A4_odd_part_divides_Omega
-- `CSQIT_W1/TwoAdicStructure.lean:50` A5_odd_part_divides_Omega
-- `CSQIT_W1/TwoAdicStructure.lean:54` PSL27_odd_part_divides_Omega
-- `CSQIT_W1/TwoAdicStructure.lean:58` all_odd_parts_divide_Omega
-- `CSQIT_W1/TwoAdicStructure.lean:71` lcm_of_three
-- `CSQIT_W1/TwoAdicStructure.lean:75` totalClosure_2adic
-- `CSQIT_W1/TwoAdicStructure.lean:79` totalClosure_is_lcm_div2
-- `CSQIT_W1/TwoAdicStructure.lean:83` e4_2adic
-- `CSQIT_W1/TwoAdicStructure.lean:87` totalClosure_eq_2xe4
-- `CSQIT_W1/TwoAdicStructure.lean:111` closure0_eq_8
-- `CSQIT_W1/TwoAdicStructure.lean:113` closure0_eq_2_cubed
-- `CSQIT_W1/TwoAdicStructure.lean:116` closure1_eq_64
-- `CSQIT_W1/TwoAdicStructure.lean:118` closure1_eq_2_sixth
-- `CSQIT_W1/TwoAdicStructure.lean:120` closure1_eq_closure0_squared
-- `CSQIT_W1/TwoAdicStructure.lean:123` closure2_decomp
-- `CSQIT_W1/TwoAdicStructure.lean:127` closure3_decomp
-- `CSQIT_W1/TwoAdicStructure.lean:131` closure4_decomp
-- `CSQIT_W1/TwoAdicStructure.lean:135` closure5_decomp
-- `CSQIT_W1/TwoAdicStructure.lean:139` closure6_decomp
-- `CSQIT_W1/TwoAdicStructure.lean:143` closure7_decomp
-- `CSQIT_W1/TwoAdicStructure.lean:147` closure_recurrence
-- `CSQIT_W1/TwoAdicStructure.lean:160` why_4_and_8
-- `CSQIT_W1/TwoAdicStructure.lean:174` global_two_adic_consistency
+# 基线树
+rm -rf /tmp/base && mkdir -p /tmp/base
+git archive b1e1e25 CSQIT_W1 | tar -x -C /tmp/base
 
-### CSQIT_W1/TwoAspect.lean (1)
-- `CSQIT_W1/TwoAspect.lean:178` standard_theory_two_aspect_dichotomy
+# 现状与基线（前者 MISSING=0；后者 W1 186/W2 13/W3 1，合计 200）
+python3 .lake/audit_tiers.py CSQIT_W1
+python3 .lake/audit_tiers.py /tmp/base/CSQIT_W1
+```
 
-### CSQIT_W1/TwoAspectNoFinite.lean (4)
-- `CSQIT_W1/TwoAspectNoFinite.lean:16` amplitude_injective_implies_compose_comm
-- `CSQIT_W1/TwoAspectNoFinite.lean:35` compose_comm_implies_output_const
-- `CSQIT_W1/TwoAspectNoFinite.lean:51` two_aspect_dichotomy_no_finite
-- `CSQIT_W1/TwoAspectNoFinite.lean:65` no_two_aspect_balance_no_finite
+## 5. 备注
 
-### CSQIT_W1/WeaverPopulation.lean (11)
-- `CSQIT_W1/WeaverPopulation.lean:46` alpha_inv_pos
-- `CSQIT_W1/WeaverPopulation.lean:49` closure_pos
-- `CSQIT_W1/WeaverPopulation.lean:52` denominator_pos
-- `CSQIT_W1/WeaverPopulation.lean:61` alpha_inv_exact_eq_inverseFineStructure
-- `CSQIT_W1/WeaverPopulation.lean:67` closure_exact_eq_totalClosure
-- `CSQIT_W1/WeaverPopulation.lean:89` w_DE_at_1_formula
-- `CSQIT_W1/WeaverPopulation.lean:92` w_DE_at_8_formula
-- `CSQIT_W1/WeaverPopulation.lean:99` weaver_maintenance_cost_strictly_pos
-- `CSQIT_W1/WeaverPopulation.lean:104` w_DE_always_gt_neg_one
-- `CSQIT_W1/WeaverPopulation.lean:116` w_DE_strictly_increasing
-- `CSQIT_W1/WeaverPopulation.lean:132` w_DE_tendsto_neg_one_at_zero
+- 层级标签为 Lean 注释，不改变任何声明或证明；本轮 diff 无删除行。
+- 295 行中 4 行为 `QuantumCorrection.lean` 文档字符串正文（补标时补全的说明句），其余 291 行为标签行。
+- 全库最终分布（W1 379 / W2 55 / W3 40）与本轮新增分布（W1 209 / W2 43 / W3 39）不是同一口径：前者含基线已有的 200 条，后者只计本轮新增的 291 行。
+- 编译与 `#print axioms` 依赖集不变性不属于本文件范围；相关验收记录见上一轮构建日志。
