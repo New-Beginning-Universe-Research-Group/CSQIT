@@ -53,6 +53,7 @@ variable {M C : Type*}
 
     这是整个 CSQIT 理论中最深刻的结构性结果。
     它严格证否了"规则有非空输入"的可能性。 -/
+-- 层级：W1 严格（AxiomA 环境下对 α∘α 用 compose_input 与 input_nodup 的自组合矛盾直接推出；无显式 Prop 前提）
 @[simp] theorem input_must_be_empty [A : AxiomA M C] (α : C) : A.input α = [] := by
   have h1 : (A.input (A.compose α α)).Nodup := A.input_nodup (A.compose α α)
   have h2 : A.input (A.compose α α) = A.input α ++ A.input α := A.compose_input α α
@@ -78,6 +79,7 @@ variable {M C : Type*}
 
     物理诠释：离散时空中的规则不需要"外部信息"来产生因果效应。
     因果关系是规则本身的内蕴属性，不是通过输入注入的。 -/
+-- 层级：W1 严格（由 input_must_be_empty 直接推出的 ¬-成员命题；AxiomA 实例属环境参数，不计 W2）
 theorem no_causal_input [A : AxiomA M C] (α : C) (x : M) : ¬ (x ∈ A.input α) := by
   rw [input_must_be_empty α] <;> simp
 
