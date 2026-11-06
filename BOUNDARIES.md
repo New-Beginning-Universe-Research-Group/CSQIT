@@ -425,3 +425,61 @@ IndependenceCheck、SolsAnyFamilies、CurvatureEnergyRefutation、AxiomAudit。
   改用 `native_decide` 会引入不可审计的 `Lean.ofReduceBool`，
   违背零新增 axiom 约束，故放弃；本条目标注为"计算证据，未形式化"。
 
+---
+
+## §10 第十一轮：V1（第一代 operad 理论）与 v23 对照深挖（2026-11-06）
+
+### §10.1 对照与深挖目标（见 `D:\CSQIT历史脉络\21_第一代理论结构清点.md`、`22_V1与v23对照.md`）
+
+对 V1 五条公理（A1 全息涌现、A2 RG 流、A3 因果偏序、A4 作用量 e^{iS}、
+A5 测度刚性）与 v23 结构做逐行对照，挑出可形式化目标 G1–G5。
+
+### §10.2 已落地成果（G1–G4，零新增 axiom、零 sorry）
+
+**模块位置**：`CSQIT_V1Bridge/`（独立目录，不碰 CSQIT_W1 / CSQIT_Enhanced）。
+
+| 目标 | 定理 | 档位 | 说明 |
+|---|---|---|---|
+| G1 因果偏序导出 | `no_uniform_compatible_order` | **已证（否定）** | 不存在对所有 CompilerAxiom 模型都成立的相容严格偏序 |
+| G1 条件构造 | `conditional_order` | **依赖声明假设**（无右单位元模型类） | `α ≺ β := ∃ γ, β = α∘γ ∧ β ≠ α` 是严格偏序且与 compose 相容 |
+| G2 不动点 | `no_uniform_fixed_point` + `fixed_point_unique` | **已证（否定存在）+ 已证（唯一性）** | 均匀不动点不存在；若存在则唯一 |
+| G3 Cantor 反例 | `cantor_counterexample` | **已证（反例）** | V7 A2「自生成满射」按字面为假 |
+| G4 作用量导出 | `actionPhase` + 加法性/单射/重构三定理 | **已证** | `S : C → Real.Angle` 由 `amplitude` 唯一导出，`S(α∘β)=S(α)+S(β)` |
+
+### §10.3 新增：V1 因果-振幅独立结构层（回答用户重点问题 #2）
+
+**模块**：`CSQIT_V1Bridge/CausalAmplitudeLayer.lean`（本轮新增，已入 lakefile roots）。
+
+**问题**：V1 的因果性（A3）与振幅层（A4）能否作为独立结构层架在 v23 之上？
+
+**结论（四档）**：
+
+| 子问题 | 档位 | 依据 |
+|---|---|---|
+| 振幅层 S 可由 AxiomC 导出 | **已证（A）** | G4，零新增公设 |
+| 因果偏序可由现有结构均匀导出 | **未证且已知不可由现有公理推出（D 的条件形式）** | G1 no-go；无右单位元模型上可构造（B） |
+| 二者组合为独立层 | **依赖声明假设（B）** | 无右单位元模型类上可构造（`layer_constructible_on_no_right_id`）；不可均匀构造（`no_layer_on_trivial`） |
+
+**核心结构** `V1CausalAmplitudeLayer`：架在 `[AxiomA M C] + [AxiomC M C]` 之上，
+字段 `causalOrder`（严格偏序 + 与 compose 相容）+ `phase_compat`
+（`α ≺ β ∧ β = α∘γ ⇒ S(γ) ≠ 0`）。不修改任何既有字段。
+
+**关键引理**：
+- `phase_zero_implies_right_id`：`S(γ)=0 ⇒ amplitude γ=1 ⇒ γ 是右单位元`（由 `amplitude_injective`）。
+- `no_right_id_implies_all_phases_nonzero`：无右单位元模型上所有相位非零。
+- `no_layer_when_idempotent`：含幂等元（`∃ α, α∘α=α`）的模型上不存在层。
+- `no_layer_on_trivial`：退化模型（Unit）上不存在层 ⇒ 无均匀构造。
+
+**判定要点**：
+- 不属 C 档：层的全部字段都从 AxiomA+AxiomC 构造（序来自 compose 可达性，相位来自 amplitude），无需新增公设。
+- 不属 A 档：不能对所有模型均匀构造（幂等元模型是障碍）。
+- Fin 7 共存见证：Enhanced 的 fin7Model 中 output=id、amplitude=7 次单位根、
+  标准因果序同时非平凡——但该序是 AxiomB' 外加字段，不是从 AxiomA+AxiomC 导出的。
+
+### §10.4 构建验收
+
+- `lake build`（WSL Ubuntu 24.04，Lean v4.29.0-rc6）：**Build completed successfully（2234 jobs）**，
+  33/33 模块通过，0 失败、0 error。
+- 新增模块 `CSQIT_V1Bridge.CausalAmplitudeLayer` 编译耗时 276s。
+- 零新增 axiom、零 sorry；未修改 CSQIT_W1 / CSQIT_Enhanced 现有文件。
+

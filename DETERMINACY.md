@@ -127,3 +127,28 @@ basis=[12,60,168]、divisor=2 的实例。
 - 该 iff 的内容是分子和恒等式 20+111+289 = 420 的具体化，
   不是守恒原理推论；分子本身仍由基底/ω 公式定义给出（Free/定义选择层）。
 
+---
+
+## 第十一轮：V1 因果-振幅层的决定性（2026-11-06）
+
+针对用户问题 #2「V1 的因果性与振幅层能否作为独立结构层架在 v23 之上」，
+在 `CSQIT_V1Bridge/CausalAmplitudeLayer.lean` 中给出决定性判定。
+判定四档：已证 / 依赖声明假设 / 未证且已知不可由现有公理推出 / 无法判定。
+
+| 命题 | 档位 | Lean 证据 | 说明 |
+|---|---|---|---|
+| 振幅相位 S 由 amplitude 唯一确定 | **已证（Forced）** | `actionPhase_reconstructs_amplitude` | `toCircle(S(α)) = amplitude(α)`，S 是 amplitude 的唯一相位提升 |
+| S 对组合的加法性 | **已证（Forced）** | `actionPhase_add` | `S(α∘β) = S(α) + S(β)`（在 Real.Angle 中） |
+| S 的单射性 | **已证（Forced）** | `actionPhase_injective` | 由 amplitude_injective 推出 |
+| 因果偏序可由 compose 均匀导出 | **未证且已知不可由现有公理推出** | `no_uniform_compatible_order` | 对所有模型的均匀相容严格偏序不存在 |
+| 因果偏序在无右单位元模型上可构造 | **依赖声明假设** | `conditional_order` | 模型类假设 `∀ x y, x∘y ≠ x` 下，可达性关系是严格偏序 |
+| 因果后继 ⇒ 相位非零 | **已证（Forced）** | `phase_zero_implies_right_id` + `no_right_id_implies_all_phases_nonzero` | `S(γ)=0 ⇒ γ 是右单位元`；无右单位元模型上所有 S(γ)≠0 |
+| 含幂等元的模型上无层 | **已证（Forced，否定）** | `no_layer_when_idempotent` | `∃ α, α∘α=α ⇒ ¬∃ layer` |
+| 退化模型（Unit）上无层 | **已证（Forced，否定）** | `no_layer_on_trivial` | 退化模型含幂等元，故无层；蕴含无均匀构造 |
+| V1 因果-振幅层在无右单位元模型上存在 | **依赖声明假设** | `layer_constructible_on_no_right_id` | 条件存在性（Nonempty），模型类假设为前提 |
+
+**决定性结论**：振幅层 S 是 Forced（由 AxiomC 唯一导出）；因果偏序不是 Forced
+（无均匀导出），但在无右单位元模型类上是「依赖声明假设」（条件可构造）。
+二者组合的独立层在该模型类上可构造且满足因果-相位相容，
+但不可对所有模型均匀构造（幂等元模型为障碍）。整体档位：**B（依赖声明假设）**。
+
