@@ -71,10 +71,12 @@ noncomputable def alpha_inv_rat : ℚ :=
     (p1_n : ℚ)^p4_n + (p1_n : ℚ)^p2_n + 1 +
     (p2_n : ℚ)^p1_n / ((p1_n : ℚ) * (p3_n : ℚ)^p2_n)
 
+/-- **定理**：α⁻¹ 有理值 = 137 + 9/250，由基底定义展开的纯算术恒等式（W1 严格）。 -/
 theorem alpha_inv_rat_value :
     alpha_inv_rat = 137 + 9 / 250 := by
   norm_num [alpha_inv_rat, p1_n, p2_n, p3_n, p4_n]
 
+/-- **定理**：α⁻¹ 有理值的小数写法 = 137.036（W1 严格）。 -/
 theorem alpha_inv_rat_numeric :
     alpha_inv_rat = 137.036 := by
   norm_num [alpha_inv_rat_value]
@@ -82,10 +84,12 @@ theorem alpha_inv_rat_numeric :
 /-- α⁻¹ 的 ℝ 版本。 -/
 noncomputable def alpha_inv : ℝ := (alpha_inv_rat : ℝ)
 
+/-- **定理**：ℝ 版 α⁻¹ = 137 + 9/250（W1 严格）。 -/
 theorem alpha_inv_value :
     alpha_inv = 137 + 9/250 := by
   norm_num [alpha_inv, alpha_inv_rat_value]
 
+/-- **定理**：α⁻¹ 与观测值 137.035999 的偏差 < 0.001，属观测对应（W3 层诠释）。 -/
 theorem alpha_inv_error_bound :
     |alpha_inv - 137.035999| < 0.001 := by
   rw [alpha_inv_value]
@@ -103,6 +107,7 @@ theorem alpha_inv_error_bound :
 noncomputable def Omega_Lambda : ℝ :=
     (e1_n : ℝ)^2 / (N_n : ℝ)
 
+/-- **定理**：Ω_Λ 候选值 = 289/420，被叙述为暗能量份额（W3 层诠释）。 -/
 theorem Omega_Lambda_value :
     Omega_Lambda = 289 / 420 := by
   norm_num [Omega_Lambda, e1_n, N_n, e4_n, p1_n, p2_n, p3_n, p4_n]
@@ -111,6 +116,7 @@ theorem Omega_Lambda_value :
 noncomputable def Omega_b : ℝ :=
     ((p1_n : ℝ)^2 * (p3_n : ℝ)) / (N_n : ℝ)
 
+/-- **定理**：Ω_b 候选值 = 20/420，被叙述为重子密度份额（W3 层诠释）。 -/
 theorem Omega_b_value :
     Omega_b = 20 / 420 := by
   norm_num [Omega_b, p1_n, p3_n, N_n, e4_n, p2_n, p4_n]
@@ -135,11 +141,13 @@ theorem Omega_b_value :
 noncomputable def sin2theta_W_candidate : ℚ :=
     (p1_n : ℚ) * (e1_n : ℚ) / ((p2_n : ℚ) * (p4_n : ℚ)^2)
 
+/-- **定理**：sin²θ_W 候选值 = 34/147，其一般形式由吸引子唯一性强制（W1 严格）。 -/
 theorem sin2theta_W_candidate_value :
     sin2theta_W_candidate = 34 / 147 := by
   norm_num [sin2theta_W_candidate, p1_n, p2_n, p3_n, p4_n, e1_n]
 
 /-- 与 PDG 2024 观测值 (0.23122) 的偏差 < 0.0001（1σ 内）。 -/
+-- 层级：W3 层诠释（与 PDG 2024 观测值 0.23122 的观测对应；另含 W1 算术部分）。
 theorem sin2theta_W_candidate_error_bound :
     |(sin2theta_W_candidate : ℝ) - 0.23122| < 0.0001 := by
   rw [sin2theta_W_candidate_value]
@@ -171,10 +179,12 @@ theorem sin2theta_W_candidate_error_bound :
 noncomputable def mp_over_me_integer : ℕ :=
     p1_n^2 * p2_n^3 * e1_n
 
+/-- **定理**：m_p/m_e 整数部分候选 = 1836，一般形式由吸引子唯一性强制（W1 严格）。 -/
 theorem mp_over_me_integer_value :
     mp_over_me_integer = 1836 := by
   norm_num [mp_over_me_integer, p1_n, p2_n, p3_n, p4_n, e1_n]
 
+/-- **定理**：1836 = 2²·3³·17 的整数分解（W1 严格）。 -/
 theorem mp_over_me_integer_factorization :
     mp_over_me_integer = (2 : ℕ)^2 * (3 : ℕ)^3 * 17 := by
   norm_num [mp_over_me_integer_value]
@@ -241,6 +251,7 @@ def mp_over_me_integer_general (p1 p2 p3 p4 : ℕ) : ℕ :=
 
 这不再是"我们选了基底 P 算出来对"，而是：
 "任何能成为吸引子的四元组，其 sin²θ_W 候选公式强制 = 34/147"。 -/
+-- 层级：W2 条件性定理（显式前提 p₁≥2、严格递增与 α⁻¹ 约束；另含 W1 算术部分）。
 theorem sin2theta_W_forced_by_attractor :
     ∀ p₁ p₂ p₃ p₄ : ℕ,
     p₁ ≥ 2 → p₂ > p₁ → p₃ > p₂ → p₄ > p₃ →
@@ -256,6 +267,7 @@ theorem sin2theta_W_forced_by_attractor :
 /-! **升级定理 2**：m_p/m_e 整数部分由吸引子唯一性强制。
 
 在吸引子约束下，mp_over_me_integer_general 强制 = 1836。 -/
+-- 层级：W2 条件性定理（显式前提 p₁≥2、严格递增与 α⁻¹ 约束；另含 W1 算术部分）。
 theorem mp_over_me_integer_forced_by_attractor :
     ∀ p₁ p₂ p₃ p₄ : ℕ,
     p₁ ≥ 2 → p₂ > p₁ → p₃ > p₂ → p₄ > p₃ →
@@ -301,6 +313,7 @@ theorem mp_over_me_integer_forced_by_attractor :
 def neutrinoMassRatioPrediction : ℕ :=
     spinNetworkExponent^2 + closure_sequence_extended 0
 
+/-- **定理**：中微子质量比预测 = 33，试选表达式被叙述为 Δm² 比值预言（W3 层诠释）。 -/
 theorem neutrinoMassRatioPrediction_eq_33 :
     neutrinoMassRatioPrediction = 33 := by
     simp [neutrinoMassRatioPrediction,
@@ -347,6 +360,7 @@ theorem neutrinoMassRatioPrediction_eq_33 :
 def theta13ratioPrediction : ℚ :=
     (closure_sequence_extended 1 : ℚ) / (closure_sequence_extended 2 : ℚ)
 
+/-- **定理**：θ₁₃ 预测值 = 16/105 rad，closure 比值被叙述为 PMNS 角（W3 层诠释）。 -/
 theorem theta13ratioPrediction_eq_16_over_105 :
     theta13ratioPrediction = 16 / 105 := by
     simp [theta13ratioPrediction, closure_sequence_extended_values]
@@ -379,6 +393,7 @@ def theta23ratioPrediction : ℚ :=
     (closure_sequence_extended 2 - closure_sequence_extended 1 : ℚ) /
     (closure_sequence_extended 2 : ℚ)
 
+/-- **定理**：θ₂₃ 预测值 = 89/105 rad，closure 比值被叙述为 PMNS 角（W3 层诠释）。 -/
 theorem theta23ratioPrediction_eq_89_over_105 :
     theta23ratioPrediction = 89 / 105 := by
     simp [theta23ratioPrediction, closure_sequence_extended_values]
@@ -417,6 +432,7 @@ theorem theta13_plus_theta23_eq_one :
 def theta12ratioPrediction : ℚ :=
     (p4 : ℚ) / ((p3 : ℚ) + (p4 : ℚ))
 
+/-- **定理**：θ₁₂ 预测值 = 7/12 rad，基底素数归一化被叙述为 PMNS 角（W3 层诠释）。 -/
 theorem theta12ratioPrediction_eq_7_over_12 :
     theta12ratioPrediction = 7 / 12 := by
     simp [theta12ratioPrediction, p3, p4]
@@ -451,6 +467,7 @@ theorem theta12ratioPrediction_eq_7_over_12 :
 def mpMeFractionPrediction : ℚ :=
     theta13ratioPrediction  -- 同一个表达式!
 
+/-- **定理**：mp/me 小数部分预测等于 c1/c2 的定义展开（W1 严格）。 -/
 theorem mpMeFractionPrediction_eq_c1_over_c2 :
     mpMeFractionPrediction = closure_sequence_extended 1 / closure_sequence_extended 2 := by
     rfl
@@ -472,11 +489,13 @@ theorem mpMeFractionPrediction_eq_c1_over_c2 :
 noncomputable def cos2theta_W_candidate : ℚ :=
     1 - sin2theta_W_candidate
 
+/-- **定理**：cos²θ_W 候选值 = 1 − sin²θ_W = 113/147，由吸引子强制（W1 严格）。 -/
 theorem cos2theta_W_candidate_value :
     cos2theta_W_candidate = 113 / 147 := by
   norm_num [cos2theta_W_candidate, sin2theta_W_candidate_value]
 
 /-- 与观测值 (0.76878) 偏差 < 0.0002. -/
+-- 层级：W3 层诠释（与观测值 0.76878 的观测对应；另含 W1 算术部分）。
 theorem cos2theta_W_candidate_error_bound :
     |(cos2theta_W_candidate : ℝ) - 0.76878| < 0.0002 := by
   rw [cos2theta_W_candidate_value]
@@ -522,10 +541,12 @@ theorem cos2theta_W_forced_by_attractor :
 noncomputable def sin2theta_C_candidate : ℚ :=
     1 / ((p1_n : ℚ)^2 * (p3_n : ℚ))
 
+/-- **定理**：sin²θ_C 候选值 = 1/20，枚举选定的 CKM 候选（W3 层诠释）。 -/
 theorem sin2theta_C_candidate_value :
     sin2theta_C_candidate = 1 / 20 := by
   norm_num [sin2theta_C_candidate, p1_n, p3_n]
 
+/-- **定理**：sin²θ_C 候选值与 0.0502 的偏差 < 0.001，属观测对应（W3 层诠释）。 -/
 theorem sin2theta_C_candidate_error_bound :
     |(sin2theta_C_candidate : ℝ) - 0.0502| < 0.001 := by
   rw [sin2theta_C_candidate_value]
@@ -554,6 +575,7 @@ theorem sin2theta_C_candidate_error_bound :
 noncomputable def lambda_CKM_candidate : ℝ :=
     1 / Real.sqrt ((p1_n : ℝ)^2 * (p3_n : ℝ))
 
+/-- **定理**：Wolfenstein λ 候选值 1/√20 为纯实数正性事实（W1 严格）。 -/
 theorem lambda_CKM_candidate_pos :
     0 < lambda_CKM_candidate := by
   have hsqpos : (0 : ℝ) < (p1_n : ℝ)^2 * (p3_n : ℝ) := by
@@ -628,6 +650,7 @@ theorem lambda_CKM_candidate_pos :
 noncomputable def H0_candidate_rat : ℚ :=
     ((e4_n : ℚ) - (p4_n : ℚ)) / (p2_n : ℚ)
 
+/-- **定理**：H₀ 候选值 = 203/3，枚举选定的 Hubble 常数候选（W3 层诠释）。 -/
 theorem H0_candidate_rat_value :
     H0_candidate_rat = 203 / 3 := by
   unfold H0_candidate_rat
@@ -640,6 +663,7 @@ theorem H0_candidate_rat_value :
 /-- H₀ 的 ℝ 版本. -/
 noncomputable def H0_candidate : ℝ := (H0_candidate_rat : ℚ)
 
+/-- **定理**：H₀ 候选值与 67.66 的偏差 < 0.01，属观测对应（W3 层诠释）。 -/
 theorem H0_candidate_numeric :
     |H0_candidate - 67.66| < 0.01 := by
   rw [H0_candidate, H0_candidate_rat_value]
@@ -671,6 +695,7 @@ theorem H0_candidate_numeric :
 noncomputable def alpha_s_candidate_rat : ℚ :=
     (p2pow3_n : ℚ) / ((e2_n : ℚ) + (p1pow7_n : ℚ))
 
+/-- **定理**：α_s 候选值 = 27/229，枚举选定的强耦合常数候选（W3 层诠释）。 -/
 theorem alpha_s_candidate_rat_value :
     alpha_s_candidate_rat = 27 / 229 := by
   unfold alpha_s_candidate_rat
@@ -683,6 +708,7 @@ theorem alpha_s_candidate_rat_value :
 /-- α_s 的 ℝ 版本. -/
 noncomputable def alpha_s_candidate : ℝ := (alpha_s_candidate_rat : ℝ)
 
+/-- **定理**：α_s 候选值与 0.1179 的偏差 < 0.002，属观测对应（W3 层诠释）。 -/
 theorem alpha_s_candidate_numeric :
     |alpha_s_candidate - 0.1179| < 0.002 := by
   rw [alpha_s_candidate, alpha_s_candidate_rat_value]
@@ -716,6 +742,7 @@ theorem alpha_s_candidate_numeric :
 noncomputable def r_p_candidate : ℝ :=
     ((e4_n : ℝ) - Real.sqrt (p3_n : ℝ)) / (e3_n : ℝ)
 
+/-- **定理**：质子半径候选值 (e₄−√p₃)/e₃ 的纯实数正性（W1 严格）。 -/
 theorem r_p_candidate_pos :
     0 < r_p_candidate := by
   have h4pos : (0 : ℝ) < (e4_n : ℝ) := by
@@ -760,6 +787,7 @@ theorem r_p_candidate_pos :
 noncomputable def Omega_DM_candidate : ℝ :=
     (p2pow3_n : ℝ) / ((e2_n : ℝ) + Real.sqrt (p4_n : ℝ))
 
+/-- **定理**：Ω_DM 候选值 p₂³/(e₂+√p₄) 的纯实数正性（W1 严格）。 -/
 theorem Omega_DM_candidate_pos :
     0 < Omega_DM_candidate := by
   have hnum : (0 : ℝ) < (p2pow3_n : ℝ) := by
@@ -855,6 +883,7 @@ theorem Omega_DM_candidate_pos :
 noncomputable def Sum_m_nu_candidate_rat : ℚ :=
     (c0_n : ℚ) / (c1_n : ℚ)
 
+/-- **定理**：Σm_ν 候选值 = closure0/closure1 = 1/8，候选被叙述为中微子绝对质量预言（W3 层诠释）。 -/
 theorem Sum_m_nu_candidate_rat_value :
     Sum_m_nu_candidate_rat = 1 / 8 := by
   unfold Sum_m_nu_candidate_rat
@@ -904,6 +933,7 @@ noncomputable def Sum_m_nu_candidate : ℝ := (Sum_m_nu_candidate_rat : ℝ)
 noncomputable def cos_theta_W_tree : ℝ :=
     Real.sqrt (113 / 147)
 
+/-- **定理**：tree-level cosθ_W = √(113/147) 的纯实数正性（W1 严格）。 -/
 theorem cos_theta_W_tree_pos :
     0 < cos_theta_W_tree := by
   apply Real.sqrt_pos.mpr
@@ -915,6 +945,7 @@ theorem cos_theta_W_tree_pos :
 /-- CSQIT 给出 tree-level m_W/m_Z ≈ cosθ_W_tree. -/
 noncomputable def mW_over_mZ_candidate : ℝ := cos_theta_W_tree
 
+/-- **定理**：m_W/m_Z 候选值严格为正（W1 严格）。 -/
 theorem mW_over_mZ_candidate_pos :
     0 < mW_over_mZ_candidate := cos_theta_W_tree_pos
 
