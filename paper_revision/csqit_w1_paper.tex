@@ -49,8 +49,9 @@ derives at the W1 level: a unique prime basis $\{2,3,5,7\}$,
 a coupling constant $\alpha^{-1} = 137.036$ whose closed form
 is a declared definition choice, with two encodings proven
 algebraically identical, a closure sequence
-$\mathcal{C} = \{8, 64, 420, \ldots\}$ whose values are fixed
-by declared rules, and
+$\mathcal{C} = \{8, 64, 420, \ldots\}$ whose entries are given
+by a declared definition (8 and 64 literally, 420 as
+$\mathrm{lcm}(12,60,168)/2$), and
 nine other theorems. The concentrated declaration chain
 (\texttt{Declaration.lean}, 13 theorems, 137 lines) compiles
 with zero errors, importing three independently verified
@@ -138,8 +139,9 @@ compilable entry point to the project's core results.
 We demonstrate this methodology on Causal-Structure Quantum
 Information Theory (CSQIT), a small algebraic framework
 formalized in Lean~4. CSQIT's mathematical content---Core
-Collapse, minimality, two-aspect dichotomy, unique prime
-basis, coupling constant $\alpha^{-1} = 137.036$, and the
+Collapse, minimality, two-aspect dichotomy, declared prime basis
+$\{2,3,5,7\}$ (identified as the union of the prime factors of
+the three declared group orders), coupling constant $\alpha^{-1} = 137.036$, and the
 closure sequence---is \emph{not} our methodological
 contribution; it is the vehicle that demonstrates the
 methodology in action. All formalized results are marked
@@ -483,12 +485,15 @@ the union of prime factors of the orders of $A_4$, $A_5$,
 and $\mathrm{PSL}(2,7)$.
 \end{definition}
 
-\begin{theorem}[Unique Basis, \wone{W1}]
+\begin{theorem}[Basis Determination, \wone{W1}]
 \label{thm:unique}
 $\mathrm{MUST\_HAVE} = \{2, 3, 5, 7\}$.
-Moreover, if $B$ is any set of primes with
-$\mathrm{MUST\_HAVE} \subseteq B \subseteq \mathrm{MUST\_HAVE}$,
-then $B = \mathrm{MUST\_HAVE}$.
+Moreover, any prime set $B$ that contains
+$\mathrm{MUST\_HAVE}$ and contains no redundant primes
+(i.e.\ $B \subseteq \mathrm{MUST\_HAVE}$) equals
+$\mathrm{MUST\_HAVE}$.
+This uniqueness is relative to the declared group orders;
+it is not uniqueness among all prime bases.
 \end{theorem}
 
 \begin{proof}
@@ -522,22 +527,25 @@ four claims is a separate theorem:
 \texttt{removing\_5\_breaks\_A5},
 \texttt{removing\_7\_breaks\_PSL}.
 The \texttt{MUST\_HAVE} set is characterized as
-\texttt{MUST\_HAVE\_eq\_base} and the uniqueness is proved
-by \texttt{unique\_base\_is\_2357}.
+\texttt{MUST\_HAVE\_eq\_base} and the relative uniqueness is
+proved by \texttt{unique\_base\_is\_2357}; global uniqueness
+among prime bases is not claimed (see
+\texttt{prime\_solution\_lex\_min}: lexicographic least, and
+\texttt{solsUpTo\_12\_eq}: 36 solutions in $[1,12]^4$).
 \end{remark}
 
 \section{Formalization}
 \label{sec:formalization}
 
-All results are formalized in Lean~4 with Mathlib. The
-repository contains 28 Lean modules totaling 9,825 lines:
-451 theorem/lemma/corollary declarations and 129
-definition/structure/inductive declarations. The W1
-declaration chain (\texttt{Declaration.lean}) compiles
-with 0 errors and contains no \texttt{sorry}; the full
-project contains exactly one \texttt{sorry}, explicitly
-marked W2-conditional at its point of use
-(Section~\ref{sec:evaluation}).
+All numbered theorems except the two counterexample arguments in
+Sections~5.2--5.3 are formalized in Lean~4 with Mathlib; those
+two remain paper-level arguments. The
+repository contains 29 theorem-bearing modules (33 \texttt{.lean}
+files, 32 build roots) totaling 10,158 physical lines (8,403
+non-blank): 474 theorem/lemma declarations and 153
+definition/structure/inductive declarations. The full build
+contains zero \texttt{sorry} and zero \texttt{sorryAx}; no Lean
+\texttt{axiom} declaration occurs in the repository.
 
 {\sloppy
 The repository is available at:
@@ -574,7 +582,7 @@ Key modules:
   \texttt{Omega\_sum\_obs\_eq\_one})
 \end{itemize}
 
-\paragraph{Concentrated declaration (added in this session).}
+\paragraph{Concentrated declaration (added in the consolidated release).}
 To avoid scattered annotations, we created two concentrated files:
 \begin{itemize}
 \item \texttt{TheoryFoundations.lean} ($\sim 410$ lines, comments only):
@@ -588,19 +596,21 @@ To avoid scattered annotations, we created two concentrated files:
   Imports the three independently verified modules
   (\texttt{Foundation}, \texttt{MinimalCost},
   \texttt{AttractorPrototype}), compiles with \emph{zero
-  errors}, producing a 33 KB \texttt{.olean}. Each theorem
+  errors}. Each theorem
   carries a source annotation. The central cross-validation
   theorem proves that Foundation's $\alpha^{-1}$ value and
   MinimalCost's $\alpha^{-1}$ value are \emph{numerically
   identical} ($137.036 = 137.036$).
 \end{itemize}
 \par}
-\texttt{GenerationBridge.lean}'s two earlier compilation bugs
-(unterminated nested comments + broken projection paths
-from added conjuncts) have not been fixed, and the module
-currently does not compile; its single W2-conditional
-\texttt{sorry} therefore remains outside the declaration
-chain. \texttt{Declaration.lean}
+The legacy \texttt{GenerationBridge.lean} (1,948 lines) never
+compiled; it is retired to
+\texttt{GenerationBridge\_legacy.lean.disabled} (excluded from
+the build). The current \texttt{GenerationBridge.lean} is a
+65-line tombstone containing four pure number-theory theorems,
+which compiles as part of the full build. The historical
+\texttt{sorry} (legacy line 1427) is outside the build; the
+build contains zero \texttt{sorry}. \texttt{Declaration.lean}
 deliberately imports only the three modules that are lake
 build targets, keeping the declaration chain independent of
 the project's larger, still-evolving modules---which is
@@ -610,17 +620,14 @@ exactly the build-barrier behavior the methodology predicts.
 \label{sec:evaluation}
 
 \subsection{Project Statistics}
-CSQIT's formalization consists of 28 Lean modules totaling
-9,825 lines: 451 theorem/lemma/corollary declarations and
-129 definition/structure/inductive declarations. The W1
-declaration chain compiles with 0 errors; the full project
-contains exactly one \texttt{sorry}, in
-\texttt{GenerationBridge.lean}, explicitly marked
-\texttt{W2 conditional} at the point of use. (A naive text
-search reports 16 occurrences of the word ``sorry''; the
-other 15 are comments stating that the respective modules
-contain zero sorries---a small illustration of why manual
-auditing benefits from concentrated declarations.)
+CSQIT's formalization consists of 29 theorem-bearing modules
+(33 \texttt{.lean} files, 32 build roots) totaling 10,158
+physical lines (8,403 non-blank): 474 theorem/lemma
+declarations. The full build contains zero \texttt{sorry}. A
+naive text search over the 33 files reports 22 occurrences of
+the word ``sorry'', all in comments; the one real \texttt{sorry}
+(legacy line 1427) lies in the disabled file and outside the
+build.
 
 The concentrated declaration chain
 (\texttt{Declaration.lean}, 137 lines, 13 theorems, 0 sorry)
@@ -858,10 +865,13 @@ choices} that are not derivable internally:
   independent of Choice~1.
 \end{enumerate}
 All other results in this paper---Core Collapse, minimality,
-the prime basis $\{2,3,5,7\}$, coupling constant
-$\alpha^{-1} = 137.036$, closure sequence, gap identity,
-sum rule---are W1 strict derivations from these five
-choices, verified in Lean.
+the prime-basis identification, the declared
+$\alpha^{-1}=137.036$, the $420=\mathrm{lcm}(12,60,168)/2$
+computation, the gap identity, and the sum rule---are W1
+derivations from these five choices, verified in Lean.
+Qualification: entries 8 and 64 of the closure sequence are
+literal entries of a declared definition, and the two necessity
+counterexamples in Sections~5.2--5.3 are not yet formalized.
 
 \paragraph{Analogy to physical theories.}
 These definition choices are analogous to starting points
