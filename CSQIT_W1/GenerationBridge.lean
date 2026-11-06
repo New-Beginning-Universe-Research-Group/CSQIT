@@ -42,14 +42,17 @@ open CSQIT_W1.MinimalCost.WeavingBase
 
 /-! ### 保留：三个基底群的阶与素因子分解（纯数论，可编译） -/
 
+/-- **定理**：A₄ 群阶在 mkBase 下素因子分解为 2²·3（W1 严格）。 -/
 theorem A4_order_decompose : A4_order_B mkBase = 2^2 * 3 := by
   simp [A4_order_B, mkBase]
   <;> norm_num
 
+/-- **定理**：A₅ 群阶在 mkBase 下素因子分解为 2²·3·5（W1 严格）。 -/
 theorem A5_order_decompose : A5_order_B mkBase = 2^2 * 3 * 5 := by
   simp [A5_order_B, mkBase]
   <;> norm_num
 
+/-- **定理**：PSL(2,7) 群阶在 mkBase 下素因子分解为 2³·3·7（W1 严格）。 -/
 theorem PSL27_order_decompose : PSL27_order_B mkBase = 2^3 * 3 * 7 := by
   simp [PSL27_order_B, mkBase]
   <;> norm_num
@@ -58,6 +61,7 @@ theorem PSL27_order_decompose : PSL27_order_B mkBase = 2^3 * 3 * 7 := by
 def hurwitzOrders : List ℕ := [2, 3, 7]
 
 /-- (2,3,7) 恰为基底 P 去掉 p₃ = 5 后的子集。 -/
+-- 层级：W1 严格（列表等式由 mkBase 的字面定义经 rfl 直接成立，无额外前提）。
 theorem hurwitz_orders_eq_base_subset :
     hurwitzOrders = [mkBase.p1, mkBase.p2, mkBase.p4] := by
   rfl
