@@ -45,7 +45,7 @@ that avoids scattered annotations across modules.
 We demonstrate the methodology on CSQIT, a formalized
 algebraic framework built in Lean~4 with Mathlib. The
 framework starts from five explicit definition choices and
-derives at the W1 level: a unique prime basis $\{2,3,5,7\}$,
+derives at the W1 level: a prime basis $\{2,3,5,7\}$, lexicographically minimal among solutions,
 a coupling constant $\alpha^{-1} = 137.036$ whose closed form
 is a declared definition choice, with two encodings proven
 algebraically identical, a closure sequence
@@ -610,11 +610,9 @@ the build). The current \texttt{GenerationBridge.lean} is a
 65-line tombstone containing four pure number-theory theorems,
 which compiles as part of the full build. The historical
 \texttt{sorry} (legacy line 1427) is outside the build; the
-build contains zero \texttt{sorry}. \texttt{Declaration.lean}
-deliberately imports only the three modules that are lake
-build targets, keeping the declaration chain independent of
-the project's larger, still-evolving modules---which is
-exactly the build-barrier behavior the methodology predicts.
+build contains zero \texttt{sorry}. \texttt{Declaration.lean} imports only three modules; the
+tombstoned \texttt{GenerationBridge} is a build root but is
+deliberately not among them.
 
 \section{Evaluation of the Methodology}
 \label{sec:evaluation}
