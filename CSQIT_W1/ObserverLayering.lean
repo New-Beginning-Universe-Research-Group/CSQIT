@@ -59,16 +59,19 @@ open Real
 noncomputable def alpha_level_n : ℕ :=
   mkBase.p2 * mkBase.p3 * mkBase.p4
 
+/-- **定理**：α⁻¹ 层级索引 n_α = p₂·p₃·p₄ 的数值等于 105（W1 严格）。 -/
 theorem alpha_level_n_eq_105 : alpha_level_n = 105 := by
   rw [alpha_level_n, mkBase] <;> norm_num
 
 /-- **α⁻¹ 层级为正**。 -/
+-- 层级：W1 严格（由 alpha_level_n_eq_105 得到的纯 ℕ 正性结论，无额外前提）。
 theorem alpha_level_n_pos : 0 < alpha_level_n := by
   rw [alpha_level_n_eq_105] <;> norm_num
 
 /-- **α⁻¹ 层级整除 totalClosure**。
     
     105 × 4 = 420。 -/
+-- 层级：W1 严格（105 ∣ 420 的纯 ℕ 整除计算，无额外前提）。
 theorem alpha_level_dvd_totalClosure : alpha_level_n ∣ totalClosure := by
   rw [alpha_level_n_eq_105, totalClosure_eq_420]
   <;> norm_num
@@ -92,6 +95,7 @@ theorem alpha_level_angle :
 /-- **α⁻¹ 层级的 cos 为零**（W1 严格）。
     
     由 alpha_level_angle 和 cos π/2 = 0 直接推出。 -/
+-- 层级：W1 严格（由 alpha_level_angle 与 cos(π/2) = 0 直接推出的纯三角恒等式）。
 theorem cos_at_alpha_level :
     Real.cos (2 * Real.pi * (alpha_level_n : ℝ) / (totalClosure : ℝ)) = 0 := by
   rw [alpha_level_angle]
@@ -100,6 +104,7 @@ theorem cos_at_alpha_level :
 /-- **α⁻¹ 层级的 sin 为 1**（W1 严格）。
     
     sin(π/2) = 1 → 最大 CP 破坏相位。 -/
+-- 层级：W1 严格（由 alpha_level_angle 与 sin(π/2) = 1 直接推出的纯三角恒等式）。
 theorem sin_at_alpha_level :
     Real.sin (2 * Real.pi * (alpha_level_n : ℝ) / (totalClosure : ℝ)) = 1 := by
   rw [alpha_level_angle]
@@ -109,6 +114,7 @@ theorem sin_at_alpha_level :
     
     这意味着在这个层级上，Weaver 方向性调制对"裸能标"的影响消失。
     这是 α⁻¹ 的 MinimalCost 裸值能够匹配观测值的关键定理。 -/
+-- 层级：W3 层诠释（把 weaver_calibration_vector 的径向分量 = 1 叙述为"裸能标"不受调制、并据此断言与观测值匹配；另含 W1 代数部分）。
 theorem weaver_radial_at_alpha_level :
     (weaver_calibration_vector alpha_level_n alpha_level_n_pos).1 = 1 := by
   unfold weaver_calibration_vector
@@ -119,6 +125,7 @@ theorem weaver_radial_at_alpha_level :
     
     在 cos θ = 0 的层级上，sin θ = 1 → CP 相位 = Δ·1 = Δ = 0.000139。
     这是 Weaver 网络在这个层级上留下的切向"痕迹"。 -/
+-- 层级：W3 层诠释（把 observed_cp_phase 的取值 = Weaver 调制幅度叙述为物理 CP 相位与 Weaver 网络的切向痕迹；另含 W1 代数部分）。
 theorem cp_phase_at_alpha_level :
     observed_cp_phase alpha_level_n alpha_level_n_pos = weaver_modulation_amplitude := by
   unfold observed_cp_phase weaver_calibration_vector weaver_modulation_amplitude
@@ -140,6 +147,7 @@ theorem cp_phase_at_alpha_level :
     
     由 weaver_radial_at_alpha_level 直接推出。
     这是"α⁻¹ 的 MinimalCost 裸值就是观测值"的形式化陈述。 -/
+-- 层级：W3 层诠释（把 observed_energy = curvature_energy 叙述为"裸值就是观测值"的观测对应；另含 W1 代数部分）。
 theorem observed_equals_bare_at_alpha_level :
     observed_energy alpha_level_n alpha_level_n_pos =
     curvature_energy alpha_level_n alpha_level_n_pos := by
@@ -163,6 +171,7 @@ theorem observerBridge_mkBase_eq_250_over_9 :
 /-- **α⁻¹ 分数部分 = 1 / observerBridge**（W1 严格定理）。
     
     这建立了 MinimalCost 的数论结构与 observerBridge 的直接联系。 -/
+-- 层级：W1 严格（α⁻¹ 分数部分 9/250 与 observerBridge 250/9 互为倒数的纯代数恒等式，无额外前提）。
 theorem alpha_fraction_is_inv_observerBridge :
     alpha_inv_fraction_part mkBase = 1 / observerBridge := by
   have h_bridge : observerBridge = 250 / 9 := observerBridge_mkBase_eq_250_over_9
@@ -184,6 +193,7 @@ theorem alpha_fraction_is_inv_observerBridge :
 /-- **条件性定理**：α⁻¹ 裸值与 CODATA 2018 观测值的绝对误差。
     
     前提：假设观测值 α_obs = 137.035999206（CODATA 2018）。 -/
+-- 层级：W2 条件性定理（显式前提 h_obs : observed_energy = 137.035999206，即 CODATA 2018 观测值假设；前提不成立则误差界不成立；另含 W1 算术部分）。
 theorem alpha_inv_absolute_error_bounded
     (h_obs : observed_energy alpha_level_n alpha_level_n_pos = 137.035999206) :
     |curvature_energy alpha_level_n alpha_level_n_pos - 137.035999206| < 1e-5 := by
