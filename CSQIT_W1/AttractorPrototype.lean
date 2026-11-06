@@ -9,6 +9,7 @@ def alpha_integer_part (p1 p2 p4 : ℕ) : ℕ := p1^p4 + p1^p2 + 1
 def alpha_fraction_eq (p1 p2 p3 : ℕ) : Prop := p2^p1 * 250 = 9 * p1 * p3^p2
 
 /-! 引理 1: p₁ 必须是 2 -/
+-- 层级：W2 条件性定理（显式 Prop 前提：p₁ ≥ 2、p₂ > p₁、p₃ > p₂、p₄ > p₃ 与 alpha_integer_part = 137；另含 W1 纯算术部分）。
 lemma lock_p1_eq_2 :
     ∀ p₁ p₂ p₃ p₄ : ℕ,
     p₁ ≥ 2 → p₂ > p₁ → p₃ > p₂ → p₄ > p₃ →
@@ -42,6 +43,7 @@ lemma lock_p1_eq_2 :
   norm_num at h_sum
 
 /-! 引理 2: p₂ > 2, p₄ > p₂, 2^p₂ + 2^p₄ = 136 → p₂ = 3 -/
+-- 层级：W2 条件性定理（显式 Prop 前提：p₂ > 2、p₄ > p₂ 与 2^p₂ + 2^p₄ = 136；另含 W1 纯算术部分）。
 lemma lock_p2_eq_3 :
     ∀ p₂ p₄ : ℕ,
     p₂ > 2 → p₄ > p₂ →
@@ -82,6 +84,7 @@ lemma lock_p2_eq_3 :
     norm_num at h_eq
 
 /-! 引理 3: 2^p₄ = 128, p₄ > 3 → p₄ = 7 -/
+-- 层级：W2 条件性定理（显式 Prop 前提：p₄ > 3 与 2^p₄ = 128；另含 W1 纯算术部分）。
 lemma lock_p4_eq_7 :
     ∀ p₄ : ℕ,
     p₄ > 3 → 2^p₄ = 128 → p₄ = 7 := by
@@ -102,6 +105,7 @@ lemma lock_p4_eq_7 :
   · exact h7
 
 /-! 引理 4: 分数等式 → p₃ = 5 -/
+-- 层级：W2 条件性定理（显式 Prop 前提：alpha_fraction_eq 2 3 p₃；另含 W1 纯算术部分）。
 lemma lock_p3_eq_5 :
     ∀ p₃ : ℕ, alpha_fraction_eq 2 3 p₃ → p₃ = 5 := by
   intro p₃ hfrac
@@ -130,6 +134,7 @@ lemma lock_p3_eq_5 :
   · exact h5
 
 /-! 主定理：吸引子唯一性。 -/
+-- 层级：W2 条件性定理（显式 Prop 前提：排序不等式、alpha_integer_part = 137 与 alpha_fraction_eq；另含 W1 纯算术部分）。
 theorem attractor_unique :
     ∀ p₁ p₂ p₃ p₄ : ℕ,
     p₁ ≥ 2 → p₂ > p₁ → p₃ > p₂ → p₄ > p₃ →
