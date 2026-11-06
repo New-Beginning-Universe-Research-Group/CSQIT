@@ -124,6 +124,7 @@ variable {M C : Type*}
       4. 但 (L ++ L).Nodup ⇒ Disjoint(set L)(set L)
       5. Disjoint(A, A) ⇔ A = ∅，故 set(input α) = ∅
       6. 因此 input α = [] -/
+-- 层级：W1 严格（仅用 CompilerAxiom 的 compose_input 与 input_nodup 对 α∘α 的自组合矛盾；类型类实例属既有定义，不计 W2）
 theorem core_collapse [CA : CompilerAxiom M C] (α : C) : CA.input α = [] := by
   have h1 : (CA.input (CA.compose α α)).Nodup := CA.input_nodup (CA.compose α α)
   have h2 : CA.input (CA.compose α α) = CA.input α ++ CA.input α := CA.compose_input α α
@@ -141,6 +142,7 @@ theorem core_collapse [CA : CompilerAxiom M C] (α : C) : CA.input α = [] := by
     exact False.elim (h5 h6)
 
 /-- **推论 1**: 所有依赖列表的长度都是 0。 -/
+-- 层级：W1 严格（由 core_collapse 归约后的列表长度计算）
 theorem core_collapse_length_zero [CA : CompilerAxiom M C] (α : C) :
     (CA.input α).length = 0 := by
   rw [core_collapse α] <;> simp
@@ -148,11 +150,13 @@ theorem core_collapse_length_zero [CA : CompilerAxiom M C] (α : C) :
 /-- **推论 2: 无依赖原则**。
     没有任何规则依赖任何外部输入。
     编译器的每个模块都是自包含的——依赖传递性强制所有依赖为空。 -/
+-- 层级：W1 严格（由 core_collapse 归约到空表后的成员判定）
 theorem no_dependency [CA : CompilerAxiom M C] (α : C) (x : M) :
     ¬ (x ∈ CA.input α) := by
   rw [core_collapse α] <;> simp
 
 /-- **推论 3: 不存在非空依赖的规则**。 -/
+-- 层级：W1 严格（由 no_dependency 反证得到的纯结构推论）
 theorem no_nonempty_dependency [CA : CompilerAxiom M C] :
     ¬ ∃ (α : C) (x : M), x ∈ CA.input α := by
   intro h
@@ -187,6 +191,7 @@ structure ObservableOutput (C M : Type*) where
 /-- **验证**：旧 AxiomA 的 output/compose_output 现在是一个额外的
     structure，不是核心公理。这意味着 CSQIT 的核心结构（Core Collapse）
     不依赖任何物理诠释——它是纯逻辑定理。 -/
+-- 层级：W1 严格（即 core_collapse 的直接复用，ObservableOutput 不出现在命题中，无额外前提）
 theorem core_collapse_independent_of_output [CA : CompilerAxiom M C] :
     ∀ (α : C), CA.input α = [] := by
   exact core_collapse
@@ -208,6 +213,7 @@ theorem core_collapse_independent_of_output [CA : CompilerAxiom M C] :
    宇宙的演化是规则本身的内蕴属性。
    ============================================================================ -/
 
+/-- **定理**：核心定理总结——所有 input 为空、无依赖、组合结合律成立（W1 严格）。 -/
 theorem compiler_theorem_summary [CA : CompilerAxiom M C] :
     (∀ α : C, CA.input α = []) ∧
     (∀ α x, ¬ (x ∈ CA.input α)) ∧
