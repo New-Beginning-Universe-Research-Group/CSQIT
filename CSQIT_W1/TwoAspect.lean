@@ -175,6 +175,7 @@ theorem amplitude_injective_implies_left_transitive
       (b) amplitude 不是单射的（信息面退化）
 
     等价表述：不存在两面平衡态。 -/
+-- 层级：W1 严格（仅用类型类实例与 Finite/DecidableEq 环境参数，无显式 Prop 前提）。
 theorem standard_theory_two_aspect_dichotomy
     [A : AxiomA M C] [Cx : AxiomC M C]
     [Finite C] [DecidableEq C] :
