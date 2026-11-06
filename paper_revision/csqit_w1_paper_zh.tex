@@ -428,7 +428,8 @@ $7 \in \mathrm{MUST\_HAVE}$。
 随全量构建编译通过。历史 \texttt{sorry}（旧第 1427 行）在构建之外；
 构建内零 \texttt{sorry}。
 \texttt{Declaration.lean} 只导入三个模块；墓碑化的
-\texttt{GenerationBridge} 虽是构建根，却被刻意排除在导入之外。
+\texttt{GenerationBridge} 虽是构建根，却被刻意排除在导入之外；
+这一排除使宣言链独立于项目仍在演化的模块——这正是该方法论所预言的构建屏障行为。
 
 \section{方法论评估}
 \label{sec:evaluation}
