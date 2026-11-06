@@ -2,7 +2,7 @@
 
 - 仓库：`D:\CSQIT-v23-fix`（WSL 侧 `/mnt/d/CSQIT-v23-fix`）
 - 基线：`b1e1e25`（判定标准 `TIER_CRITERIA.md` + 初版待补清单）
-- 当前：`12f6c04`（22 个逐文件补标提交之后）
+- 当前：`42f0576`（22 个逐文件补标提交 + 1 个档位冲突修正提交之后）
 - 判定口径：`TIER_CRITERIA.md`（W1 严格 / W2 条件性 / W3 层诠释；混合取最弱档并注明）
 - 机器复核脚本：`.lake/audit_tiers.py`（未入库；算法见 §4，可手工复现）
 
@@ -12,12 +12,12 @@
 |---|---|---|
 | theorem/lemma 声明总数 | **474** | 29 个命题模块（另 4 个增强模块不计） |
 | 带紧邻层级标签 | **474 / 474（100%）** | `audit_tiers.py CSQIT_W1` → `MISSING=0` |
-| 本轮新增标签注释 | **291 行** | `git diff b1e1e25..HEAD`（22 文件、+295/−0） |
+| 补标阶段新增标签注释 | **291 行** | `git diff b1e1e25..9d627d7`（22 文件、+295/−0） |
 | 其中首次获得标签的声明 | **274 条** | 基线重算：200 已标注 / 274 未标注 |
 | 其中重复标注（原已有档位文字） | **17 条** | 16 条初版清单误列 + `Main.csqit_w1_final_synthesis` 1 条 |
 | 新增标签档位分布 | **W1 209 / W2 43 / W3 39** | 逐文件表求和 = 291 |
 | 全库最终档位分布 | **W1 379 / W2 55 / W3 40** | `audit_tiers.py CSQIT_W1` |
-| 改动规模 | **22 个文件，+295 / −0** | `git diff --ignore-cr-at-eol --numstat b1e1e25..HEAD` |
+| 改动规模 | 补标 **22 文件 +295/−0**；修正 **1 文件 +3/−3** | `git diff --ignore-cr-at-eol --numstat b1e1e25..9d627d7` + `git show --numstat 42f0576` |
 
 `+295` 行全部为注释/文档字符串行：其中 291 行为新增层级标签注释，4 行为 `QuantumCorrection.lean` 文档字符串正文续行。未改任何定理陈述、证明体、`import` 或 `lakefile.lean`。
 
@@ -77,6 +77,47 @@
 - **缺陷 b（文件漏扫）**：`Main.lean` 未进入清单生成，2 条声明均未列出。
 - **缺陷 c（提交说明与内容不符）**：`f1a9e0f` 的提交说明写「82 条」，该提交实际插入 83 行（第 83 条 `satisfiesQ_iff_weaving` 已在同一提交内）。数字以 `git diff` 为准。
 
+## 2.1 重复标注核查（17 条）
+
+对 17 条重复标注逐条比对「基线 `b1e1e25` 已有档位文字」与「新增标签行」的主档（取 `W[123]` 首次出现者，行号为各版本文件内的实际行号）。结论：**14 条同档（冗余但不冲突）、3 条不同档（已按方案 A 修正）**。
+
+### 同档（14 条）
+
+| 文件 | 声明 | 基线档位（行） | 新增档位（行） |
+|---|---|---|---|
+| `CoreCollapse` | `input_must_be_empty` | W1（L51） | W1（L56） |
+| `CoreCollapse` | `no_causal_input` | W1（L76） | W1（L82） |
+| `Foundation` | `speedOfLight_ratio` | W1（L363） | W1（L368） |
+| `Foundation` | `speedOfLight_QCD_ratio` | W1（L386） | W1（L392） |
+| `GroupTheoreticOrigin` | `three_triangle_types_distinct` | W1（L176） | W1（L186） |
+| `GroupTheoreticOrigin` | `three_minimal_quotient_orders` | W1（L194） | W1（L201） |
+| `GroupTheoreticOrigin` | `three_triangle_quotients_give_baseP` | W1（L211） | W1（L222） |
+| `Main` | `csqit_w1_final_synthesis` | W1（L31） | W1（L39） |
+| `ObserverLayering` | `cos_at_alpha_level` | W1（L92） | W1（L98） |
+| `ObserverLayering` | `sin_at_alpha_level` | W1（L100） | W1（L107） |
+| `ObserverLayering` | `alpha_fraction_is_inv_observerBridge` | W1（L163） | W1（L174） |
+| `QuantumCorrection` | `e1_sq_sub_e3_eq_p1p2p4` | W1（L53） | W1（L57） |
+| `QuantumCorrection` | `obs_molecular_sum_eq_N` | W2（L180） | W2（L192） |
+| `TwoAspect` | `standard_theory_two_aspect_dichotomy` | W1（L171） | W1（L178） |
+
+这 14 条属同一档位的重复登记，不改变任何判档结论；如需精简注释可后续统一清理，本轮保留以维持「每条声明均有紧邻标签」的可审计形态。
+
+### 不同档（3 条，已按方案 A 修正）
+
+三条冲突全部位于 `CSQIT_W1/ObserverLayering.lean`：基线 docstring 写「W1 严格」，而本轮新增标签按 `TIER_CRITERIA.md` 操作细则第 3 条（把 `def` 的算术值叙述为物理量/观测值，含「观测对应」类断言）判为 W3，属同一紧邻注释区内并存两个不同主档。
+
+| 声明 | 基线 docstring（行） | 新增标签（行） | 判定 | 改后状态 |
+|---|---|---|---|---|
+| `weaver_radial_at_alpha_level` | W1（L108） | W3（L113 docstring / L117 `-- 层级` 行） | W3 正确、原 W1 过强 | **已修正**：docstring 改为「W3 层诠释；另含 W1 代数部分」（`42f0576`） |
+| `cp_phase_at_alpha_level` | W1（L118） | W3（L124 / L128） | 同上 | **已修正**：同上（`42f0576`） |
+| `observed_equals_bare_at_alpha_level` | W1（L139） | W3（L146 / L150） | 同上 | **已修正**：同上（`42f0576`） |
+
+修正方式（方案 A，`42f0576`，单文件 +3/−3）：仅把三行原 docstring 的档位短语「（W1 严格）/（W1 严格定理）」替换为「（W3 层诠释；另含 W1 代数部分）」，句子其余内容、`-- 层级：…` 新增行、定理陈述与证明体均逐字未动。改后同文件复算：14 条声明中不存在「docstring 主档 ≠ 新增标签主档」的情形（0 conflict）。
+
+### 附：`QuantumCorrection.lean` 4 行续行不属重复标注
+
+该文件 10 行新增中，6 行为标签行、4 行为 4 条原无 docstring 定理所补两行文档字符串的**第二行（说明句）**，对应 `Omega_Lambda_obs_mkBase_eq_267_over_420`、`Omega_b_obs_mol_eq_21`、`Omega_b_obs_mkBase_eq_21_over_420`、`Omega_DM_obs_mkBase_eq_132_over_420`，不构成与基线标签并存的两个档位。
+
 ## 3. 判定算法（定稿口径）
 
 对每个 `theorem` / `lemma` 声明行（排除 `def` / `structure` / `instance`）：
@@ -94,8 +135,11 @@
 cd /mnt/d/CSQIT-v23-fix
 export GIT_CEILING_DIRECTORIES=/mnt/d
 
-# 改动规模（须为 22 files / 295 insertions / 0 deletions）
-git diff --ignore-cr-at-eol --numstat b1e1e25..HEAD
+# 补标阶段改动规模（须为 22 files / 295 insertions / 0 deletions）
+git diff --ignore-cr-at-eol --numstat b1e1e25..9d627d7
+
+# 档位冲突修正阶段（须为 1 file / 3 insertions / 3 deletions）
+git show --numstat --format= 42f0576
 
 # 基线树
 rm -rf /tmp/base && mkdir -p /tmp/base
@@ -108,7 +152,7 @@ python3 .lake/audit_tiers.py /tmp/base/CSQIT_W1
 
 ## 5. 备注
 
-- 层级标签为 Lean 注释，不改变任何声明或证明；本轮 diff 无删除行。
+- 层级标签为 Lean 注释，不改变任何声明或证明：补标阶段 22 文件为 **+295/−0**；随后的档位冲突修正（`42f0576`）为单文件 **+3/−3**，仅替换 3 行文档字符串的档位短语，定理陈述与证明体逐字未动。
 - 295 行中 4 行为 `QuantumCorrection.lean` 文档字符串正文（补标时补全的说明句），其余 291 行为标签行。
-- 全库最终分布（W1 379 / W2 55 / W3 40）与本轮新增分布（W1 209 / W2 43 / W3 39）不是同一口径：前者含基线已有的 200 条，后者只计本轮新增的 291 行。
+- 全库最终分布（W1 379 / W2 55 / W3 40）与补标阶段新增行分布（W1 209 / W2 43 / W3 39）不是同一口径：前者含基线已有的 200 条，后者只计本轮新增的 291 行。修正`42f0576` 不改变任何声明的有效主档（三处原 docstring 已与新增标签一致，本就更接近 W3），故 474 条统计不变。
 - 编译与 `#print axioms` 依赖集不变性不属于本文件范围；相关验收记录见上一轮构建日志。
