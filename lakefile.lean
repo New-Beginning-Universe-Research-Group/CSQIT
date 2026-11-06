@@ -62,6 +62,16 @@ lean_lib CSQIT_Enhanced where
   roots := #[
     `CSQIT_Enhanced.Axioms,
     `CSQIT_Enhanced.EnhancedModels,
+    `CSQIT_Enhanced.PeriodicTable,
     `CSQIT_Enhanced.Bridge,
     `CSQIT_Enhanced.AxiomAuditEnhanced
+  ]
+
+/-! 第一代（V1.0 → V7.1.1）→ v23 接口检验。
+独立目录；不改 CSQIT_W1 / CSQIT_Enhanced 任何文件；零新增 axiom、零 sorry。 -/
+@[default_target]
+lean_lib CSQIT_V1Bridge where
+  roots := #[
+    `CSQIT_V1Bridge.OrderAndFixedPoint,
+    `CSQIT_V1Bridge.OrderAndAction
   ]
