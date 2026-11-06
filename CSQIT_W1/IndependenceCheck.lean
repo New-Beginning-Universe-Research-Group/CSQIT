@@ -50,6 +50,7 @@ def instNatLeft : CompilerAxiom ℕ ℕ where
 
 /-! ### 两实例不等：compose 在 (0,1) 处取值不同（1 vs 0） -/
 
+-- 层级：W1 严格（来源：本文件 `instNatAdd`/`instNatLeft` 定义）。
 theorem instances_differ :
     instNatAdd.compose 0 1 ≠ instNatLeft.compose 0 1 := by
   have h1 : instNatAdd.compose 0 1 = 1 := rfl
@@ -104,11 +105,13 @@ def paramClosure (g4 g5 g7 : ℕ) : ℕ := Nat.lcm (Nat.lcm g4 g5) g7 / 2
 
 /-- 五字段公理的满足性与参数无关：对任意参数取值，
     同一实例 `instNatAdd` 满足全部五字段（以 Nonempty 见证）。 -/
+-- 层级：W1 严格（来源：本文件 `instNatAdd` 实例）。
 theorem axioms_hold_for_all_params (g4 g5 g7 : ℕ) :
     Nonempty (CompilerAxiom ℕ ℕ) := ⟨instNatAdd⟩
 
 /-- 锚点定理：参数化模型在基准参数 (12,60,168) 处与
     Foundation.totalClosure 相符（该模型确为 Foundation 定义的参数化）。 -/
+-- 层级：W1 严格（来源：本文件 `paramClosure` 与 `Foundation.totalClosure_eq_420`）。
 theorem paramClosure_matches_totalClosure :
     paramClosure 12 60 168 = CSQIT_W1.Foundation.totalClosure := by
   rw [CSQIT_W1.Foundation.totalClosure_eq_420]
@@ -116,6 +119,7 @@ theorem paramClosure_matches_totalClosure :
   decide
 
 /-- 换参计算：参数 (13,60,168) 下闭包值为 5460（lcm(780,168)/2）。 -/
+-- 层级：W1 严格（来源：本文件 `paramClosure` 定义与 decide 计算）。
 theorem paramClosure_13_60_168_eq_5460 :
     paramClosure 13 60 168 = 5460 := by
   unfold paramClosure
@@ -125,6 +129,7 @@ theorem paramClosure_13_60_168_eq_5460 :
     五字段公理同样成立（同一实例），而闭包值不同（420 ≠ 5460）。
     结论：在现有公理结构下，totalClosure = 420 是定义选择，
     任何"由五字段公理推出 420"的主张不成立。 -/
+-- 层级：W1 严格（来源：本文件 `axioms_hold_for_all_params` 与两处 `paramClosure` 计算）。
 theorem group_orders_unconstrained :
     (∀ g4 g5 g7 : ℕ, Nonempty (CompilerAxiom ℕ ℕ)) ∧
     paramClosure 12 60 168 ≠ paramClosure 13 60 168 :=
@@ -140,11 +145,13 @@ def paramBridge (a b c : ℕ) : ℚ :=
   ((a : ℚ) * (c : ℚ) ^ 3) / ((b : ℚ) ^ 2)
 
 /-- 基准参数 (2,3,5) 精确再现 Foundation.observerBridge 的字面值 250/9。 -/
+-- 层级：W1 严格（来源：本文件 `paramBridge` 定义与 norm_num）。
 theorem paramBridge_2_3_5_eq_250_9 : paramBridge 2 3 5 = 250 / 9 := by
   unfold paramBridge
   norm_num
 
 /-- 换参计算：参数 (2,3,7) 下 bridge 值为 686/9。 -/
+-- 层级：W1 严格（来源：本文件 `paramBridge` 定义与 norm_num）。
 theorem paramBridge_2_3_7_eq_686_9 : paramBridge 2 3 7 = 686 / 9 := by
   unfold paramBridge
   norm_num
@@ -153,6 +160,7 @@ theorem paramBridge_2_3_7_eq_686_9 : paramBridge 2 3 7 = 686 / 9 := by
     同样成立（同一实例），而 bridge 值不同（250/9 ≠ 686/9）。
     结论：在现有公理结构下，observerBridge = 250/9 是定义选择，
     任何"由五字段公理推出 250/9"的主张不成立。 -/
+-- 层级：W1 严格（来源：本文件 `paramBridge` 换参计算与 `axioms_hold_for_all_params`）。
 theorem observer_bridge_unconstrained :
     (∀ a b c : ℕ, Nonempty (CompilerAxiom ℕ ℕ)) ∧
     paramBridge 2 3 5 ≠ paramBridge 2 3 7 :=
@@ -197,6 +205,7 @@ def FieldValueModel (V : Type) := Σ _ : CompilerAxiom ℕ ℕ, V
     (b) 存在两个参数使值不同。
     则不存在决定函数 f，使得对族中每个模型都有 f(字段) = 值。
     这是「该值不是五字段的任何函数」的精确 Lean 形式。 -/
+-- 层级：W2 条件性（显式前提 h_fields 与 h_values；另含 W1 代数部分）。
 theorem no_determiner {V P : Type} (model : P → FieldValueModel V)
     (h_fields : ∀ p q : P, (model p).1 = (model q).1)
     (p₁ p₂ : P) (h_values : (model p₁).2 ≠ (model p₂).2) :
@@ -208,6 +217,7 @@ theorem no_determiner {V P : Type} (model : P → FieldValueModel V)
 
 /-! #### 应用 1：闭包值 420（群阶 12/60/168 + lcm/2 规则） -/
 
+-- 层级：W1 严格（来源：本文件 `paramClosure_matches_totalClosure` 与换参计算）。
 theorem paramClosure_12_60_168_ne_13_60_168 :
     paramClosure 12 60 168 ≠ paramClosure 13 60 168 := by
   rw [paramClosure_matches_totalClosure, paramClosure_13_60_168_eq_5460]
@@ -219,6 +229,7 @@ def closureModel (p : ℕ × ℕ × ℕ) : FieldValueModel ℕ :=
 
 /-- **主定理 A1（12/60/168 → 420）**：闭包值不是五字段的任何函数。
     同时核实的字段事实：族内所有模型五字段逐字相同（rfl 可见）。 -/
+-- 层级：W1 严格（来源：本文件 `no_determiner` 与 `paramClosure` 换参计算）。
 theorem closure_not_determined_by_fields :
     ¬ ∃ f : CompilerAxiom ℕ ℕ → ℕ,
       ∀ p : ℕ × ℕ × ℕ, f (closureModel p).1 = (closureModel p).2 :=
@@ -234,6 +245,7 @@ def orderModel5 (g : ℕ) : FieldValueModel ℕ := ⟨instNatAdd, paramClosure 1
 def orderModel7 (g : ℕ) : FieldValueModel ℕ := ⟨instNatAdd, paramClosure 12 60 g⟩
 
 /-- **主定理 A2（群阶 12）**：A4_order = 12 不是五字段的任何函数。 -/
+-- 层级：W1 严格（五字段与 A4 槽位的纯算术独立性）。
 theorem order12_not_determined_by_fields :
     ¬ ∃ f : CompilerAxiom ℕ ℕ → ℕ,
       ∀ g : ℕ, f (orderModel4 g).1 = (orderModel4 g).2 :=
@@ -243,6 +255,7 @@ theorem order12_not_determined_by_fields :
 
 /-- **主定理 A3（群阶 60）**：A5_order = 60 不是五字段的任何函数。
     换参 (12,61,168)：lcm(lcm(12,61),168)/2 = 10248/2 = 5124 ≠ 420。 -/
+-- 层级：W1 严格（五字段与 A5 槽位的纯算术独立性）。
 theorem order60_not_determined_by_fields :
     ¬ ∃ f : CompilerAxiom ℕ ℕ → ℕ,
       ∀ g : ℕ, f (orderModel5 g).1 = (orderModel5 g).2 :=
@@ -252,6 +265,7 @@ theorem order60_not_determined_by_fields :
 
 /-- **主定理 A4（群阶 168）**：PSL27_order = 168 不是五字段的任何函数。
     换参 (12,60,169)：lcm(60,169)/2 = 10140/2 = 5070 ≠ 420。 -/
+-- 层级：W1 严格（五字段与 PSL27 槽位的纯算术独立性）。
 theorem order168_not_determined_by_fields :
     ¬ ∃ f : CompilerAxiom ℕ ℕ → ℕ,
       ∀ g : ℕ, f (orderModel7 g).1 = (orderModel7 g).2 :=
@@ -265,6 +279,7 @@ theorem order168_not_determined_by_fields :
 def bridgeModel (c : ℕ) : FieldValueModel ℚ := ⟨instNatAdd, paramBridge 2 3 c⟩
 
 /-- **主定理 A5（250/9）**：observerBridge 的取值不是五字段的任何函数。 -/
+-- 层级：W1 严格（五字段与 bridge 槽位的纯算术独立性）。
 theorem bridge_not_determined_by_fields :
     ¬ ∃ f : CompilerAxiom ℕ ℕ → ℚ,
       ∀ c : ℕ, f (bridgeModel c).1 = (bridgeModel c).2 :=
@@ -281,6 +296,7 @@ def paramAlphaInv (a b c d : ℕ) : ℚ :=
   ((a ^ d + a ^ b + 1 : ℕ) : ℚ) + ((b ^ 2 : ℕ) : ℚ) / ((a * c ^ 3 : ℕ) : ℚ)
 
 /-- 基准参数 (2,3,5,7) 精确再现 137 + 9/250。 -/
+-- 层级：W1 严格（来源：本文件 `paramAlphaInv` 定义与 norm_num）。
 theorem paramAlphaInv_2_3_5_7_eq :
     paramAlphaInv 2 3 5 7 = 137 + 9 / 250 := by
   unfold paramAlphaInv; norm_num
@@ -293,6 +309,7 @@ def alphaModel (p : ℕ × ℕ × ℕ × ℕ) : FieldValueModel ℚ :=
     限定：给定 (基底 P, 公式) 值唯一（Foundation.inverseAlpha_eq_137_036）；
     本定理证明的是基底与公式的**选择**不被五字段公理约束——
     换基底 (2,3,7,7) 得 137 + 9/686，公理照常成立。 -/
+-- 层级：W1 严格（五字段与基底/公式选择的纯算术独立性）。
 theorem alpha_inv_not_determined_by_fields :
     ¬ ∃ f : CompilerAxiom ℕ ℕ → ℚ,
       ∀ p : ℕ × ℕ × ℕ × ℕ, f (alphaModel p).1 = (alphaModel p).2 :=
@@ -308,6 +325,7 @@ theorem alpha_inv_not_determined_by_fields :
 def levelModel (e : ℕ) : FieldValueModel ℕ := ⟨instNatAdd, (2 : ℕ) ^ e⟩
 
 /-- **主定理 A7（64）**：层级值 64 不是五字段的任何函数。 -/
+-- 层级：W1 严格（五字段与层级指数的纯算术独立性）。
 theorem level64_not_determined_by_fields :
     ¬ ∃ f : CompilerAxiom ℕ ℕ → ℕ,
       ∀ e : ℕ, f (levelModel e).1 = (levelModel e).2 :=
@@ -334,6 +352,7 @@ open CSQIT_W1.MinimalCost.WeavingBase
     既有值定理：QuantumCorrection.e1_sq_sub_e3_eq_p1p2p4（mkBase 处）。
     依赖：素基底取值——其必要性见 NecessityTest 1 反模型
     （换基底 (2,3,5,9) 则恒等式与 42 同时失效）。 -/
+-- 层级：W2 条件性（显式基底前提 h₁–h₄；本文件 `identity_42_fails_on_altBase` 证明该前提必要）。
 theorem forty_two_unique_of_base (B : WeavingBase)
     (h₁ : B.p1 = 2) (h₂ : B.p2 = 3) (h₃ : B.p3 = 5) (h₄ : B.p4 = 7) :
     (e1 B) ^ 2 - e3 B = 42 := by
@@ -342,6 +361,7 @@ theorem forty_two_unique_of_base (B : WeavingBase)
 
 /-- **Forced（105）**：给定基底，p₂·p₃·p₄ = 105 唯一确定。
     既有值定理：ObserverLayering.alpha_level_n_eq_105（mkBase 处）。 -/
+-- 层级：W2 条件性（显式基底前提 h₂–h₄）。
 theorem one_o_five_unique_of_base (B : WeavingBase)
     (h₂ : B.p2 = 3) (h₃ : B.p3 = 5) (h₄ : B.p4 = 7) :
     B.p2 * B.p3 * B.p4 = 105 := by
@@ -349,6 +369,7 @@ theorem one_o_five_unique_of_base (B : WeavingBase)
 
 /-- **Forced（289）**：给定基底，e₁² = 289 唯一确定（e₁ = 17）。
     既有值定理：Foundation.darkEnergyNum_eq_289。 -/
+-- 层级：W2 条件性（显式基底前提 h₁–h₄）。
 theorem two_eighty_nine_unique_of_base (B : WeavingBase)
     (h₁ : B.p1 = 2) (h₂ : B.p2 = 3) (h₃ : B.p3 = 5) (h₄ : B.p4 = 7) :
     (e1 B) ^ 2 = 289 := by
@@ -358,6 +379,7 @@ theorem two_eighty_nine_unique_of_base (B : WeavingBase)
 /-- **Forced（8）**：给定基底，p₁³ = 8 唯一确定。
     对应 Foundation.closure_sequence_extended 0 = 8 的结构来源
     （该链接为 MinimalCost §4 注释级，非形式化）。 -/
+-- 层级：W2 条件性（显式基底前提 h₁ : B.p1 = 2）。
 theorem eight_unique_of_base (B : WeavingBase) (h₁ : B.p1 = 2) :
     B.p1 ^ 3 = 8 := by
   simp only [h₁]
@@ -365,6 +387,7 @@ theorem eight_unique_of_base (B : WeavingBase) (h₁ : B.p1 = 2) :
 
 /-- **Forced（840）**：给定群阶 (12,60,168)，lcm = 840 唯一确定，
     且 840 = 2 · totalClosure（即 totalClosure = lcm/2 的中间步）。 -/
+-- 层级：W2 条件性（显式群阶前提 h₄–h₇）。
 theorem eight_forty_unique_of_orders (g4 g5 g7 : ℕ)
     (h₄ : g4 = 12) (h₅ : g5 = 60) (h₇ : g7 = 168) :
     Nat.lcm (Nat.lcm g4 g5) g7 = 840 ∧
@@ -377,6 +400,7 @@ theorem eight_forty_unique_of_orders (g4 g5 g7 : ℕ)
 /-- **Forced（420）**：给定群阶 (12,60,168) 与 lcm/2 规则，
     闭包值 = 420 唯一确定（参数化模型上的唯一性形式；
     既有值定理：Foundation.totalClosure_eq_420）。 -/
+-- 层级：W2 条件性（显式群阶前提 h₄–h₇）。
 theorem totalClosure_unique_of_orders (g4 g5 g7 : ℕ)
     (h₄ : g4 = 12) (h₅ : g5 = 60) (h₇ : g7 = 168) :
     paramClosure g4 g5 g7 = 420 := by
@@ -391,6 +415,7 @@ theorem totalClosure_unique_of_orders (g4 g5 g7 : ℕ)
     PhysicalConnect.omega_Lambda_eq_darkEnergyNum_ratio。
     限定：本档针对 289/420 这一**编码值**；
     "该分数即暗能量密度占比"的物理诠释未形式化（外置，见 DETERMINACY.md）。 -/
+-- 层级：W3 层诠释（把 289/420 作为暗能量份额的编码值；另含 W2 前提 hB 与 W1 算术部分）。
 theorem omega_Lambda_encoding_unique_of_base
     (B : WeavingBase) (hB : e1 B = 17) :
     ((e1 B) ^ 2 : ℚ) / ((Nat.lcm (Nat.lcm 12 60) 168 / 2 : ℕ) : ℚ) = 289 / 420 := by
@@ -406,11 +431,13 @@ noncomputable def hubbleModel (k : ℕ) : FieldValueModel ℝ :=
   ⟨instNatAdd, (CSQIT_W1.Foundation.inverseFineStructure : ℝ) * (k : ℝ) / 61⟩
 
 /-- 模型在 k=30 处精确再现 Foundation.hubbleConstant。 -/
+-- 层级：W1 严格（定义展开 rfl）。
 theorem hubbleModel_30_eq_hubbleConstant :
     (hubbleModel 30).2 = CSQIT_W1.Foundation.hubbleConstant := rfl
 
 /-- **External 档定理（H₀）**：30 槽位不存在五字段决定函数——
     30→31 值变而公理照常成立。30/61 是框架外输入。 -/
+-- 层级：W1 严格（五字段与 H₀ 槽位的纯算术独立性）。
 theorem hubble_not_determined_by_fields :
     ¬ ∃ f : CompilerAxiom ℕ ℕ → ℝ,
       ∀ k : ℕ, f (hubbleModel k).1 = (hubbleModel k).2 :=
@@ -440,10 +467,12 @@ end ForcedTheorems
 def altBase : CSQIT_W1.MinimalCost.WeavingBase :=
   ⟨2, 3, 5, 9, by norm_num, by norm_num, by norm_num, by norm_num⟩
 
+/-- **定理**：反模型基底 (2,3,5,9) 的 e₁ = 19（W1 严格）。 -/
 theorem altBase_e1_eq_19 :
     CSQIT_W1.MinimalCost.WeavingBase.e1 altBase = 19 := by
   simp [CSQIT_W1.MinimalCost.WeavingBase.e1, altBase]
 
+/-- **定理**：反模型基底 (2,3,5,9) 的 e₃ = 309（W1 严格）。 -/
 theorem altBase_e3_eq_309 :
     CSQIT_W1.MinimalCost.WeavingBase.e3 altBase = 309 := by
   simp [CSQIT_W1.MinimalCost.WeavingBase.e3, altBase]
@@ -451,6 +480,7 @@ theorem altBase_e3_eq_309 :
 /-- **反模型 1a**：42 在基底 (2,3,5,9) 上失效（19²−309 = 52 ≠ 42）。
     证明的是：forty_two_unique_of_base 的结论依赖基底取值。
     不证明的是：基底必须是前四个素数。 -/
+-- 层级：W1 严格（来源：本文件 `altBase` 反模型与直接计算）。
 theorem identity_42_fails_on_altBase :
     (CSQIT_W1.MinimalCost.WeavingBase.e1 altBase) ^ 2 -
       CSQIT_W1.MinimalCost.WeavingBase.e3 altBase ≠ 42 := by
@@ -462,6 +492,7 @@ theorem identity_42_fails_on_altBase :
     代数律，而是 {2,3,5,7} 上的数值事实（QuantumCorrection 的定理
     陈述域是 mkBase 一点，本反模型说明为什么不能推广）。
     不证明的是：不存在其他基底使类似关系成立。 -/
+-- 层级：W1 严格（来源：本文件 `altBase` 反模型与直接计算）。
 theorem identity_p1p2p4_fails_on_altBase :
     (CSQIT_W1.MinimalCost.WeavingBase.e1 altBase) ^ 2 -
       CSQIT_W1.MinimalCost.WeavingBase.e3 altBase ≠
@@ -484,6 +515,7 @@ def paramClosureDiv3 (g4 g5 g7 : ℕ) : ℕ := Nat.lcm (Nat.lcm g4 g5) g7 / 3
 /-- **反模型 2a**：换 "/3" 后闭包值 280 ≠ 420。
     证明的是：totalClosure = 420 依赖 "/2" 规则选择（规则不冗余）。
     不证明的是："/2" 正确或唯一合理。 -/
+-- 层级：W1 严格（来源：本文件 `paramClosureDiv3` 定义与纯算术判定）。
 theorem div3_rule_gives_280_not_420 :
     paramClosureDiv3 12 60 168 = 280 ∧
     paramClosureDiv3 12 60 168 ≠ CSQIT_W1.Foundation.totalClosure := by
@@ -498,6 +530,7 @@ theorem div3_rule_gives_280_not_420 :
     lcm(12,60,168) = lcm(60,168)（12 的素因子 2²·3 被 60 与 168 支配）。
     证明的是："三群阶"叙事中 A4_order 对 420/840 的取值无贡献。
     不证明的是：12 在框架其他处（如 omega 分母叙事、物理映射）冗余。 -/
+-- 层级：W1 严格（`Nat.lcm` 纯计算）。
 theorem lcm_redundancy_of_12 :
     Nat.lcm (Nat.lcm 12 60) 168 = Nat.lcm 60 168 := by
   decide
@@ -515,6 +548,7 @@ def altOmegaSum (N : ℕ) : ℚ := 20 / N + 111 / N + 289 / N
     证明的是：cosmic_sum_eq_one 不是守恒原理的推论，而是数值巧合
     （分子字面和恰等于闭包值）；它依赖群阶取值。
     不证明的是：群阶必须取 12/60/168；也不证明任何真实宇宙学约束。 -/
+-- 层级：W1 严格（来源：本文件 `altOmegaSum` 定义与纯算术反模型）。
 theorem omega_sum_fails_on_alt_orders :
     altOmegaSum 5460 ≠ 1 := by
   unfold altOmegaSum
@@ -542,11 +576,13 @@ def ClosureSystem.eval (cs : ClosureSystem) : ℕ :=
 
 /-- **通用唯一性**：eval 由 (basis, divisor) 逐字决定——
     相同输入给出相同值，与物理诠释无关（定义层面）。 -/
+-- 层级：W1 严格（rfl 定义展开）。
 theorem ClosureSystem.eval_determined (cs : ClosureSystem) :
     cs.eval = cs.basis.foldr Nat.lcm 1 / cs.divisor := rfl
 
 /-- **通用代数律（头部一致性）**：向基底添加元素 = 对该元素取 lcm。
     这是闭包系统"并入新约束"的核心律（rfl）。 -/
+-- 层级：W1 严格（rfl 定义展开）。
 theorem ClosureSystem.eval_cons (cs : ClosureSystem) (x : ℕ) :
     (⟨x :: cs.basis, cs.divisor, cs.divisor_pos⟩ : ClosureSystem).eval
       = Nat.lcm x (cs.basis.foldr Nat.lcm 1) / cs.divisor := rfl
@@ -555,6 +591,7 @@ theorem ClosureSystem.eval_cons (cs : ClosureSystem) (x : ℕ) :
     除数按整除变大时值按整除变小（840/6 = 140 ∣ 840/2 = 420）。
     限定：此处只给出可判定实例；一般形式已在本文件第四轮任务 C 补齐
     （nat_div_div_dvd），并由下方 eval_anti_mono_divisor 接入本结构。 -/
+-- 层级：W1 严格（来源：本文件 `ClosureSystem.eval` 定义与具体判定）。
 theorem ClosureSystem.eval_anti_mono_concrete :
     ([12, 60, 168].foldr Nat.lcm 1) / 6 ∣ ([12, 60, 168].foldr Nat.lcm 1) / 2 := by
   decide
@@ -564,21 +601,25 @@ theorem ClosureSystem.eval_anti_mono_concrete :
     四条定理均为 decide 可判定实例，与物理叙事无关。 -/
 def canonicalClosureSystem : ClosureSystem := ⟨[12, 60, 168], 2, by norm_num⟩
 
+/-- **定理**：canonical 闭包系统（[12,60,168], ÷2）的值恰为 420（W1 严格）。 -/
 theorem canonicalClosureSystem_eval_eq_420 :
     canonicalClosureSystem.eval = 420 := by
   show [12, 60, 168].foldr Nat.lcm 1 / 2 = 420
   decide
 
+/-- **定理**：去掉 12 后闭包值仍为 420（W1 严格）。 -/
 theorem drop12_eval_eq_420 :
     (⟨[60, 168], 2, by norm_num⟩ : ClosureSystem).eval = 420 := by
   show [60, 168].foldr Nat.lcm 1 / 2 = 420
   decide
 
+/-- **定理**：去掉 60 后闭包值不再是 420（W1 严格）。 -/
 theorem drop60_eval_ne_420 :
     (⟨[12, 168], 2, by norm_num⟩ : ClosureSystem).eval ≠ 420 := by
   show [12, 168].foldr Nat.lcm 1 / 2 ≠ 420
   decide
 
+/-- **定理**：去掉 168 后闭包值不再是 420（W1 严格）。 -/
 theorem drop168_eval_ne_420 :
     (⟨[12, 60], 2, by norm_num⟩ : ClosureSystem).eval ≠ 420 := by
   show [12, 60].foldr Nat.lcm 1 / 2 ≠ 420
@@ -587,6 +628,7 @@ theorem drop168_eval_ne_420 :
 /-- 最小基结论的打包陈述：{60,168} 是该闭包值的基底中
     "去掉任一元素都改变值"的最小（按包含意义）子基。
     证明：四条具体判定直接复合。 -/
+-- 层级：W1 严格（来源：本文件四条 canonical 判定定理的复合）。
 theorem canonicalClosure_minimal_basis :
     canonicalClosureSystem.eval = 420 ∧
     (⟨[60, 168], 2, by norm_num⟩ : ClosureSystem).eval = 420 ∧
@@ -617,6 +659,7 @@ def SatisfiesQ (a b c d : ℕ) : Prop :=
   (a + b + c + d) ^ 2 - (a * b * c + a * b * d + a * c * d + b * c * d) = a * b * d
 
 /-- 正元素下 ℕ 截断减法无损：SatisfiesQ ↔ e₁² = e₃ + p₁p₂p₄（ℕ 加法等式）。 -/
+-- 层级：W2 条件性（显式正性前提 h : 0 < a·b·d）。
 theorem satisfiesQ_iff_nat_add (a b c d : ℕ) (h : 0 < a * b * d) :
     SatisfiesQ a b c d ↔
       (a + b + c + d) ^ 2 = a * b * c + a * b * d + a * c * d + b * c * d + a * b * d := by
@@ -632,6 +675,7 @@ instance instDecidableSatisfiesQ (a b c d : ℕ) : Decidable (SatisfiesQ a b c d
 /-- ℕ 层二次刻画（全项非负，避免减法）：
     e₁² = e₃ + p₁p₂p₄ ↔ a² + (b+c+d)² + 2(b+c+d)a = (bc+2bd+cd)a + bcd。
     纯 ring 恒等式（ℕ 交换半环上双向成立）。 -/
+-- 层级：W1 严格（ℕ 交换半环上的纯代数等价，ring 证明）。
 theorem nat_quad_char (a b c d : ℕ) :
     (a + b + c + d) ^ 2 = a * b * c + 2 * (a * b * d) + a * c * d + b * c * d ↔
     a * a + (b + c + d) ^ 2 + 2 * (b + c + d) * a = (b * c + 2 * (b * d) + c * d) * a + b * c * d := by
@@ -664,6 +708,7 @@ def M4 (b c d : ℤ) : ℤ := (b + c + d) ^ 2 - b*c*d
 
 /-- **通用代数刻画（真证明，ring）**：对任意整数（无需正性），
     e₁² = e₃ + abd ↔ a² + M(b,c,d) = K(b,c,d)·a。 -/
+-- 层级：W1 严格（对任意整数的纯代数等价，ring 证明）。
 theorem quad_char_int (a b c d : ℤ) :
     (a + b + c + d) ^ 2 = a*b*c + 2*(a*b*d) + a*c*d + b*c*d ↔
     a*a + M4 b c d = K4 b c d * a := by
@@ -677,6 +722,7 @@ theorem quad_char_int (a b c d : ℤ) :
 
 /-- **韦达配对（真证明）**：若 a 是根，则 a′ = K(b,c,d) − a 也是根。
     这说明固定 (b,c,d) 时解成对出现，是范围外仍有解的结构原因。 -/
+-- 层级：W2 条件性（显式方程前提 h；另含 W1 代数恒等式部分）。
 theorem vieta_partner (a b c d : ℤ) (h : a*a + M4 b c d = K4 b c d * a) :
     (K4 b c d - a)*(K4 b c d - a) + M4 b c d = K4 b c d * (K4 b c d - a) := by
   unfold M4 K4 at h ⊢
@@ -687,6 +733,7 @@ theorem vieta_partner (a b c d : ℤ) (h : a*a + M4 b c d = K4 b c d * a) :
     证明：a(a−K) = −M；若 a > K 则 a−K ≥ 1，故 −M ≥ a；否则 a ≤ K ≤ |K|。
     证明的是：固定 (b,c,d) 后 a 只能取有限多个值。
     不证明的是：全局解集有限——(b,c,d) 无界时根界随之无界。 -/
+-- 层级：W2 条件性（显式正性前提 ha–hd 与方程前提 h）。
 theorem a_le_abs_K_plus_abs_M {a b c d : ℤ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
     (hd : 0 < d) (h : a*a + M4 b c d = K4 b c d * a) :
     a ≤ |K4 b c d| + |M4 b c d| := by
@@ -739,6 +786,7 @@ def solsUpTo (N : ℕ) : List (ℕ × ℕ × ℕ × ℕ) :=
     · {2,4,4,6}：p₃=6，{2,4,4} 的排列（3 解，4 重复）
     **结论如实**：{2,3,5,7} 在 [1,12]⁴ 内**不唯一**——还有 6 个族。
     证明的是：该数值关系在范围内的全部成立点。不证明的是：基底选择有来源。 -/
+-- 层级：W1 严格（来源：本文件 `solsUpTo` 定义与 [1,12]⁴ 有限枚举）。
 theorem solsUpTo_12_eq :
     solsUpTo 12 =
       [(1, 11, 3, 12), (1, 12, 3, 11), (2, 3, 5, 7), (2, 3, 5, 10), (2, 3, 7, 6),
@@ -758,6 +806,7 @@ theorem solsUpTo_12_eq :
 /-- **谓词 ↔ 二次刻画（ℕ 层桥接，正元素）**：把 SatisfiesQ 接到
     nat_quad_char 的二次形式。证明的是：枚举的对象与韦达分析的
     对象是同一谓词。不证明的是：任何数值结论。 -/
+-- 层级：W2 条件性（显式正性前提 ha–hd；另含 W1 代数桥接部分）。
 theorem satisfiesQ_iff_quad (a b c d : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) :
     SatisfiesQ a b c d ↔
       a * a + (b + c + d) ^ 2 + 2 * (b + c + d) * a
@@ -770,12 +819,19 @@ theorem satisfiesQ_iff_quad (a b c d : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < 
 
 /-- 族代表点验证（7 族各一，norm_num；全部已含于 solsUpTo_12_eq 的列表）：
     原基底 (2,3,5,7) = MinimalCost.mkBase 的编码也在其中（差值 = 42 = p₁p₂p₄）。 -/
+-- 层级：W1 严格（来源：本文件 `SatisfiesQ` 定义与直接计算）。
 theorem sat_family_2_3_5_7 : SatisfiesQ 2 3 5 7 := by unfold SatisfiesQ; norm_num
+/-- **定理**：族代表点 (2,3,5,10) 满足 SatisfiesQ（W1 严格，直接计算）。 -/
 theorem sat_family_2_3_5_10 : SatisfiesQ 2 3 5 10 := by unfold SatisfiesQ; norm_num
+/-- **定理**：族代表点 (2,3,7,6) 满足 SatisfiesQ（W1 严格，直接计算）。 -/
 theorem sat_family_2_3_7_6 : SatisfiesQ 2 3 7 6 := by unfold SatisfiesQ; norm_num
+/-- **定理**：族代表点 (2,3,12,7) 满足 SatisfiesQ（W1 严格，直接计算）。 -/
 theorem sat_family_2_3_12_7 : SatisfiesQ 2 3 12 7 := by unfold SatisfiesQ; norm_num
+/-- **定理**：族代表点 (1,11,3,12) 满足 SatisfiesQ（W1 严格，直接计算）。 -/
 theorem sat_family_1_3_11_12 : SatisfiesQ 1 11 3 12 := by unfold SatisfiesQ; norm_num
+/-- **定理**：族代表点 (2,9,1,9) 满足 SatisfiesQ（W1 严格，直接计算）。 -/
 theorem sat_family_2_9_1_9 : SatisfiesQ 2 9 1 9 := by unfold SatisfiesQ; norm_num
+/-- **定理**：族代表点 (2,4,6,4) 满足 SatisfiesQ（W1 严格，直接计算）。 -/
 theorem sat_family_2_4_6_4 : SatisfiesQ 2 4 6 4 := by unfold SatisfiesQ; norm_num
 
 /-- **范围外解实例（如实列出，证明全局解集不有限）**：
@@ -784,8 +840,11 @@ theorem sat_family_2_4_6_4 : SatisfiesQ 2 4 6 4 := by unfold SatisfiesQ; norm_nu
     的韦达配对根（vieta_partner 的具体体现）。
     证明的是：范围外仍有解（"阈值之外无解"不成立）。
     不证明的是：解集的完整范围外分类（未做，超出本轮范围）。 -/
+-- 层级：W1 严格（来源：本文件 `SatisfiesQ` 定义与直接计算）。
 theorem sols_outside_range_17_2_7_3 : SatisfiesQ 17 2 7 3 := by unfold SatisfiesQ; norm_num
+/-- **定理**：范围外解 (60,3,5,7) 满足 SatisfiesQ（W1 严格，直接计算）。 -/
 theorem sols_outside_range_60_3_5_7 : SatisfiesQ 60 3 5 7 := by unfold SatisfiesQ; norm_num
+/-- **定理**：范围外解 (42,2,5,7) 满足 SatisfiesQ（W1 严格，直接计算）。 -/
 theorem sols_outside_range_42_2_5_7 : SatisfiesQ 42 2 5 7 := by unfold SatisfiesQ; norm_num
 
 /-! #### 顺带查证（第三轮遗留）：别的三元乘积
@@ -823,6 +882,7 @@ def solsAnyUpTo (N : ℕ) : List (ℕ × ℕ × ℕ × ℕ) :=
     证明的是：范围内该弱关系的成立点总数。
     不证明的是：完整列表与族结构（未做——如实说明，非"做不出"层级缺口，
     属本轮范围的取舍）。 -/
+-- 层级：W1 严格（来源：本文件 `solsAnyUpTo` 定义与 [1,12]⁴ 有限枚举）。
 theorem solsAnyUpTo_12_count : (solsAnyUpTo 12).length = 144 := by
   set_option maxRecDepth 10000 in
   set_option maxHeartbeats 4000000 in
@@ -841,6 +901,7 @@ theorem solsAnyUpTo_12_count : (solsAnyUpTo 12).length = 144 := by
 /-- **一般充要条件（ℚ 域，真证明）**：对任意分子 (a,b,c) 与正分母 N，
     a/N + b/N + c/N = 1 ↔ N = a + b + c。
     这就是「和为 1」的全部内容：它把 N 钉在分子和上，仅此而已。 -/
+-- 层级：W2 条件性（显式正性前提 hN : 0 < N）。
 theorem frac_sum_eq_one_iff (a b c N : ℕ) (hN : 0 < N) :
     ((a : ℚ) / N + (b : ℚ) / N + (c : ℚ) / N = 1) ↔ N = a + b + c := by
   have hNq : ((N : ℕ) : ℚ) ≠ 0 := by exact_mod_cast ne_of_gt hN
@@ -862,6 +923,7 @@ theorem frac_sum_eq_one_iff (a b c N : ℕ) (hN : 0 < N) :
     证明什么：等价成立，且等价的数值内容恰为 20+111+289 = 420 这一等式。
     不证明什么：① 分子 (20,111,289) 本身的取值来源（它们是定义选择，
     见第三轮逐值独立性）；② 跨分子族的刻画力——见下方反例。 -/
+-- 层级：W2 条件性（显式正性前提 hN : 0 < N）。
 theorem altOmegaSum_eq_one_iff (N : ℕ) (hN : 0 < N) :
     altOmegaSum N = 1 ↔ N = 420 := by
   unfold altOmegaSum
@@ -883,6 +945,7 @@ theorem altOmegaSum_eq_one_iff (N : ℕ) (hN : 0 < N) :
     同样给出和 = 1。故「Ω-和 = 1」单独不刻画闭包 420；
     等价必须以分子固定（且分子和 = 420）为前提。
     证明的是：等价的适用范围。不证明的是：任何物理结论。 -/
+-- 层级：W1 严格（本文件 `altOmegaSum` 定义的纯算术反例）。
 theorem omega_sum_one_with_N_ne_420 :
     ((1 : ℚ) / 3 + 1 / 3 + 1 / 3 = 1) ∧ (3 : ℕ) ≠ 420 := by
   constructor <;> norm_num
@@ -891,6 +954,7 @@ theorem omega_sum_one_with_N_ne_420 :
     取 N = totalClosure = 420（paramClosure_matches_totalClosure 锚定），
     altOmegaSum 420 = 1 即 cosmic_sum_eq_one 的 ℚ 版本
     （PhysicalConnect 版本在 ℝ 上，分子同值 20/111/289）。 -/
+-- 层级：W1 严格（来源：本文件 `altOmegaSum` 定义，纯 ℚ 算术）。
 theorem altOmegaSum_420_eq_one : altOmegaSum 420 = 1 := by
   unfold altOmegaSum
   norm_num
@@ -909,6 +973,7 @@ theorem altOmegaSum_420_eq_one : altOmegaSum 420 = 1 := by
    · 一般情形 d₁ > 0 且 k > 0（d₂ = d₁·k）时走真正的商计算。 -/
 
 /-- **一般整除反单调定理**：d₁ ∣ d₂ → d₂ ∣ L → L/d₂ ∣ L/d₁（ℕ 全域，含边界）。 -/
+-- 层级：W2 条件性（显式整除前提 h₁、h₂）。
 theorem nat_div_div_dvd (d₁ d₂ L : ℕ) (h₁ : d₁ ∣ d₂) (h₂ : d₂ ∣ L) :
     L / d₂ ∣ L / d₁ := by
   obtain ⟨m, rfl⟩ := h₂
@@ -929,6 +994,7 @@ theorem nat_div_div_dvd (d₁ d₂ L : ℕ) (h₁ : d₁ ∣ d₂) (h₂ : d₂ 
 /-- 保守性推论：闭包规则下，更大的除数给出（整除意义下）更小的闭包值。
     即 eval(除数 d) = L/d 关于 d 反单调——这是第三轮
     eval_anti_mono_concrete 的一般化，不再限于具体数值。 -/
+-- 层级：W2 条件性（显式前提 h₁、h₂、hL）。
 theorem nat_div_div_dvd_corollary (d₁ d₂ L : ℕ) (h₁ : d₁ ∣ d₂) (h₂ : d₂ ∣ L)
     (hL : L ≠ 0) : L / d₂ ∣ L / d₁ ∧ L / d₂ ≤ L / d₁ := by
   obtain ⟨t, ht⟩ := h₁
@@ -959,6 +1025,7 @@ theorem nat_div_div_dvd_corollary (d₁ d₂ L : ℕ) (h₁ : d₁ ∣ d₂) (h�
     再由除法对被除数保序；fold = 0 时直接 zero_le。
     前提如实写明：x = 0 时结论**失效**（lcm 0 fold = 0 会减小闭包值），
     故需要正性假设。 -/
+-- 层级：W2 条件性（显式正性前提 hx : 0 < x；x = 0 时结论失效）。
 theorem ClosureSystem.eval_mono_cons (cs : ClosureSystem) (x : ℕ) (hx : 0 < x) :
     cs.eval ≤ (⟨x :: cs.basis, cs.divisor, cs.divisor_pos⟩ : ClosureSystem).eval := by
   have h1 : cs.basis.foldr Nat.lcm 1 ≤ Nat.lcm x (cs.basis.foldr Nat.lcm 1) := by
@@ -977,6 +1044,7 @@ theorem ClosureSystem.eval_mono_cons (cs : ClosureSystem) (x : ℕ) (hx : 0 < x)
     L/d ∣ L/divisor——第三轮 eval_anti_mono_concrete（840/6 ∣ 840/2）
     的一般化。前提如实写明：需要 d 整除基底 lcm（d = 6 ∣ 840 型）；
     不整除 L 的 d 无此结论（如 840/9 = 93 ∤ 840/3 = 280）。 -/
+-- 层级：W2 条件性（显式前提 h₁、h₂、hd；另含 W1 整除计算部分）。
 theorem ClosureSystem.eval_anti_mono_divisor (cs : ClosureSystem) (d : ℕ)
     (h₁ : cs.divisor ∣ d) (h₂ : d ∣ cs.basis.foldr Nat.lcm 1) (hd : 0 < d) :
     (⟨cs.basis, d, hd⟩ : ClosureSystem).eval ∣ cs.eval := by
@@ -985,6 +1053,7 @@ theorem ClosureSystem.eval_anti_mono_divisor (cs : ClosureSystem) (d : ℕ)
 
 /-- D2 的具体回放：canonical 系统（÷2）与 ÷6：840/6 = 140 ∣ 840/2 = 420，
     与第三轮可判定实例一致（该实例保留作交叉验证）。 -/
+-- 层级：W1 严格（来源：本文件 `eval_anti_mono_divisor` 与 canonical 实例）。
 theorem ClosureSystem.eval_anti_mono_divisor_canonical :
     (⟨[12, 60, 168], 6, by norm_num⟩ : ClosureSystem).eval
       ∣ canonicalClosureSystem.eval := by
@@ -1026,6 +1095,7 @@ b < 3 → b = 2；或 b = 3 且 c < 5 → c ∈ {2,3}；或 c = 5 且 d < 7 → 
 /-- 情形 A：a = b = 2 无解（**无需素性**，任意 c,d）。
     (4+c+d)² = 4c+8d+4cd ⟹ c²+d²+4c+16 = 2cd；
     而 c²+d² ≥ 2cd（(c−d)² ≥ 0），故 4c+16 ≤ 0，矛盾。 -/
+-- 层级：W1 严格（无前提，对任意 c d 的二次不等式论证）。
 theorem no_sol_22 (c d : ℕ) : ¬ SatisfiesQ 2 2 c d := by
   intro h
   rcases Nat.eq_zero_or_pos d with hd0 | hd0
@@ -1048,6 +1118,7 @@ theorem no_sol_22 (c d : ℕ) : ¬ SatisfiesQ 2 2 c d := by
 /-- 情形 B：a=2, b=3, c=2 无解。二次方程 d² + 37 = 8d ⟹ d ≤ 8
     （d ≥ 9 时 d² > 8d），素数 d ∈ {2,3,5,7}，逐一 norm_num 排除
     （有限可判定命题，范围在陈述中写明）。 -/
+-- 层级：W2 条件性（显式素性前提 hd）。
 theorem no_sol_232 (d : ℕ) (hd : Nat.Prime d) : ¬ SatisfiesQ 2 3 2 d := by
   intro h
   have hpos : 0 < 2 * 3 * d :=
@@ -1073,6 +1144,7 @@ theorem no_sol_232 (d : ℕ) (hd : Nat.Prime d) : ¬ SatisfiesQ 2 3 2 d := by
 
 /-- 情形 C：a=2, b=3, c=3 无解。二次方程 d² + 46 = 11d ⟹ d ≤ 11
     （d ≥ 12 时 d² > 11d），素数 d ∈ {2,3,5,7,11}，逐一 norm_num 排除。 -/
+-- 层级：W2 条件性（显式素性前提 hd）。
 theorem no_sol_233 (d : ℕ) (hd : Nat.Prime d) : ¬ SatisfiesQ 2 3 3 d := by
   intro h
   have hpos : 0 < 2 * 3 * d :=
@@ -1101,6 +1173,7 @@ theorem no_sol_233 (d : ℕ) (hd : Nat.Prime d) : ¬ SatisfiesQ 2 3 3 d := by
 
 /-- 情形 D：a=2, b=3, c=5, d < 7 无解。素数 d ∈ {2,3,5}，
     逐一 norm_num 排除（d = 7 时成立——那正是原基底，见 sat_family_2_3_5_7）。 -/
+-- 层级：W2 条件性（显式前提 hd（素性）与 hlt : d < 7）。
 theorem no_sol_235_small (d : ℕ) (hd : Nat.Prime d) (hlt : d < 7) :
     ¬ SatisfiesQ 2 3 5 d := by
   intro h
@@ -1123,6 +1196,7 @@ theorem no_sol_235_small (d : ℕ) (hd : Nat.Prime d) (hlt : d < 7) :
     槽位下界——全部是不等式/二次方程论证，无范围限制、无枚举伪装。
     证明什么：最小性（全局）。不证明什么：全素数解全局唯一
     （字典序更大处可能还有素数解，未排除）；选择原理本身。 -/
+-- 层级：W2 条件性（显式前提 h : SatisfiesQ 与四槽位素性 ha–hd）。
 theorem prime_solution_lex_min (a b c d : ℕ) (h : SatisfiesQ a b c d)
     (ha : Nat.Prime a) (hb : Nat.Prime b) (hc : Nat.Prime c) (hd : Nat.Prime d) :
     (a, b, c, d) = (2, 3, 5, 7) ∨ 2 < a ∨ (a = 2 ∧ 3 < b) ∨
@@ -1179,6 +1253,7 @@ def primeSolsUpTo (N : ℕ) : List (ℕ × ℕ × ℕ × ℕ) :=
     与第四轮 solsUpTo_12_eq 的 36 解对照：其余 30 个解含合数或 1。
     证明什么：范围内的素数解分类。不证明什么：范围外无其他素数解
     （全局唯一性未证，见 prime_solution_lex_min 的 docstring）。 -/
+-- 层级：W1 严格（来源：本文件 `solsUpTo`/`primeSolsUpTo` 定义与 [1,12]⁴ 有限枚举）。
 theorem primeSolsUpTo_12_eq :
     primeSolsUpTo 12 =
       [(2, 3, 5, 7), (2, 7, 5, 3), (3, 2, 5, 7), (3, 7, 5, 2), (7, 2, 5, 3), (7, 3, 5, 2)] := by
@@ -1190,6 +1265,7 @@ theorem primeSolsUpTo_12_eq :
 
 /-- SatisfiesQ 与 WeavingBase 上 e₁²−e₃ = p₁p₂p₄ 的等价
     （基底正性下 ℕ 截断减法无损）。 -/
+-- 层级：W1 严格（`B : WeavingBase` 为结构参数，正性前提由结构字段内部消解）。
 theorem satisfiesQ_iff_weaving (B : CSQIT_W1.MinimalCost.WeavingBase) :
     CSQIT_W1.MinimalCost.WeavingBase.e1 B ^ 2 -
         CSQIT_W1.MinimalCost.WeavingBase.e3 B = B.p1 * B.p2 * B.p4 ↔
@@ -1269,6 +1345,7 @@ theorem mkBase_is_min_prime_solution :
     取 i = f 0 得 f (f 0) ≤ 0，与 f (f 0) ≥ 2 矛盾。
     证明什么：形式模型内向下分解必终止（不可无限分解）。
     不证明什么：物理宇宙的有限可分解性（诠释映射，见节头）。 -/
+-- 层级：W2 条件性（显式前提 hn 与逐步分解条件 hstep）。
 theorem no_infinite_decomposition (f : ℕ → ℕ) (hn : 2 ≤ f 0)
     (hstep : ∀ i, f (i + 1) ∣ f i ∧ 2 ≤ f (i + 1) ∧ f (i + 1) < f i) : False := by
   have key : ∀ i, f i + i ≤ f 0 := by
@@ -1285,6 +1362,7 @@ theorem no_infinite_decomposition (f : ℕ → ℕ) (hn : 2 ≤ f 0)
 /-- **原子可达性**：每个 ≥ 2 的数都有素因子 p（p ∣ n 且 p ≤ n）——
     分解链向下必达素原子（与 no_infinite_decomposition 合读：
     链终止处恰是不可再分的原子层）。 -/
+-- 层级：W2 条件性（显式前提 hn : 2 ≤ n）。
 theorem exists_prime_factor_ge2 (n : ℕ) (hn : 2 ≤ n) :
     ∃ p, Nat.Prime p ∧ p ∣ n ∧ p ≤ n := by
   have hn0 : n ≠ 0 := by omega
@@ -1297,6 +1375,7 @@ theorem exists_prime_factor_ge2 (n : ℕ) (hn : 2 ≤ n) :
 /-- **原子层规律固定（算术基本定理）**：任何素数分解在置换意义下唯一——
     分解结果不依赖分解路径。原子层不是任意选的：它被唯一刻画。
     （Mathlib Nat.primeFactorsList_unique 的显式重述。） -/
+-- 层级：W2 条件性（显式前提 hn、h₁、h₂；结论为 Mathlib 唯一性定理的重述）。
 theorem prime_factorization_unique (n : ℕ) (hn : n ≠ 0) (l : List ℕ)
     (h₁ : List.prod l = n) (h₂ : ∀ p ∈ l, Nat.Prime p) :
     List.Perm l n.primeFactorsList :=
@@ -1306,6 +1385,7 @@ theorem prime_factorization_unique (n : ℕ) (hn : n ≠ 0) (l : List ℕ)
 
 /-- **基础层的局部刻画**：小于 7 的素数只有 2、3、5——
     (2,3,5,7) 的前三个槽位正是"7 之下的全部原子"。 -/
+-- 层级：W2 条件性（显式素性与上界前提 hp、hlt）。
 theorem prime_lt_7 (p : ℕ) (hp : Nat.Prime p) (hlt : p < 7) :
     p = 2 ∨ p = 3 ∨ p = 5 := by
   have h2 : 2 ≤ p := hp.two_le
@@ -1319,6 +1399,7 @@ theorem prime_lt_7 (p : ℕ) (hp : Nat.Prime p) (hlt : p < 7) :
 /-- **基础层的原子身份**：理论基底 (2,3,5,7) 的四个槽位全部是 ℕ 的
     原子（素数）——CSQIT 的基础层级就落在分解结构的原子层上，
     结合第五轮 prime_solution_lex_min：且是素数基底类的最小取值。 -/
+-- 层级：W1 严格（来源：`Nat.Prime` 的可判定实例）。
 theorem mkBase_slots_are_atoms :
     Nat.Prime 2 ∧ Nat.Prime 3 ∧ Nat.Prime 5 ∧ Nat.Prime 7 := by
   decide
@@ -1332,6 +1413,7 @@ theorem mkBase_slots_are_atoms :
     这把"越往上累积越体现集合整体性"形式化为**决定性**：
     上层取值完全由下层取值决定；同时个体层的基本律仍被每个个体满足
     （satisfiesQ_iff_weaving，第五轮）——"集合内的个体依旧遵循基本规律"。 -/
+-- 层级：W2 条件性（显式个体相等前提 h1–h4；另含 W1 定义展开部分）。
 theorem tower_determined_by_individuals
     (B B' : CSQIT_W1.MinimalCost.WeavingBase)
     (h1 : B.p1 = B'.p1) (h2 : B.p2 = B'.p2) (h3 : B.p3 = B'.p3) (h4 : B.p4 = B'.p4) :
@@ -1383,6 +1465,7 @@ theorem closure_tower_accumulates :
         集合层量由集合层规则（lcm/2）作用于个体值而得
         （tower_determined_by_individuals 的组成性），
         不是基本公理的推论。"集合们的规律是另一层的规律"。 -/
+-- 层级：W3 层诠释（宇宙层级图景的诠释性打包；另含 W1/W2 部分）。
 theorem hierarchy_picture :
     (∀ f : ℕ → ℕ, 2 ≤ f 0 →
         (∀ i, f (i + 1) ∣ f i ∧ 2 ≤ f (i + 1) ∧ f (i + 1) < f i) → False) ∧
