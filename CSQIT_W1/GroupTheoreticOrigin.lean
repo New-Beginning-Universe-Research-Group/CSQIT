@@ -183,6 +183,7 @@ theorem triangle_237_is_hyperbolic :
    
    (2,3,5) 是唯一同时满足"和 > 1 但 ≤ 31/30"的三角群 —
    它是球面和双曲的边界情形，故称"紧 Hurwitz"。 -/
+-- 层级：W1 严格（三条有理数不等式合取，由本文件三条 W1 定理直接合成）。
 theorem three_triangle_types_distinct :
     (1 : ℚ)/2 + 1/3 + 1/3 > 1 ∧
     (1 : ℚ)/2 + 1/3 + 1/5 > 1 ∧
@@ -197,6 +198,7 @@ theorem three_triangle_types_distinct :
    · |A₄| = 12 = 2² × 3
    · |A₅| = 60 = 2² × 3 × 5    (最小非阿贝尔单群)
    · |PSL(2,7)| = 168 = 2³ × 3 × 7 (第二小非阿贝尔单群) -/
+-- 层级：W1 严格（字面群阶 def 的纯算术等式，decide 验证，无额外前提）。
 theorem three_minimal_quotient_orders :
     A4_order = 12 ∧ A5_order = 60 ∧ PSL27_order = 168 := by
   exact ⟨by decide, by decide, by decide⟩
@@ -217,6 +219,7 @@ theorem three_quotient_prime_factors :
    是群论经典定理，可导入 Mathlib/Coq 的有限单群分类实现。
    CSQIT 自身不证明这些 — 但一旦接受群论基础，
    基底 P 和所有物理常数就唯一确定了。 -/
+-- 层级：W1 严格（Finset 并集等式，decide 直接验证，无额外前提）。
 theorem three_triangle_quotients_give_baseP :
     ({p1, p2, p3, p4} : Finset ℕ) =
     ({2, 3} : Finset ℕ) ∪ ({2, 3, 5} : Finset ℕ) ∪ ({2, 3, 7} : Finset ℕ) := by
