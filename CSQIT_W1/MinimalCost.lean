@@ -118,15 +118,19 @@ noncomputable def e4 (B : WeavingBase) : ℕ := B.p1 * B.p2 * B.p3 * B.p4
    §3. 显式值定理（验证基底 P = {2,3,5,7} 的数值）
    ============================================================================ -/
 
+/-- **定理**：对称多项式 e₁ = 17（W1 严格）。 -/
 theorem e1_mkBase_eq_17 : e1 mkBase = 17 := by
   simp [e1, mkBase]
 
+/-- **定理**：对称多项式 e₂ = 101（W1 严格）。 -/
 theorem e2_mkBase_eq_101 : e2 mkBase = 101 := by
   simp [e2, mkBase]
 
+/-- **定理**：对称多项式 e₃ = 247（W1 严格）。 -/
 theorem e3_mkBase_eq_247 : e3 mkBase = 247 := by
   simp [e3, mkBase]
 
+/-- **定理**：对称多项式 e₄ = 210（W1 严格）。 -/
 theorem e4_mkBase_eq_210 : e4 mkBase = 210 := by
   simp [e4, mkBase]
 
@@ -170,10 +174,12 @@ noncomputable def closure_N (B : WeavingBase) : ℕ :=
   Nat.lcm (Nat.lcm (A4_order_B B) (A5_order_B B)) (PSL27_order_B B) / 2
 
 -- 用 mkBase 验证数值
+/-- **定理**：群论闭包 N = lcm(12, 60, 168)/2 = 420（W1 严格）。 -/
 theorem closure_N_mkBase_eq_420 : closure_N mkBase = 420 := by
   simp [closure_N, A4_order_B, A5_order_B, PSL27_order_B, mkBase]
   decide
 
+/-- **定理**：闭包 N = 2 × e₄（W1 严格）。 -/
 theorem closure_N_is_2_times_e4 : closure_N mkBase = 2 * e4 mkBase := by
   rw [closure_N_mkBase_eq_420, e4_mkBase_eq_210]
   <;> norm_num
@@ -216,14 +222,17 @@ noncomputable def alpha_inv_fraction_part (B : WeavingBase) : ℝ :=
   (B.p2 : ℝ)^(B.p1) / ((B.p1 : ℝ) * (B.p3 : ℝ)^(B.p2))
 
 /-- 显式值验证：α⁻¹ = 137.036。 -/
+-- 层级：W3 层诠释（另含 W1 部分）：137 + 9/250 被叙述为精细结构常数倒数 α⁻¹ 的观测值。
 theorem alpha_inv_mkBase_eq_137p036 :
     alpha_inv mkBase = 137 + 9/250 := by
   simp [alpha_inv, mkBase]; norm_num
 
+/-- **定理**：α⁻¹ 整数部分 = 137，被叙述为 α⁻¹ 的整数成分（W3 层诠释，另含 W1 部分）。 -/
 theorem alpha_inv_integer_mkBase_eq_137 :
     alpha_inv_integer_part mkBase = 137 := by
   simp [alpha_inv_integer_part, mkBase]; norm_num
 
+/-- **定理**：α⁻¹ 分数部分 = 9/250，被叙述为 α⁻¹ 的分数成分（W3 层诠释，另含 W1 部分）。 -/
 theorem alpha_inv_fraction_mkBase_eq_9_over_250 :
     alpha_inv_fraction_part mkBase = 9/250 := by
   simp [alpha_inv_fraction_part, mkBase]; norm_num
@@ -232,6 +241,7 @@ theorem alpha_inv_fraction_mkBase_eq_9_over_250 :
     
     精确陈述：公式中出现的所有底数都是 p₁, p₂, p₃ 中的元素，
     所有指数都是 p₁, p₂, p₄ 中的元素。 -/
+-- 层级：W1 严格（rfl 展开恒等式；底数与指数取自 P 属公式结构本身）。
 theorem alpha_inv_formula_base_in_P :
     let expr : ℝ := (mkBase.p1 : ℝ)^(mkBase.p4) + (mkBase.p1 : ℝ)^(mkBase.p2) + 1 +
       (mkBase.p2 : ℝ)^(mkBase.p1) / ((mkBase.p1 : ℝ) * (mkBase.p3 : ℝ)^(mkBase.p2))
@@ -285,9 +295,11 @@ noncomputable def Omega_darkmatter (B : WeavingBase) : ℝ :=
   1 - Omega_Lambda B - Omega_baryon B
 
 -- 显式值验证
+/-- **定理**：闭包 N = 420（前一结果的别名）（W1 严格）。 -/
 theorem closure_N_mkBase_eq_420' : closure_N mkBase = 420 :=
   closure_N_mkBase_eq_420
 
+/-- **定理**：Ω_Λ = 289/420，被叙述为暗能量份额（W3 层诠释，另含 W1 部分）。 -/
 theorem Omega_Lambda_mkBase_eq_289_over_420 :
     Omega_Lambda mkBase = 289 / 420 := by
   have hN : closure_N mkBase = 420 := closure_N_mkBase_eq_420'
@@ -296,6 +308,7 @@ theorem Omega_Lambda_mkBase_eq_289_over_420 :
   rw [Omega_Lambda, hN, h]
   <;> norm_num
 
+/-- **定理**：Ω_b = 20/420，被叙述为重子密度份额（W3 层诠释，另含 W1 部分）。 -/
 theorem Omega_baryon_mkBase_eq_20_over_420 :
     Omega_baryon mkBase = 20 / 420 := by
   have hN2 : (closure_N mkBase : ℝ) = 420 := by
@@ -306,6 +319,7 @@ theorem Omega_baryon_mkBase_eq_20_over_420 :
   simp [Omega_baryon, hN2, h]
   <;> norm_num
 
+/-- **定理**：Ω_DM = 111/420，被叙述为暗物质密度份额（W3 层诠释，另含 W1 部分）。 -/
 theorem Omega_darkmatter_mkBase_eq_111_over_420 :
     Omega_darkmatter mkBase = 111 / 420 := by
   rw [Omega_darkmatter]
@@ -317,6 +331,7 @@ theorem Omega_darkmatter_mkBase_eq_111_over_420 :
     
     这是本框架最重要的结构性定理之一。
     三个宇宙学密度分数的总和强制为 1。 -/
+-- 层级：W3 层诠释（另含 W1 部分）：三个宇宙学密度分数之和为 1，属暗能量份额闭合的叙事性断言。
 theorem Omega_total_is_one :
     Omega_Lambda mkBase + Omega_baryon mkBase + Omega_darkmatter mkBase = 1 := by
   unfold Omega_darkmatter
@@ -344,6 +359,7 @@ theorem Omega_total_is_one :
     也是 CSQIT 中 Weaver 网络的节点数。 -/
 noncomputable def Weaver_G (B : WeavingBase) : ℕ := B.p1^B.p2
 
+/-- **定理**：Weaver_G = p₁^p₂ = 8（W1 严格）。 -/
 theorem Weaver_G_mkBase_eq_8 : Weaver_G mkBase = 8 := by
   simp [Weaver_G, mkBase]
 
@@ -360,6 +376,7 @@ noncomputable def Weaver_Delta (B : WeavingBase) : ℝ :=
 noncomputable def w_DE (B : WeavingBase) : ℝ := -1 + Weaver_Delta B
 
 /-- 显式值验证。 -/
+-- 层级：W3 层诠释（另含 W1 部分）：Δ 的算术值被叙述为暗能量偏离 ΛCDM 的幅度。
 theorem Weaver_Delta_mkBase_eq :
     Weaver_Delta mkBase = 8 / (420 * alpha_inv mkBase) := by
   have hN : closure_N mkBase = 420 := closure_N_mkBase_eq_420'
@@ -367,10 +384,12 @@ theorem Weaver_Delta_mkBase_eq :
   rw [Weaver_Delta, hN, hG]
   <;> norm_cast
 
+/-- **定理**：w_DE = -1 + Δ，被叙述为暗能量状态方程（W3 层诠释，另含 W1 部分）。 -/
 theorem w_DE_mkBase_eq :
     w_DE mkBase = -1 + 8 / (420 * alpha_inv mkBase) := by
   rw [w_DE, Weaver_Delta_mkBase_eq]
 
+/-- **定理**：Weaver 调制幅度 Δ > 0（W1 严格）。 -/
 theorem Weaver_Delta_pos : 0 < Weaver_Delta mkBase := by
   have h1 : (0 : ℝ) < 8 := by norm_num
   have h2 : (0 : ℝ) < 420 * alpha_inv mkBase := by
@@ -407,6 +426,7 @@ theorem Weaver_Delta_pos : 0 < Weaver_Delta mkBase := by
    一个唯一的基底，一组对称多项式，自动生成宇宙的结构常数。
    ============================================================================ -/
 
+/-- **定理**：统一框架总结——α⁻¹、Ω_Λ、Ω_b、Ω_DM、Δ、w_DE 的数值与恒等式打包，并与观测值对照（W3 层诠释，另含 W1 部分）。 -/
 theorem unification_summary :
     let Ω_Λ := Omega_Lambda mkBase
     let Ω_b := Omega_baryon mkBase
