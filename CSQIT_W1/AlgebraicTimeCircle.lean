@@ -156,6 +156,7 @@ def OurUniverse : TimeCircleWeave :=
     Foundation.totalClosure（三群阶 lcm(lcm(12,60),168)/2 的真推导值）
     是同一常数的两种编码。lcm 展开非定义性相等，
     借 totalClosure_eq_420 + 结构实例投影的 rfl 完成。 -/
+-- 层级：W3 层诠释（OurUniverse.period 的 420 是按叙事设定的闭包周期常数，与 totalClosure 相等依赖该设定；另含 W1 部分：totalClosure_eq_420 的 lcm 展开与结构投影 rfl）
 theorem ourUniverse_period_eq_totalClosure :
     OurUniverse.period = totalClosure := by
   have h : totalClosure = 420 := totalClosure_eq_420
