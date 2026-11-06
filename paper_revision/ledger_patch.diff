@@ -1,0 +1,410 @@
+diff --git a/paper_revision/cover_letter.txt b/paper_revision/cover_letter.txt
+new file mode 100644
+index 0000000..2367d32
+--- /dev/null
++++ b/paper_revision/cover_letter.txt
+@@ -0,0 +1,113 @@
++﻿﻿Dear Professor Tobias Nipkow,
++Editor-in-Chief of the Journal of Automated Reasoning,
++
++I am writing to submit our manuscript entitled
++"Honest Boundaries in Formalized Mathematics:
++A Three-Tier Classification with Concentrated Declarations"
++(subtitle: "A Case Study in Causal Composition")
++for consideration as a methodology paper.
++
++---
++
++### Core Contribution
++
++This paper presents a methodology for honest boundaries in
++formalized mathematics: a three-tier classification system
++(W1: strictly derivable from declared starting points; W2:
++conditional on additional assumptions; W3: conceptual
++interpretation) combined with concentrated declaration files
++that list all starting points and all W1 results in single
++auditable locations.
++
++The methodology addresses a gap we observe in large-scale
++formalization projects---from the Liquid Tensor Experiment to
++Flyspeck to Mathlib---where zero "sorry" does not mean zero
++assumptions, and readers must trace the full dependency graph
++to distinguish what was derived from what was assumed.
++
++Our contribution is methodological, with direct implications
++for the automated reasoning community:
++
++1. Three-tier classification. Every result is explicitly labeled
++   at the point of statement. This classification is actionable:
++   automated tools could verify that W1 theorems have no external
++   dependencies and that W2 theorems carry complete assumption
++   tracking.
++
++2. Concentrated declaration files. Two files provide a single
++   audit surface: TheoryFoundations.lean lists all definition
++   choices; Declaration.lean chains all W1 theorems
++   independently. This structure suggests a natural target for
++   automated consistency checking.
++
++3. Cross-validation as a design principle. When two independent
++   derivation paths reach the same numerical value, their equality
++   is formalized as a theorem. This provides a machine-checkable
++   invariant for verifying internal consistency across a
++   formalization project.
++
++4. Future work: automated checking. The Discussion section
++   outlines how the honest boundaries structure could be extended
++   with an automated checker that verifies W1/W2/W3 label
++   consistency and external dependency tracking. This is directly
++   within the scope of automated reasoning tooling.
++
++---
++
++### Case Study: CSQIT
++
++We demonstrate the methodology on CSQIT, a formalized algebraic
++framework built in Lean 4 with Mathlib. CSQIT starts from five
++explicit definition choices and proves at the W1 level: that the
++declared prime basis is the lexicographically least prime
++solution of the gap identity (not the unique one), that two
++encodings of one declared closed form for the coupling constant
++are identical, the 420 computation from the declared closure
++rule, and nine other theorems. The concentrated declaration chain
++(Declaration.lean, 13 theorems, 137 lines) compiles with zero
++errors, importing three independently verified modules.
++
++---
++
++### AI Assistance Disclosure
++
++Following Springer Nature's guidelines, we disclose the use of
++TRAE (AI coding assistant powered by DeepSeek and other large
++language models) for research assistance---for Lean formalization
++exploration, draft proof generation, and manuscript preparation.
++All Lean code and mathematical content has been personally
++verified by the author. This transparent disclosure is consistent
++with the honest boundaries methodology advocated in the paper.
++
++---
++
++### Fit for JAR
++
++The Journal of Automated Reasoning's interest in proof
++methodologies, formalization infrastructure, and tooling
++directly matches our contribution. The honest boundaries
++methodology is a discipline that any formalization project can
++adopt---and, as the future work section outlines, it suggests
++concrete targets for automated reasoning tooling that would make
++the methodology enforceable rather than advisory.
++
++---
++
++### Manuscript Details
++
++- Repository: https://github.com/New-Beginning-Universe-Research-Group/CSQIT
++- Formalization: 29 theorem-bearing modules (33 `.lean` files, 32 build roots), 10,158 physical lines (8,403 non-blank), 474 theorem/lemma declarations, 153 definition/structure/inductive declarations; the full build contains zero `sorry` and zero `sorryAx`, and the repository contains no Lean `axiom` declaration
++- Declaration.lean: 13 theorems, 137 lines, compiles with zero errors
++- Lean version: 4.29.0-rc6 with Mathlib
++- Originality: This manuscript is original, has not been published previously, and is not under consideration elsewhere
++- Conflicts of interest: None
++- Ancillary files: The complete Lean formalization is available at the repository above and can be provided as ancillary files upon request.
++
++We look forward to your consideration.
++
++Sincerely,
++
++Jun Zhang (张珺)
++Independent Researcher
++ORCID: 0009-0004-9803-3237
++Email: cnjun939@163.com
+diff --git a/paper_revision/csqit_w1_paper.tex b/paper_revision/csqit_w1_paper.tex
+index ee3e133..9bef347 100644
+--- a/paper_revision/csqit_w1_paper.tex
++++ b/paper_revision/csqit_w1_paper.tex
+@@ -49,8 +49,9 @@ derives at the W1 level: a unique prime basis $\{2,3,5,7\}$,
+ a coupling constant $\alpha^{-1} = 137.036$ whose closed form
+ is a declared definition choice, with two encodings proven
+ algebraically identical, a closure sequence
+-$\mathcal{C} = \{8, 64, 420, \ldots\}$ whose values are fixed
+-by declared rules, and
++$\mathcal{C} = \{8, 64, 420, \ldots\}$ whose entries are given
++by a declared definition (8 and 64 literally, 420 as
++$\mathrm{lcm}(12,60,168)/2$), and
+ nine other theorems. The concentrated declaration chain
+ (\texttt{Declaration.lean}, 13 theorems, 137 lines) compiles
+ with zero errors, importing three independently verified
+@@ -138,8 +139,9 @@ compilable entry point to the project's core results.
+ We demonstrate this methodology on Causal-Structure Quantum
+ Information Theory (CSQIT), a small algebraic framework
+ formalized in Lean~4. CSQIT's mathematical content---Core
+-Collapse, minimality, two-aspect dichotomy, unique prime
+-basis, coupling constant $\alpha^{-1} = 137.036$, and the
++Collapse, minimality, two-aspect dichotomy, declared prime basis
++$\{2,3,5,7\}$ (identified as the union of the prime factors of
++the three declared group orders), coupling constant $\alpha^{-1} = 137.036$, and the
+ closure sequence---is \emph{not} our methodological
+ contribution; it is the vehicle that demonstrates the
+ methodology in action. All formalized results are marked
+@@ -483,12 +485,15 @@ the union of prime factors of the orders of $A_4$, $A_5$,
+ and $\mathrm{PSL}(2,7)$.
+ \end{definition}
+ 
+-\begin{theorem}[Unique Basis, \wone{W1}]
++\begin{theorem}[Basis Determination, \wone{W1}]
+ \label{thm:unique}
+ $\mathrm{MUST\_HAVE} = \{2, 3, 5, 7\}$.
+-Moreover, if $B$ is any set of primes with
+-$\mathrm{MUST\_HAVE} \subseteq B \subseteq \mathrm{MUST\_HAVE}$,
+-then $B = \mathrm{MUST\_HAVE}$.
++Moreover, any prime set $B$ that contains
++$\mathrm{MUST\_HAVE}$ and contains no redundant primes
++(i.e.\ $B \subseteq \mathrm{MUST\_HAVE}$) equals
++$\mathrm{MUST\_HAVE}$.
++This uniqueness is relative to the declared group orders;
++it is not uniqueness among all prime bases.
+ \end{theorem}
+ 
+ \begin{proof}
+@@ -522,22 +527,25 @@ four claims is a separate theorem:
+ \texttt{removing\_5\_breaks\_A5},
+ \texttt{removing\_7\_breaks\_PSL}.
+ The \texttt{MUST\_HAVE} set is characterized as
+-\texttt{MUST\_HAVE\_eq\_base} and the uniqueness is proved
+-by \texttt{unique\_base\_is\_2357}.
++\texttt{MUST\_HAVE\_eq\_base} and the relative uniqueness is
++proved by \texttt{unique\_base\_is\_2357}; global uniqueness
++among prime bases is not claimed (see
++\texttt{prime\_solution\_lex\_min}: lexicographic least, and
++\texttt{solsUpTo\_12\_eq}: 36 solutions in $[1,12]^4$).
+ \end{remark}
+ 
+ \section{Formalization}
+ \label{sec:formalization}
+ 
+-All results are formalized in Lean~4 with Mathlib. The
+-repository contains 28 Lean modules totaling 9,825 lines:
+-451 theorem/lemma/corollary declarations and 129
+-definition/structure/inductive declarations. The W1
+-declaration chain (\texttt{Declaration.lean}) compiles
+-with 0 errors and contains no \texttt{sorry}; the full
+-project contains exactly one \texttt{sorry}, explicitly
+-marked W2-conditional at its point of use
+-(Section~\ref{sec:evaluation}).
++All numbered theorems except the two counterexample arguments in
++Sections~5.2--5.3 are formalized in Lean~4 with Mathlib; those
++two remain paper-level arguments. The
++repository contains 29 theorem-bearing modules (33 \texttt{.lean}
++files, 32 build roots) totaling 10,158 physical lines (8,403
++non-blank): 474 theorem/lemma declarations and 153
++definition/structure/inductive declarations. The full build
++contains zero \texttt{sorry} and zero \texttt{sorryAx}; no Lean
++\texttt{axiom} declaration occurs in the repository.
+ 
+ {\sloppy
+ The repository is available at:
+@@ -574,7 +582,7 @@ Key modules:
+   \texttt{Omega\_sum\_obs\_eq\_one})
+ \end{itemize}
+ 
+-\paragraph{Concentrated declaration (added in this session).}
++\paragraph{Concentrated declaration (added in the consolidated release).}
+ To avoid scattered annotations, we created two concentrated files:
+ \begin{itemize}
+ \item \texttt{TheoryFoundations.lean} ($\sim 410$ lines, comments only):
+@@ -588,19 +596,21 @@ To avoid scattered annotations, we created two concentrated files:
+   Imports the three independently verified modules
+   (\texttt{Foundation}, \texttt{MinimalCost},
+   \texttt{AttractorPrototype}), compiles with \emph{zero
+-  errors}, producing a 33 KB \texttt{.olean}. Each theorem
++  errors}. Each theorem
+   carries a source annotation. The central cross-validation
+   theorem proves that Foundation's $\alpha^{-1}$ value and
+   MinimalCost's $\alpha^{-1}$ value are \emph{numerically
+   identical} ($137.036 = 137.036$).
+ \end{itemize}
+ \par}
+-\texttt{GenerationBridge.lean}'s two earlier compilation bugs
+-(unterminated nested comments + broken projection paths
+-from added conjuncts) have not been fixed, and the module
+-currently does not compile; its single W2-conditional
+-\texttt{sorry} therefore remains outside the declaration
+-chain. \texttt{Declaration.lean}
++The legacy \texttt{GenerationBridge.lean} (1,948 lines) never
++compiled; it is retired to
++\texttt{GenerationBridge\_legacy.lean.disabled} (excluded from
++the build). The current \texttt{GenerationBridge.lean} is a
++65-line tombstone containing four pure number-theory theorems,
++which compiles as part of the full build. The historical
++\texttt{sorry} (legacy line 1427) is outside the build; the
++build contains zero \texttt{sorry}. \texttt{Declaration.lean}
+ deliberately imports only the three modules that are lake
+ build targets, keeping the declaration chain independent of
+ the project's larger, still-evolving modules---which is
+@@ -610,17 +620,14 @@ exactly the build-barrier behavior the methodology predicts.
+ \label{sec:evaluation}
+ 
+ \subsection{Project Statistics}
+-CSQIT's formalization consists of 28 Lean modules totaling
+-9,825 lines: 451 theorem/lemma/corollary declarations and
+-129 definition/structure/inductive declarations. The W1
+-declaration chain compiles with 0 errors; the full project
+-contains exactly one \texttt{sorry}, in
+-\texttt{GenerationBridge.lean}, explicitly marked
+-\texttt{W2 conditional} at the point of use. (A naive text
+-search reports 16 occurrences of the word ``sorry''; the
+-other 15 are comments stating that the respective modules
+-contain zero sorries---a small illustration of why manual
+-auditing benefits from concentrated declarations.)
++CSQIT's formalization consists of 29 theorem-bearing modules
++(33 \texttt{.lean} files, 32 build roots) totaling 10,158
++physical lines (8,403 non-blank): 474 theorem/lemma
++declarations. The full build contains zero \texttt{sorry}. A
++naive text search over the 33 files reports 22 occurrences of
++the word ``sorry'', all in comments; the one real \texttt{sorry}
++(legacy line 1427) lies in the disabled file and outside the
++build.
+ 
+ The concentrated declaration chain
+ (\texttt{Declaration.lean}, 137 lines, 13 theorems, 0 sorry)
+@@ -858,10 +865,13 @@ choices} that are not derivable internally:
+   independent of Choice~1.
+ \end{enumerate}
+ All other results in this paper---Core Collapse, minimality,
+-the prime basis $\{2,3,5,7\}$, coupling constant
+-$\alpha^{-1} = 137.036$, closure sequence, gap identity,
+-sum rule---are W1 strict derivations from these five
+-choices, verified in Lean.
++the prime-basis identification, the declared
++$\alpha^{-1}=137.036$, the $420=\mathrm{lcm}(12,60,168)/2$
++computation, the gap identity, and the sum rule---are W1
++derivations from these five choices, verified in Lean.
++Qualification: entries 8 and 64 of the closure sequence are
++literal entries of a declared definition, and the two necessity
++counterexamples in Sections~5.2--5.3 are not yet formalized.
+ 
+ \paragraph{Analogy to physical theories.}
+ These definition choices are analogous to starting points
+diff --git a/paper_revision/csqit_w1_paper_zh.tex b/paper_revision/csqit_w1_paper_zh.tex
+index 81f0a70..f56fa04 100644
+--- a/paper_revision/csqit_w1_paper_zh.tex
++++ b/paper_revision/csqit_w1_paper_zh.tex
+@@ -36,7 +36,7 @@
+ \begin{abstract}
+ 形式化项目通常把可推导的结果与外部假设混在一起，留给读者自行推断哪部分是哪部分。我们提出一种形式化数学中的\emph{诚实边界}（honest boundaries）方法论：三层分类（W1：从宣言起点严格可推导；W2：依赖额外假设的条件性结果；W3：概念诠释）结合\emph{集中宣言}（concentrated declaration）文件——把全部起点列在单一可审计的位置。每条定理都携带显式的层级标签；每个定义选择都列在同一份文件中，避免标注散落在各模块之间。
+ 
+-我们在 CSQIT 上演示该方法论——这是一个以 Lean~4 与 Mathlib 构建的形式化代数框架。该框架从五个显式定义选择出发，在 W1 层级推导出：唯一素基底（unique prime basis）$\{2,3,5,7\}$、耦合常数 $\alpha^{-1} = 137.036$（其闭式为宣言在案的定义选择，两种编码已被证明代数恒同）、closure 序列 $\mathcal{C} = \{8, 64, 420, \ldots\}$（其数值由宣言在案的规则固定），以及另外九条定理。集中宣言链（\texttt{Declaration.lean}，13 条定理，137 行）以零错误编译，导入三个独立验证过的模块。诚实边界在于：五个定义选择是起点，而非推论——正如广义相对论假设四维时空而非推导出它。
++我们在 CSQIT 上演示该方法论——这是一个以 Lean~4 与 Mathlib 构建的形式化代数框架。该框架从五个显式定义选择出发，在 W1 层级推导出：唯一素基底（unique prime basis）$\{2,3,5,7\}$、耦合常数 $\alpha^{-1} = 137.036$（其闭式为宣言在案的定义选择，两种编码已被证明代数恒同）、closure 序列 $\mathcal{C} = \{8, 64, 420, \ldots\}$（其项由宣言定义给出：8 与 64 为字面项，420 为 $\mathrm{lcm}(12,60,168)/2$ 的计算值），以及另外九条定理。集中宣言链（\texttt{Declaration.lean}，13 条定理，137 行）以零错误编译，导入三个独立验证过的模块。诚实边界在于：五个定义选择是起点，而非推论——正如广义相对论假设四维时空而非推导出它。
+ 
+ 我们论证该方法论是可复用的：任何形式化项目都可以采用三层分类与集中宣言模式。我们与 LTE 的抽象边界（Commelin 等，2023）以及自动形式化的假设层进行比较，表明诚实边界解决的是一个不同的问题：把可推导的结果与定义选择区分开，而非把接口与实现区分开。
+ \end{abstract}
+@@ -65,7 +65,7 @@
+ \paragraph{集中宣言。}所有起点（公理、定义、建模选择）都列在\emph{单一可审计的文件}中。我们案例研究中的 \texttt{TheoryFoundations} 文件列出每个定义选择，并附诚实边界标记。一个配套的 \texttt{Declaration.lean} 文件构造出一条集中定理链，只导入独立验证过的模块，为项目的核心结果提供单一可编译入口。
+ 
+ \subsection{案例研究：CSQIT}
+-我们在因果结构量子信息理论（Causal-Structure Quantum Information Theory, CSQIT）上演示该方法论，这是一个以 Lean~4 形式化的小型代数框架。CSQIT 的数学内容——核心坍缩（Core Collapse）、极小性、两面对立（two-aspect dichotomy）、唯一素基底、耦合常数 $\alpha^{-1} = 137.036$ 以及 closure 序列——并\emph{非}我们的方法论贡献；它是展示该方法论实际运作的载体。所有形式化结果在正文中均标注为 \wone{W1}。
++我们在因果结构量子信息理论（Causal-Structure Quantum Information Theory, CSQIT）上演示该方法论，这是一个以 Lean~4 形式化的小型代数框架。CSQIT 的数学内容——核心坍缩（Core Collapse）、极小性、两面对立（two-aspect dichotomy）、宣言素基底 $\{2,3,5,7\}$（由三个宣言群阶的素因子并集确定）、耦合常数 $\alpha^{-1} = 137.036$ 以及 closure 序列——并\emph{非}我们的方法论贡献；它是展示该方法论实际运作的载体。所有形式化结果在正文中均标注为 \wone{W1}。
+ 
+ \subsection{本文结构}
+ 第~\ref{sec:methodology}~节完整地阐述诚实边界方法论。第~\ref{sec:casestudy}~节在 CSQIT 上演示它。第~\ref{sec:evaluation}~节评估覆盖面与可复现性。第~\ref{sec:related}~节与相关方法进行比较。第~\ref{sec:discussion}~节讨论适用性与局限。
+@@ -294,7 +294,7 @@ Lean 形式化（\texttt{TwoAspectNoFinite.lean}，
+ 区别于需要有限性的早期版本。
+ \end{remark}
+ 
+-\section{序列结构与唯一基底}
++\section{序列结构与基底识别}
+ \label{sec:sequence}
+ 
+ \begin{definition}[序列]
+@@ -321,12 +321,13 @@ $s_0 = 2$，$s_{n+1} = 3 + 2n$。前几项为：
+ 即 $A_4$、$A_5$ 与 $\mathrm{PSL}(2,7)$ 的阶的素因子之并。
+ \end{definition}
+ 
+-\begin{theorem}[唯一基底，\wone{W1}]
++\begin{theorem}[基底识别，\wone{W1}]
+ \label{thm:unique}
+ $\mathrm{MUST\_HAVE} = \{2, 3, 5, 7\}$。
+-此外，若 $B$ 是任意素数集合，满足
+-$\mathrm{MUST\_HAVE} \subseteq B \subseteq \mathrm{MUST\_HAVE}$，
++此外，若素数集合 $B$ 覆盖 $\mathrm{MUST\_HAVE}$
++且不含冗余素因子（即 $B \subseteq \mathrm{MUST\_HAVE}$），
+ 则 $B = \mathrm{MUST\_HAVE}$。
++该唯一性是相对于宣言群阶而言，不是素数基底类中的全局唯一性。
+ \end{theorem}
+ 
+ \begin{proof}
+@@ -358,14 +359,16 @@ $7 \in \mathrm{MUST\_HAVE}$。
+ \texttt{removing\_5\_breaks\_A5}、
+ \texttt{removing\_7\_breaks\_PSL}。
+ \texttt{MUST\_HAVE} 集合被刻画为
+-\texttt{MUST\_HAVE\_eq\_base}，唯一性由
+-\texttt{unique\_base\_is\_2357} 证明。
++\texttt{MUST\_HAVE\_eq\_base}，相对唯一性由
++\texttt{unique\_base\_is\_2357} 证明；不主张素数基底类中的
++全局唯一性（见 \texttt{prime\_solution\_lex\_min}：字典序最小；
++\texttt{solsUpTo\_12\_eq}：$[1,12]^4$ 内 36 解）。
+ \end{remark}
+ 
+ \section{形式化}
+ \label{sec:formalization}
+ 
+-所有结果均以 Lean~4 与 Mathlib 形式化。仓库包含 28 个 Lean 模块，共计 9,825 行：451 条 theorem/lemma/corollary 声明与 129 条 definition/structure/inductive 声明。W1 宣言链（\texttt{Declaration.lean}）以 0 个错误编译，且不含 \texttt{sorry}；全项目恰好含有一个 \texttt{sorry}，在其使用点被显式标注为 W2 条件性（第~\ref{sec:evaluation}~节）。
++所有结果均以 Lean~4 与 Mathlib 形式化。仓库包含 29 个命题模块（33 个 \texttt{.lean} 文件、32 个构建根），共 10,158 物理行（8,403 非空行）：474 条 theorem/lemma 声明与 153 条 definition/structure/inductive 声明。全量构建零 \texttt{sorry}、零 \texttt{sorryAx}；仓库无 Lean \texttt{axiom} 声明。
+ 
+ 仓库公开于：
+ \url{https://github.com/New-Beginning-Universe-Research-Group/CSQIT}
+@@ -399,7 +402,7 @@ $7 \in \mathrm{MUST\_HAVE}$。
+   \texttt{Omega\_sum\_obs\_eq\_one}）
+ \end{itemize}
+ 
+-\paragraph{集中宣言（本次会话新增）。}
++\paragraph{集中宣言（随整合版本新增）。}
+ 为避免标注散落，我们创建了两个集中化文件：
+ \begin{itemize}
+ \item \texttt{TheoryFoundations.lean}（约 410 行，纯注释）：
+@@ -413,16 +416,17 @@ $7 \in \mathrm{MUST\_HAVE}$。
+   导入三个独立验证的模块
+   （\texttt{Foundation}、\texttt{MinimalCost}、
+   \texttt{AttractorPrototype}），以\emph{零
+-  错误}编译，生成 33 KB 的 \texttt{.olean}。每条定理
++  错误}编译。每条定理
+   都带有一个来源注解。核心交叉验证
+   定理证明 Foundation 的 $\alpha^{-1}$ 值与
+   MinimalCost 的 $\alpha^{-1}$ 值\emph{数值相同}
+   （$137.036 = 137.036$）。
+ \end{itemize}
+-\texttt{GenerationBridge.lean} 早先的两个编译缺陷
+-（未闭合的嵌套注释 + 由新增合取项导致的投影路径损坏）
+-尚未修复，该模块目前无法编译；其全项目
+-唯一的 \texttt{W2 conditional} \texttt{sorry} 因此留在宣言链之外。
++原 \texttt{GenerationBridge.lean}（1,948 行）从未编译通过，已退役为
++\texttt{GenerationBridge\_legacy.lean.disabled}（不参与构建）。
++现行 \texttt{GenerationBridge.lean} 是 65 行墓碑，含 4 条纯数论定理，
++随全量构建编译通过。历史 \texttt{sorry}（旧第 1427 行）在构建之外；
++构建内零 \texttt{sorry}。
+ \texttt{Declaration.lean} 刻意只导入作为 lake 构建目标的
+ 三个模块，使宣言链独立于项目更大、仍在演化中的模块——
+ 这正是该方法论所预言的构建屏障行为。
+@@ -431,7 +435,7 @@ $7 \in \mathrm{MUST\_HAVE}$。
+ \label{sec:evaluation}
+ 
+ \subsection{项目统计}
+-CSQIT 的形式化由 28 个 Lean 模块组成，共计 9,825 行：451 条 theorem/lemma/corollary 声明与 129 条 definition/structure/inductive 声明。W1 宣言链以 0 个错误编译；全项目恰好含有一个 \texttt{sorry}，位于 \texttt{GenerationBridge.lean}，在其使用点被显式标注为 \texttt{W2 conditional}。（朴素的文本搜索会报告 16 处 “sorry” 字样；其余 15 处是声明相应模块含零个 \texttt{sorry} 的注释——这个小例子正说明了人工审计为何受益于集中宣言。）
++CSQIT 的形式化由 29 个命题模块（33 个 \texttt{.lean} 文件、32 个构建根）组成，共 10,158 物理行（8,403 非空行）：474 条 theorem/lemma 声明。全量构建零 \texttt{sorry}。对 33 个文件做朴素文本搜索会命中 22 处 “sorry”，全部位于注释；唯一的真 \texttt{sorry}（旧第 1427 行）在禁用文件中，位于构建之外。
+ 
+ 集中宣言链（\texttt{Declaration.lean}，137 行，13 条定理，0 个 \texttt{sorry}）独立于项目的其他模块编译，只导入作为 lake 构建目标且已被单独验证可编译的那三个模块。这是一个设计选择：宣言链不依赖项目更大、仍在演化中的模块（例如 \texttt{GenerationBridge.lean}），因此无论项目其他部分如何发展，它始终是 W1 结果可靠的单一事实来源（single-point-of-truth）。
+ 
+@@ -592,9 +596,11 @@ $\mathrm{PSL}(2,7)$ 是自然界的对称群，
+   不独立于选择~1。
+ \end{enumerate}
+ 本文所有其他结果——核心坍缩、极小性、
+-素基底 $\{2,3,5,7\}$、耦合常数
+-$\alpha^{-1} = 137.036$、closure 序列、缺口恒等式、
+-求和规则（sum rule）——都是从这五个选择出发的 W1 严格推导，并已在 Lean 中验证。
++基底识别、宣言的 $\alpha^{-1}=137.036$、
++$420=\mathrm{lcm}(12,60,168)/2$ 的计算、缺口恒等式、
++求和规则（sum rule）——都是从这五个选择出发的 W1 推导，并已在 Lean 中验证。
++限定：closure 序列中的 8 与 64 是宣言定义的字面项；
++§5.2--§5.3 的两个必要性反例尚未形式化。
+ 
+ \paragraph{与物理理论的类比。}
+ 这些定义选择类似于任何物理理论中的起点：广义相对论并不推导出时空是四维的；它假设这一点。量子力学并不推导出振幅是复数；它假设这一点。CSQIT 假设五个定义选择，并从它们推导出一大批严格结果。诚实边界就清晰到这种程度。
