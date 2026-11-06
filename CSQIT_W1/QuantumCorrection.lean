@@ -54,6 +54,7 @@ open Real
     e₁² - e₃ = p₁p₂p₄
     
     数值验证：17² - 247 = 289 - 247 = 42 = 2×3×7 = p₁p₂p₄ -/
+-- 层级：W1 严格（纯代数恒等式，由 mkBase 与对称多项式的显式值计算）。
 theorem e1_sq_sub_e3_eq_p1p2p4 :
     (e1 mkBase)^2 - e3 mkBase = mkBase.p1 * mkBase.p2 * mkBase.p4 := by
   have h1 : e1 mkBase = 17 := e1_mkBase_eq_17
@@ -108,6 +109,8 @@ theorem Omega_Lambda_obs_mol_eq_267 :
 noncomputable def Omega_Lambda_obs (B : WeavingBase) : ℝ :=
   (Omega_Lambda_obs_mol B : ℝ) / (closure_N B : ℝ)
 
+/-- **定理**：Ω_Λ 观测值在 mkBase 上等于 267/420（W1 严格）。
+    由 Omega_Lambda_obs 定义与分子、N 的显式值直接计算。 -/
 theorem Omega_Lambda_obs_mkBase_eq_267_over_420 :
     Omega_Lambda_obs mkBase = 267 / 420 := by
   have hN : closure_N mkBase = 420 := closure_N_mkBase_eq_420
@@ -121,6 +124,8 @@ theorem Omega_Lambda_obs_mkBase_eq_267_over_420 :
 noncomputable def Omega_b_obs_mol (B : WeavingBase) : ℕ :=
   B.p2 * B.p4
 
+/-- **定理**：Ω_b 观测值分子在 mkBase 上等于 21（W1 严格）。
+    即 p₂p₄ = 3×7。 -/
 theorem Omega_b_obs_mol_eq_21 :
     Omega_b_obs_mol mkBase = 21 := by
   unfold Omega_b_obs_mol
@@ -133,6 +138,8 @@ theorem Omega_b_obs_mol_eq_21 :
 noncomputable def Omega_b_obs (B : WeavingBase) : ℝ :=
   (Omega_b_obs_mol B : ℝ) / (closure_N B : ℝ)
 
+/-- **定理**：Ω_b 观测值在 mkBase 上等于 21/420（W1 严格）。
+    由 Omega_b_obs 定义与 mkBase 的显式值直接计算。 -/
 theorem Omega_b_obs_mkBase_eq_21_over_420 :
     Omega_b_obs mkBase = 21 / 420 := by
   have hN : closure_N mkBase = 420 := closure_N_mkBase_eq_420
@@ -147,6 +154,8 @@ theorem Omega_b_obs_mkBase_eq_21_over_420 :
 noncomputable def Omega_DM_obs (B : WeavingBase) : ℝ :=
   1 - Omega_Lambda_obs B - Omega_b_obs B
 
+/-- **定理**：Ω_DM 观测值在 mkBase 上的显式值（W1 严格）。
+    由 Ω_DM_obs = 1 - Ω_Λ_obs - Ω_b_obs 与两分量的显式值直接计算。 -/
 theorem Omega_DM_obs_mkBase_eq_132_over_420 :
     Omega_DM_obs mkBase = 132 / 420 := by
   unfold Omega_DM_obs
@@ -180,6 +189,7 @@ theorem Omega_sum_obs_eq_one :
 /-- **W2 条件性定理**：观测值分子的总和守恒。
     
     267 + 21 + 132 = 420 = N。 -/
+-- 层级：W2 条件性定理（数值匹配依赖外部观测输入；另含 W1 纯算术部分）。
 theorem obs_molecular_sum_eq_N :
     Omega_Lambda_obs_mol mkBase + Omega_b_obs_mol mkBase + 132 =
     closure_N mkBase := by
