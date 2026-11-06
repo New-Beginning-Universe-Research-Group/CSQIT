@@ -612,7 +612,10 @@ which compiles as part of the full build. The historical
 \texttt{sorry} (legacy line 1427) is outside the build; the
 build contains zero \texttt{sorry}. \texttt{Declaration.lean} imports only three modules; the
 tombstoned \texttt{GenerationBridge} is a build root but is
-deliberately not among them.
+deliberately not among them; this exclusion keeps the
+declaration chain independent of the project's still-evolving
+modules, which is the build-barrier behavior the methodology
+predicts.
 
 \section{Evaluation of the Methodology}
 \label{sec:evaluation}
