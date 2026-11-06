@@ -365,6 +365,7 @@ theorem speedOfLight_current_eq :
     c(n₁) / c(n₂) = ((n₂ + 1) / (n₁ + 1))²
 
     物理意义：光速的相对比值完全由闭包索引之比决定。 -/
+-- 层级：W1 严格（speedOfLight 定义展开后的纯 ℝ 恒等式，经 field_simp/ring，无额外前提）
 theorem speedOfLight_ratio (n1 n2 : ℕ) :
     speedOfLight n1 / speedOfLight n2 = (((n2 : ℝ) + 1) / ((n1 : ℝ) + 1)) ^ 2 := by
   unfold speedOfLight
@@ -388,6 +389,7 @@ theorem speedOfLight_same_n (n : ℕ) :
 
     物理意义：在 QCD 尺度（n=8），光速约为当前宇宙的 2188 倍。
     这是可观测物理范围内的最高相对光速。 -/
+-- 层级：W1 严格（由 speedOfLight_ratio 代入 n₁=8、n₂=totalClosure 并经 norm_num 的纯算术求值；def 的物理命名不改变命题层级）
 theorem speedOfLight_QCD_ratio :
     speedOfLight 8 / speedOfLight totalClosure = (((totalClosure : ℝ) + 1) / (9 : ℝ)) ^ 2 := by
   rw [speedOfLight_ratio 8 totalClosure]
@@ -721,6 +723,7 @@ theorem closure840_eq_2_times_420 : closure_sequence_extended 3 = 2 * totalClosu
 /-- 定理：840 = lcm(12,60,168)（W1 严格）。 -/
 def triple_group_lcm : ℕ := Nat.lcm (Nat.lcm A4_order A5_order) PSL27_order
 
+/-- **定理**：三群阶的最小公倍数等于 840（W1 严格，纯 Nat.lcm 计算）。 -/
 theorem triple_group_lcm_eq_840 : triple_group_lcm = 840 := by
   simp [triple_group_lcm, A4_order, A5_order, PSL27_order]
   decide
