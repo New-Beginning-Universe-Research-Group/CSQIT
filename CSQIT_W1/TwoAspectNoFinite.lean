@@ -13,6 +13,7 @@ open CSQIT_W1.Foundation
 
 variable {M C : Type*}
 
+/-- **定理**：振幅单射蕴含组合可交换（W2 条件性定理，前提 h_inj）。 -/
 theorem amplitude_injective_implies_compose_comm
     [A : AxiomA M C] [Cx : AxiomC M C]
     (h_inj : Function.Injective Cx.amplitude)
@@ -32,6 +33,7 @@ theorem amplitude_injective_implies_compose_comm
       _ = Cx.amplitude (A.compose β α) := h2.symm
   exact h_inj h4
 
+/-- **定理**：组合全交换蕴含 output 为常函数（W2 条件性定理，前提 h_comm）。 -/
 theorem compose_comm_implies_output_const
     [A : AxiomA M C]
     (h_comm : ∀ γ β : C, A.compose γ β = A.compose β γ) :
@@ -48,6 +50,7 @@ theorem compose_comm_implies_output_const
       _ = A.output γ := h3
   exact h5.symm
 
+/-- **定理**：无 Finite 假设下的两面性二分（W1 严格，由上面两条条件定理合成）。 -/
 theorem two_aspect_dichotomy_no_finite
     [A : AxiomA M C] [Cx : AxiomC M C] :
     (∀ (α β : C), A.output α = A.output β) ∨
@@ -62,6 +65,7 @@ theorem two_aspect_dichotomy_no_finite
   · right
     exact h_inj
 
+/-- **定理**：output 非平凡时振幅必不单射（W2 条件性定理，前提 h_output_nontrivial）。 -/
 theorem no_two_aspect_balance_no_finite
     [A : AxiomA M C] [Cx : AxiomC M C]
     (h_output_nontrivial : ∃ (α β : C), A.output α ≠ A.output β) :
