@@ -1,0 +1,62 @@
+diff --git a/paper_revision/csqit_w1_paper.tex b/paper_revision/csqit_w1_paper.tex
+index 9bef347..8600f1e 100644
+--- a/paper_revision/csqit_w1_paper.tex
++++ b/paper_revision/csqit_w1_paper.tex
+@@ -45,7 +45,7 @@ that avoids scattered annotations across modules.
+ We demonstrate the methodology on CSQIT, a formalized
+ algebraic framework built in Lean~4 with Mathlib. The
+ framework starts from five explicit definition choices and
+-derives at the W1 level: a unique prime basis $\{2,3,5,7\}$,
++derives at the W1 level: a prime basis $\{2,3,5,7\}$, lexicographically minimal among solutions,
+ a coupling constant $\alpha^{-1} = 137.036$ whose closed form
+ is a declared definition choice, with two encodings proven
+ algebraically identical, a closure sequence
+@@ -610,11 +610,9 @@ the build). The current \texttt{GenerationBridge.lean} is a
+ 65-line tombstone containing four pure number-theory theorems,
+ which compiles as part of the full build. The historical
+ \texttt{sorry} (legacy line 1427) is outside the build; the
+-build contains zero \texttt{sorry}. \texttt{Declaration.lean}
+-deliberately imports only the three modules that are lake
+-build targets, keeping the declaration chain independent of
+-the project's larger, still-evolving modules---which is
+-exactly the build-barrier behavior the methodology predicts.
++build contains zero \texttt{sorry}. \texttt{Declaration.lean} imports only three modules; the
++tombstoned \texttt{GenerationBridge} is a build root but is
++deliberately not among them.
+ 
+ \section{Evaluation of the Methodology}
+ \label{sec:evaluation}
+diff --git a/paper_revision/csqit_w1_paper_zh.tex b/paper_revision/csqit_w1_paper_zh.tex
+index f56fa04..228d680 100644
+--- a/paper_revision/csqit_w1_paper_zh.tex
++++ b/paper_revision/csqit_w1_paper_zh.tex
+@@ -36,7 +36,7 @@
+ \begin{abstract}
+ 形式化项目通常把可推导的结果与外部假设混在一起，留给读者自行推断哪部分是哪部分。我们提出一种形式化数学中的\emph{诚实边界}（honest boundaries）方法论：三层分类（W1：从宣言起点严格可推导；W2：依赖额外假设的条件性结果；W3：概念诠释）结合\emph{集中宣言}（concentrated declaration）文件——把全部起点列在单一可审计的位置。每条定理都携带显式的层级标签；每个定义选择都列在同一份文件中，避免标注散落在各模块之间。
+ 
+-我们在 CSQIT 上演示该方法论——这是一个以 Lean~4 与 Mathlib 构建的形式化代数框架。该框架从五个显式定义选择出发，在 W1 层级推导出：唯一素基底（unique prime basis）$\{2,3,5,7\}$、耦合常数 $\alpha^{-1} = 137.036$（其闭式为宣言在案的定义选择，两种编码已被证明代数恒同）、closure 序列 $\mathcal{C} = \{8, 64, 420, \ldots\}$（其项由宣言定义给出：8 与 64 为字面项，420 为 $\mathrm{lcm}(12,60,168)/2$ 的计算值），以及另外九条定理。集中宣言链（\texttt{Declaration.lean}，13 条定理，137 行）以零错误编译，导入三个独立验证过的模块。诚实边界在于：五个定义选择是起点，而非推论——正如广义相对论假设四维时空而非推导出它。
++我们在 CSQIT 上演示该方法论——这是一个以 Lean~4 与 Mathlib 构建的形式化代数框架。该框架从五个显式定义选择出发，在 W1 层级推导出：素基底 $\{2,3,5,7\}$（在全部解中字典序最小）、耦合常数 $\alpha^{-1} = 137.036$（其闭式为宣言在案的定义选择，两种编码已被证明代数恒同）、closure 序列 $\mathcal{C} = \{8, 64, 420, \ldots\}$（其项由宣言定义给出：8 与 64 为字面项，420 为 $\mathrm{lcm}(12,60,168)/2$ 的计算值），以及另外九条定理。集中宣言链（\texttt{Declaration.lean}，13 条定理，137 行）以零错误编译，导入三个独立验证过的模块。诚实边界在于：五个定义选择是起点，而非推论——正如广义相对论假设四维时空而非推导出它。
+ 
+ 我们论证该方法论是可复用的：任何形式化项目都可以采用三层分类与集中宣言模式。我们与 LTE 的抽象边界（Commelin 等，2023）以及自动形式化的假设层进行比较，表明诚实边界解决的是一个不同的问题：把可推导的结果与定义选择区分开，而非把接口与实现区分开。
+ \end{abstract}
+@@ -368,7 +368,7 @@ $7 \in \mathrm{MUST\_HAVE}$。
+ \section{形式化}
+ \label{sec:formalization}
+ 
+-所有结果均以 Lean~4 与 Mathlib 形式化。仓库包含 29 个命题模块（33 个 \texttt{.lean} 文件、32 个构建根），共 10,158 物理行（8,403 非空行）：474 条 theorem/lemma 声明与 153 条 definition/structure/inductive 声明。全量构建零 \texttt{sorry}、零 \texttt{sorryAx}；仓库无 Lean \texttt{axiom} 声明。
++所有编号定理（§5.2--§5.3 的两个反例论证除外）均以 Lean~4 与 Mathlib 形式化；这两个反例仍为论文层面的论证。仓库包含 29 个命题模块（33 个 \texttt{.lean} 文件、32 个构建根），共 10,158 物理行（8,403 非空行）：474 条 theorem/lemma 声明与 153 条 definition/structure/inductive 声明。全量构建零 \texttt{sorry}、零 \texttt{sorryAx}；仓库无 Lean \texttt{axiom} 声明。
+ 
+ 仓库公开于：
+ \url{https://github.com/New-Beginning-Universe-Research-Group/CSQIT}
+@@ -427,9 +427,8 @@ $7 \in \mathrm{MUST\_HAVE}$。
+ 现行 \texttt{GenerationBridge.lean} 是 65 行墓碑，含 4 条纯数论定理，
+ 随全量构建编译通过。历史 \texttt{sorry}（旧第 1427 行）在构建之外；
+ 构建内零 \texttt{sorry}。
+-\texttt{Declaration.lean} 刻意只导入作为 lake 构建目标的
+-三个模块，使宣言链独立于项目更大、仍在演化中的模块——
+-这正是该方法论所预言的构建屏障行为。
++\texttt{Declaration.lean} 只导入三个模块；墓碑化的
++\texttt{GenerationBridge} 虽是构建根，却被刻意排除在导入之外。
+ 
+ \section{方法论评估}
+ \label{sec:evaluation}
