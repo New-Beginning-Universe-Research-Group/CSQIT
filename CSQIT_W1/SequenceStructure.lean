@@ -78,13 +78,21 @@ def seq : ℕ → ℕ
    §2. 序列前若干项的显式值（可由 decide 自动验证）
    ============================================================================ -/
 
+/-- **定理**：序列首项 seq 0 = 2（W1 严格）。 -/
 theorem seq_0_eq_2  : seq 0 = 2 := by decide
+/-- **定理**：seq 1 = 3（W1 严格）。 -/
 theorem seq_1_eq_3  : seq 1 = 3 := by decide
+/-- **定理**：seq 2 = 5（W1 严格）。 -/
 theorem seq_2_eq_5  : seq 2 = 5 := by decide
+/-- **定理**：seq 3 = 7（W1 严格）。 -/
 theorem seq_3_eq_7  : seq 3 = 7 := by decide
+/-- **定理**：seq 4 = 9（W1 严格）。 -/
 theorem seq_4_eq_9  : seq 4 = 9 := by decide
+/-- **定理**：seq 5 = 11（W1 严格）。 -/
 theorem seq_5_eq_11 : seq 5 = 11 := by decide
+/-- **定理**：seq 6 = 13（W1 严格）。 -/
 theorem seq_6_eq_13 : seq 6 = 13 := by decide
+/-- **定理**：seq 7 = 15（W1 严格）。 -/
 theorem seq_7_eq_15 : seq 7 = 15 := by decide
 
 /-! ============================================================================
@@ -94,6 +102,7 @@ theorem seq_7_eq_15 : seq 7 = 15 := by decide
    ============================================================================ -/
 
 /-- 前四项的集合 = {2, 3, 5, 7}。 -/
+-- 层级：W1 严格（纯 Finset 计算）。
 theorem first_four_terms_eq_base :
     {seq 0, seq 1, seq 2, seq 3} = ({2, 3, 5, 7} : Finset ℕ) := by
   simp [seq_0_eq_2, seq_1_eq_3, seq_2_eq_5, seq_3_eq_7]
@@ -107,12 +116,14 @@ theorem first_four_terms_eq_base :
    ============================================================================ -/
 
 /-- 前四项的和 = 17。 -/
+-- 层级：W1 严格（纯算术恒等式；17 为对称多项式 e₁ 的取值）。
 theorem sum_first_four_eq_17 :
     seq 0 + seq 1 + seq 2 + seq 3 = 17 := by
   rw [seq_0_eq_2, seq_1_eq_3, seq_2_eq_5, seq_3_eq_7]
   <;> decide
 
 /-- 前四项和的平方 = 289 = Ω_Λ 的分子。 -/
+-- 层级：W3 层诠释（另含 W1 部分）：289 被叙述为 Ω_Λ（暗能量份额）的分子。
 theorem sum_square_eq_289 :
     (seq 0 + seq 1 + seq 2 + seq 3) ^ 2 = 289 := by
   rw [sum_first_four_eq_17]
@@ -128,6 +139,7 @@ theorem sum_square_eq_289 :
    ============================================================================ -/
 
 /-- 第 2,3,4 项的乘积 = 105。 -/
+-- 层级：W1 严格（纯算术恒等式）。
 theorem product_terms_234_eq_105 :
     seq 1 * seq 2 * seq 3 = 105 := by
   rw [seq_1_eq_3, seq_2_eq_5, seq_3_eq_7]
@@ -143,12 +155,14 @@ theorem product_terms_234_eq_105 :
    ============================================================================ -/
 
 /-- 420 = seq 0² × seq 1 × seq 2 × seq 3。 -/
+-- 层级：W1 严格（纯算术恒等式）。
 theorem closure_from_sequence :
     (seq 0) ^ 2 * seq 1 * seq 2 * seq 3 = 420 := by
   rw [seq_0_eq_2, seq_1_eq_3, seq_2_eq_5, seq_3_eq_7]
   <;> decide
 
 /-- 420 = 4 × 105 = seq 0² × 105。 -/
+-- 层级：W1 严格（纯算术恒等式）。
 theorem closure_equals_4_times_105 :
     420 = (seq 0) ^ 2 * 105 := by
   rw [seq_0_eq_2]
@@ -170,12 +184,15 @@ theorem closure_equals_4_times_105 :
    这个规则来自群的素因子结构（已知），不是序列本身推出的。
    ============================================================================ -/
 
+/-- **定理**：A₄ 的阶 = seq 0² × seq 1 = 12（W1 严格）。 -/
 theorem A4_from_sequence : (seq 0)^2 * seq 1 = 12 := by
   rw [seq_0_eq_2, seq_1_eq_3] <;> decide
 
+/-- **定理**：A₅ 的阶 = seq 0² × seq 1 × seq 2 = 60（W1 严格）。 -/
 theorem A5_from_sequence : (seq 0)^2 * seq 1 * seq 2 = 60 := by
   rw [seq_0_eq_2, seq_1_eq_3, seq_2_eq_5] <;> decide
 
+/-- **定理**：PSL(2,7) 的阶 = seq 0³ × seq 1 × seq 3 = 168（W1 严格）。 -/
 theorem PSL_from_sequence : (seq 0)^3 * seq 1 * seq 3 = 168 := by
   rw [seq_0_eq_2, seq_1_eq_3, seq_3_eq_7] <;> decide
 
@@ -246,30 +263,37 @@ theorem PSL_from_sequence : (seq 0)^3 * seq 1 * seq 3 = 168 := by
 
 /-! §10.1 素数判定（decide 自动验证） -/
 
+/-- **定理**：seq 0 = 2 为素数（W1 严格）。 -/
 theorem seq_0_prime : Nat.Prime (seq 0) := by
   rw [seq_0_eq_2]; decide
 
+/-- **定理**：seq 1 = 3 为素数（W1 严格）。 -/
 theorem seq_1_prime : Nat.Prime (seq 1) := by
   rw [seq_1_eq_3]; decide
 
+/-- **定理**：seq 2 = 5 为素数（W1 严格）。 -/
 theorem seq_2_prime : Nat.Prime (seq 2) := by
   rw [seq_2_eq_5]; decide
 
+/-- **定理**：seq 3 = 7 为素数（W1 严格）。 -/
 theorem seq_3_prime : Nat.Prime (seq 3) := by
   rw [seq_3_eq_7]; decide
 
+/-- **定理**：seq 4 = 9 不是素数（W1 严格）。 -/
 theorem seq_4_not_prime : ¬ Nat.Prime (seq 4) := by
   rw [seq_4_eq_9]
   have hmul : (3 : ℕ) * 3 = 9 := by decide
   exact Nat.not_prime_of_mul_eq hmul (by decide) (by decide)
 
 /-! 前 4 项全是素数。 -/
+-- 层级：W1 严格（四项素性的具体计算组合）。
 theorem first_four_all_prime :
     Nat.Prime (seq 0) ∧ Nat.Prime (seq 1) ∧
     Nat.Prime (seq 2) ∧ Nat.Prime (seq 3) :=
   ⟨seq_0_prime, seq_1_prime, seq_2_prime, seq_3_prime⟩
 
 /-! 第 5 项（seq 4）不是素数——它是第一个合数。 -/
+-- 层级：W1 严格（与 seq_4_not_prime 等价的直接复述）。
 theorem seq_4_first_composite :
     ¬ Nat.Prime (seq 4) := seq_4_not_prime
 
@@ -285,11 +309,13 @@ def A5_prime_factors : Finset ℕ := {2, 3, 5}
 def PSL_prime_factors : Finset ℕ := {2, 3, 7}
 
 /-- 三个群的素因子并集 = {2,3,5,7}。 -/
+-- 层级：W1 严格（纯 Finset 计算）。
 theorem union_of_prime_factors_eq_base :
     A4_prime_factors ∪ A5_prime_factors ∪ PSL_prime_factors = ({2, 3, 5, 7} : Finset ℕ) := by
   simp [A4_prime_factors, A5_prime_factors, PSL_prime_factors]
 
 /-- 前四项的集合 = 三个群素因子的并集。 -/
+-- 层级：W1 严格（由前两条定理直接推出）。
 theorem first_four_eq_union_of_group_factors :
     {seq 0, seq 1, seq 2, seq 3} =
     A4_prime_factors ∪ A5_prime_factors ∪ PSL_prime_factors := by
@@ -298,6 +324,7 @@ theorem first_four_eq_union_of_group_factors :
 
 /-! §10.3 截断到 3 不够覆盖 PSL -/
 
+/-- **定理**：截断到前 3 项不能覆盖 PSL 的素因子 {2,3,7}（W1 严格）。 -/
 theorem trunc3_misses_PSL :
     ¬ (PSL_prime_factors ⊆ {seq 0, seq 1, seq 2}) := by
   rw [PSL_prime_factors]
@@ -323,9 +350,11 @@ theorem trunc3_misses_PSL :
    ============================================================================ -/
 
 /-- seq 68 = 137（α⁻¹ 的整数部分也在序列里）。 -/
+-- 层级：W3 层诠释（另含 W1 部分）：137 被叙述为 α⁻¹ 的整数部分。
 theorem seq_68_eq_137 : seq 68 = 137 := by decide
 
 /-- 137 是素数。 -/
+-- 层级：W1 严格（纯素性计算）。
 theorem nat_prime_137 : Nat.Prime 137 := by decide
 
 /-! ============================================================================
@@ -359,6 +388,7 @@ def MUST_HAVE : Finset ℕ :=
     A4_prime_factors ∪ A5_prime_factors ∪ PSL_prime_factors
 
 /-- MUST_HAVE = {2, 3, 5, 7}。 -/
+-- 层级：W1 严格（定义展开，纯 Finset 计算）。
 theorem MUST_HAVE_eq_base :
     MUST_HAVE = ({2, 3, 5, 7} : Finset ℕ) :=
   union_of_prime_factors_eq_base
@@ -366,6 +396,7 @@ theorem MUST_HAVE_eq_base :
 /-! §12.2 排除不能覆盖 MUST_HAVE 的候选基底 -/
 
 /-- {2, 3} 不能覆盖 MUST_HAVE（缺 5 和 7）。 -/
+-- 层级：W1 严格（纯 Finset 反证计算）。
 theorem base_23_excluded :
     ¬ (MUST_HAVE ⊆ ({2, 3} : Finset ℕ)) := by
   rw [MUST_HAVE_eq_base]
@@ -373,6 +404,7 @@ theorem base_23_excluded :
   have h5 : 5 ∈ ({2, 3} : Finset ℕ) := h (by decide)
   simp at h5
 
+/-- **定理**：{2,3,5} 不能覆盖 MUST_HAVE（缺 7）（W1 严格）。 -/
 theorem base_235_excluded :
     ¬ (MUST_HAVE ⊆ ({2, 3, 5} : Finset ℕ)) := by
   rw [MUST_HAVE_eq_base]
@@ -380,6 +412,7 @@ theorem base_235_excluded :
   have h7 : 7 ∈ ({2, 3, 5} : Finset ℕ) := h (by decide)
   simp at h7
 
+/-- **定理**：{2,3,7} 不能覆盖 MUST_HAVE（缺 5）（W1 严格）。 -/
 theorem base_237_excluded :
     ¬ (MUST_HAVE ⊆ ({2, 3, 7} : Finset ℕ)) := by
   rw [MUST_HAVE_eq_base]
@@ -387,6 +420,7 @@ theorem base_237_excluded :
   have h5 : 5 ∈ ({2, 3, 7} : Finset ℕ) := h (by decide)
   simp at h5
 
+/-- **定理**：{2} 不能覆盖 MUST_HAVE（缺 3、5、7）（W1 严格）。 -/
 theorem base_2_excluded :
     ¬ (MUST_HAVE ⊆ ({2} : Finset ℕ)) := by
   rw [MUST_HAVE_eq_base]
@@ -396,6 +430,7 @@ theorem base_2_excluded :
 
 /-! §12.3 {2,3,5,7} 刚好覆盖 -/
 
+/-- **定理**：{2,3,5,7} 恰好覆盖 MUST_HAVE（W1 严格）。 -/
 theorem base_2357_covers :
     MUST_HAVE ⊆ ({2, 3, 5, 7} : Finset ℕ) := by
   rw [MUST_HAVE_eq_base]
@@ -403,11 +438,13 @@ theorem base_2357_covers :
 /-! §12.4 冗余排除 -/
 
 /-- 11 不在 MUST_HAVE 里，所以加入 11 是冗余的。 -/
+-- 层级：W1 严格（纯 Finset 计算）。
 theorem eleven_not_in_MUST_HAVE :
     11 ∉ MUST_HAVE := by
   rw [MUST_HAVE_eq_base]; decide
 
 /-- {2,3,5,7,11} 比 MUST_HAVE 多了 11（冗余）。 -/
+-- 层级：W1 严格（纯 Finset 计算）。
 theorem base_235711_has_redundancy :
     ({2, 3, 5, 7} : Finset ℕ) ⊆ ({2, 3, 5, 7, 11} : Finset ℕ) ∧
     11 ∈ ({2, 3, 5, 7, 11} : Finset ℕ) ∧
@@ -426,6 +463,7 @@ theorem base_235711_has_redundancy :
     
     这就是 Cantor 的外延公理——两个集合互相包含则相等。 -/
 
+/-- **定理**：若 B ⊇ MUST_HAVE 且 B ⊆ MUST_HAVE，则 B = MUST_HAVE（W2 条件性定理）。 -/
 theorem base_uniqueness_by_exclusion (B : Finset ℕ)
     (h1 : MUST_HAVE ⊆ B)       -- B 覆盖所有必须的素因子
     (h2 : B ⊆ MUST_HAVE) :     -- B 没有冗余
@@ -433,6 +471,7 @@ theorem base_uniqueness_by_exclusion (B : Finset ℕ)
   exact Finset.Subset.antisymm h2 h1
 
 /-- 把 MUST_HAVE 代入，得到：满足约束且无冗余的基底 = {2,3,5,7}。 -/
+-- 层级：W2 条件性定理（依赖 h1 : MUST_HAVE ⊆ B 与 h2 : B ⊆ MUST_HAVE；另含 W1 部分）。
 theorem unique_base_is_2357 (B : Finset ℕ)
     (h1 : MUST_HAVE ⊆ B)
     (h2 : B ⊆ MUST_HAVE) :
@@ -452,6 +491,7 @@ theorem unique_base_is_2357 (B : Finset ℕ)
    ============================================================================ -/
 
 /-- 去掉 2：A₄ 的素因子里没了 2。 -/
+-- 层级：W1 严格（纯 Finset 反证计算）。
 theorem removing_2_breaks_A4 :
     ¬ (A4_prime_factors ⊆ (MUST_HAVE.erase 2)) := by
   rw [MUST_HAVE_eq_base]
@@ -461,6 +501,7 @@ theorem removing_2_breaks_A4 :
   simp at h2
 
 /-- 去掉 3：所有三个群都缺了 3。 -/
+-- 层级：W1 严格（纯 Finset 反证计算）。
 theorem removing_3_breaks_all :
     ¬ (A4_prime_factors ∪ A5_prime_factors ∪ PSL_prime_factors ⊆ (MUST_HAVE.erase 3)) := by
   rw [MUST_HAVE_eq_base]
@@ -476,6 +517,7 @@ theorem removing_3_breaks_all :
   simp at h4
 
 /-- 去掉 5：A₅ 覆盖不了。 -/
+-- 层级：W1 严格（纯 Finset 反证计算）。
 theorem removing_5_breaks_A5 :
     ¬ (A5_prime_factors ⊆ (MUST_HAVE.erase 5)) := by
   rw [MUST_HAVE_eq_base]
@@ -485,6 +527,7 @@ theorem removing_5_breaks_A5 :
   simp at h5
 
 /-- 去掉 7：PSL 覆盖不了。 -/
+-- 层级：W1 严格（纯 Finset 反证计算）。
 theorem removing_7_breaks_PSL :
     ¬ (PSL_prime_factors ⊆ (MUST_HAVE.erase 7)) := by
   rw [MUST_HAVE_eq_base]
