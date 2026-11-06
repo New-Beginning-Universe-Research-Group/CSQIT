@@ -110,7 +110,7 @@ theorem sin_at_alpha_level :
   rw [alpha_level_angle]
   rw [Real.sin_pi_div_two]
 
-/-- **α⁻¹ 层级的 Weaver 校准向量的径向分量 = 1**（W1 严格）。
+/-- **α⁻¹ 层级的 Weaver 校准向量的径向分量 = 1**（W3 层诠释；另含 W1 代数部分）。
     
     这意味着在这个层级上，Weaver 方向性调制对"裸能标"的影响消失。
     这是 α⁻¹ 的 MinimalCost 裸值能够匹配观测值的关键定理。 -/
@@ -121,7 +121,7 @@ theorem weaver_radial_at_alpha_level :
   rw [cos_at_alpha_level]
   <;> ring
 
-/-- **α⁻¹ 层级的 CP 破坏相位 = Weaver 调制幅度**（W1 严格）。
+/-- **α⁻¹ 层级的 CP 破坏相位 = Weaver 调制幅度**（W3 层诠释；另含 W1 代数部分）。
     
     在 cos θ = 0 的层级上，sin θ = 1 → CP 相位 = Δ·1 = Δ = 0.000139。
     这是 Weaver 网络在这个层级上留下的切向"痕迹"。 -/
@@ -143,7 +143,7 @@ theorem cp_phase_at_alpha_level :
      observed_alpha = bare_alpha × 1 = bare_alpha
    ============================================================================ -/
 
-/-- **α⁻¹ 层级的观测能标 = 裸能标**（W1 严格定理）。
+/-- **α⁻¹ 层级的观测能标 = 裸能标**（W3 层诠释；另含 W1 代数部分）。
     
     由 weaver_radial_at_alpha_level 直接推出。
     这是"α⁻¹ 的 MinimalCost 裸值就是观测值"的形式化陈述。 -/
