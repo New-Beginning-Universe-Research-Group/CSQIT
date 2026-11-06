@@ -62,6 +62,7 @@ class MinimalCompilerAxiom (M C : Type*) where
     
     这个定理的存在本身就是对"assoc 是否必需"的否定回答：
     我们在一个**没有 assoc** 的公理类里证明了完全相同的结论。 -/
+-- 层级：W1 严格（MinimalCompilerAxiom 下的纯 List.Nodup/append 结构引理；类型类实例属既有定义，不计 W2）
 theorem minimal_core_collapse {M C : Type*} [CA : MinimalCompilerAxiom M C]
     (α : C) : CA.input α = [] := by
   have h1 : (CA.input (CA.compose α α)).Nodup := CA.input_nodup (CA.compose α α)
