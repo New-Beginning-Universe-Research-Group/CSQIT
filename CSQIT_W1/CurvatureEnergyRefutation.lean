@@ -36,11 +36,13 @@ open CSQIT.V12.AlgebraicTimeCircle
 noncomputable def ce (n : ℕ) (hn : 0 < n) : ℝ := curvature_energy n hn
 
 /-- n = 8 处的值：峰值 C = weavingStiffnessBase · inverseAlpha。 -/
+-- 层级：W1 严格（由 curvature_energy 定义在 n = 8 处展开计算）。
 theorem ce_eight : ce 8 (by norm_num) = weavingStiffnessBase * inverseAlpha := by
   unfold ce curvature_energy
   norm_num
 
 /-- n = 1 处的值：C · 8^(¼·log₂(1/8))。 -/
+-- 层级：W1 严格（由 curvature_energy 定义在 n = 1 处展开计算）。
 theorem ce_one :
     ce 1 (by norm_num) =
       weavingStiffnessBase * inverseAlpha *
@@ -49,6 +51,7 @@ theorem ce_one :
   norm_num
 
 /-- 关键数值事实：8^(¼·log₂(1/8)) = 8^(-3/4) < 1。 -/
+-- 层级：W1 严格（纯实数 rpow 与 log 的数值不等式）。
 theorem rpow_eighth_lt_one :
     ((8 : ℝ) ^ ((1 : ℝ) / 4 * log2 ((1 : ℝ) / 8))) < 1 := by
   -- log₂(1/8) = -3 < 0
@@ -68,6 +71,7 @@ theorem rpow_eighth_lt_one :
 
 /-- **主证否定理**：curvature_energy 不是全定义域严格递减。
     反例：a = 1 < b = 8，但 ce 1 < ce 8（故 ce 8 < ce 1 为假）。 -/
+-- 层级：W1 严格（对全称命题的反例证否，无待证前提）。
 theorem curvature_energy_not_strict_decreasing :
     ¬ (∀ (a b : ℕ) (ha : 0 < a) (hb : 0 < b), a < b → ce b hb < ce a ha) := by
   intro h
@@ -80,6 +84,7 @@ theorem curvature_energy_not_strict_decreasing :
 
 /-- 反例的具体数值形式（不依赖函数别名）：
     ∃ a b, 0 < a ∧ 0 < b ∧ a < b ∧ curvature_energy a < curvature_energy b。 -/
+-- 层级：W1 严格（显式给出 a = 1、b = 8 的反例计算）。
 theorem curvature_energy_counterexample :
     ∃ (a b : ℕ) (ha : 0 < a) (hb : 0 < b), a < b ∧
       curvature_energy a ha < curvature_energy b hb :=
