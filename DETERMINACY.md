@@ -211,3 +211,42 @@ A5（测度刚性）、A2（RG 流）、A1（全息涌现）仍为 **C 档（只
 
 构建验收：`LAKE_JOBS=1 lake build` 全量成功，**2345 jobs**；单进程、无并发。
 
+## 第十五轮（2026-11-07）：作用量的规范自由度与有序 operad 不可嵌入
+
+承接 `BOUNDARIES.md` §14（G18–G19；该轮只记入 BOUNDARIES，未重复记入本表）。
+本轮新增两个独立模块 `GaugeAndEndo.lean`（G20–G21）与
+`OperadImpossibility.lean`（G22–G23），零新增 axiom、零 sorry，
+不修改 `CSQIT_W1` / `CSQIT_Enhanced` 与既有四个 V1Bridge 文件。
+
+| 命题 | 档位 | Lean 证据 | 说明 |
+|---|---|---|---|
+| 无理相位振幅族单射 | **已证（Forced）** | `circleAmplitude_injective_of_irrational` | 任意无理 `s`，`n ↦ exp(i(n+1)πs)` 单射；把 √2 特例一般化 |
+| 同一 compose 存在第二个 AxiomC | **已证（Forced，存在性）** | `altAxiomC` | 相位角取 `2√2`，与 `witnessAxiomC` 共用 `(ℕ, a+b+1)` |
+| 两个振幅在 0 处不同 | **已证（Forced，否定）** | `altAmplitude_zero_eq_sq` / `altAmplitude_zero_ne_witness` | `alt(0)=z²≠z`（`z≠0,1`） |
+| 作用量不由 compose 决定 | **已证（Forced，否定）** | `actionPhase_not_determined_by_compose` | 同一 AxiomA 上两个 AxiomC 给出不同 S(0) |
+| 见证模型自同态全分类 | **已证（Forced）** | `witnessEndo_classification` | `φ(n)=φ(0)+n(φ(0)+1)` |
+| 自同态保振幅 ⇔ φ=id | **已证（Forced）** | `witnessEndo_amplitude_iff` | 只看 `n=0` + 振幅单射 |
+| 非平凡保序流存在但不满射 | **已证（Forced，否定）** | `doubleEndo_strictMono` / `doubleEndo_not_surjective` | `n↦2n+1`：严格递增、单射、0 不在像中 |
+| 非平凡流必改振幅 | **已证（Forced，否定）** | `doubleEndo_not_amplitude_preserving` | 与 G12 合起来封死「保 S 的流」 |
+| 结合律消灭括号结构 | **已证（Forced，否定）** | `treeEval_eq_power_leafCount` / `treeEval_not_injective` | 树值只依赖叶子数 |
+| 有序 operad 不能忠实嵌入 | **已证（Forced，否定）** | `no_faithful_ordered_embedding_axiomA` | 任意 `AxiomA` 上无单射装配 |
+| 非平凡载体无自生成满射 | **已证（Forced，否定）** | `no_surjective_self_pi` | 对角化；G3 的 Bool 反例推广到所有非平凡 α |
+
+**决定性更新**：
+
+- **A5 的最小代数翻译被否定（A）**：S 不是 compose / 因果结构的函数；
+  同一 `compose` 上存在两个合法 `AxiomC` 给出不同 `actionPhase`。
+  这与 G10 不冲突：G10 的唯一性是「给定 amplitude 之后」。
+  A5 完整测度论语义仍 **C**。
+- **A2 的振幅层实现被彻底封死（A）**：非平凡 compose-自同态存在
+  （`n↦2n+1`），但全部改变振幅；保振幅映射必为恒等（G12）。
+  A2 完整尺度语义仍 **C**。
+- **A1 的有序 operad 通道被否定（A）**：不需要交换律，
+  `compose_assoc` 已足以使任意有序二叉树装配非单射（G22）。
+  A1 的 C*-代数语义仍 **C**。
+- **G3 的无限情形缺口关闭（A）**：一般 Cantor 否定覆盖所有非平凡载体；
+  A2 的原生 operad 语义（`Φ : O → End(O)`）仍 **C**。
+
+构建验收：`LAKE_JOBS=1 lake build` 全量成功，**2348 jobs**；单进程、无并发。
+`CSQIT_W1` / `CSQIT_Enhanced` 与既有 V1Bridge 文件零改动（`lakefile.lean` +2 roots）。
+

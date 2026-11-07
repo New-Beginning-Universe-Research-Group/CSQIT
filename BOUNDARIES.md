@@ -809,3 +809,128 @@ amplitude (power α d) = (amplitude α)^(d+1) = amplitude α = amplitude (power 
 - `178fd7b feat(v1bridge): add G18 power structure on causal layers`
 - `f2f9654 feat(v1bridge): add G19 amplitude not finite-order (PowerStructure)`
 
+## §15 第十五轮：作用量的规范自由度与有序 operad 的不可嵌入（2026-11-07）
+
+承接 §14（停在 G19：amplitude 不能是有限阶单位根）。§14 留下的问题是：
+G19 只给出「振幅值域不能有限」，但 V1 A5（测度刚性）若要成立，
+至少需要「作用量 S 由因果/组合结构决定」。本轮把这一最小代数翻译
+正面检验，并给出否定。新增独立模块：
+
+- `CSQIT_V1Bridge/GaugeAndEndo.lean`（G20–G21）
+- `CSQIT_V1Bridge/OperadImpossibility.lean`（G22–G23）
+
+零新增 axiom、零 sorry；`CSQIT_W1` / `CSQIT_Enhanced` 与既有 V1Bridge
+文件零改动（`lakefile.lean` 仅追加 2 个 root）。
+
+### §15.1 G20：同一 compose 上的两个 AxiomC（A 档，否定）
+
+先证一条一般引理：对任意无理 `s`，`n ↦ exp(i·(n+1)·π·s)` 是单射
+（`circleAmplitude_injective_of_irrational`）。这把 `LayerWitness` 里
+只对 `s = √2` 成立的证明一般化。
+
+继而取 `s = 2√2`，得到第二个 `AxiomC` 结构 `altAxiomC`，与
+`witnessAxiomC` **共用同一个 `AxiomA`（`compose a b = a+b+1`）**，
+但振幅不同。关键链条：
+
+1. `altAmplitude 0 = witnessAmplitude 0 * witnessAmplitude 0`
+   （`altAmplitude_zero_eq_sq`，相位角翻倍）；
+2. 由 `witnessAmplitude 0 ≠ 0` 且 `≠ 1`，得
+   `altAmplitude 0 ≠ witnessAmplitude 0`（`altAmplitude_zero_ne_witness`）；
+3. 振幅差异经 `actionPhase_reconstructs_amplitude` 提升为作用量差异
+   （`actionPhase_ne_of_amplitude_ne`）；
+4. 因此存在同一 `compose`、不同 `actionPhase` 的两个 `AxiomC`
+   （`actionPhase_not_determined_by_compose`）。
+
+**判定**：A 档（否定式）。结论：**S 不是 compose / 因果结构的函数**；
+V1 A5 的「S 由同构类决定」不能在 v23 的唯一可用通道上作为定理成立。
+
+**边界**：这**不**否定 G10。G10 说的是「给定 amplitude，S 唯一且 c = 0」；
+G20 说的是「amplitude 本身不被 compose 决定」。二者合起来是完整图景：
+唯一性只相对于一个已选定的振幅（一个规范切片）。A5 的完整测度论语义
+仍是 **C**，不能写成「A5 已证否」。
+
+### §15.2 G21：见证模型的自同态分类（A 档）
+
+对 `(ℕ, a+b+1)` 的任意自同态 φ（`φ(a+b+1) = φ(a)+φ(b)+1`），
+证明 `φ(n) = φ(0) + n·(φ(0)+1)`（`witnessEndo_classification`）。
+由此：
+
+| 命题 | 定理 | 档位 |
+|---|---|---|
+| 自同态完全分类 | `witnessEndo_classification` | **A** |
+| 保振幅 ⇔ φ(0)=0 ⇔ φ=id | `witnessEndo_amplitude_iff` | **A** |
+| `n↦2n+1` 严格递增、单射 | `doubleEndo_strictMono` / `doubleEndo_injective` | **A** |
+| `n↦2n+1` 不满射（0 不在像中） | `doubleEndo_not_surjective` | **A（否定）** |
+| `n↦2n+1` 不保振幅 | `doubleEndo_not_amplitude_preserving` | **A（否定）** |
+| 非平凡自同态存在但必改振幅 | `witnessEndo_nontrivial_exists` | **A** |
+
+结构含义：若把「RG 粗粒化」翻译为 compose-自同态，则 v23 允许
+非平凡、保序、单射、不满射的流（`n ↦ 2n+1`），但它必然改变振幅；
+再结合 G12（任意保振幅自映射必为恒等），得到「保 S 的非平凡流不存在」。
+这仍不是「A2 已证否」：V1 A2 的完整尺度/粗粒化语义保持 **C**。
+
+### §15.3 G22：有序二叉树的结合塌缩（A 档，否定）
+
+V1 A1 的 operad 不只有二元复合，还有**有序多输入**与括号树。本轮
+定义有序二叉树 `OrderedTree` 与按左右顺序的装配 `treeEval`，证明：
+
+- `treeEval_eq_power_leafCount`：只要 `compose` 结合，任意树的值
+  只依赖叶子数 `leafCount`，**与树形无关**；
+- `treeEval_not_injective`：取同叶子数的两棵不同树，值相同；
+- `no_faithful_ordered_embedding`：不存在满足
+  `F (node l r) = compose (F l) (F r)` 的**单射** `F`；
+- `no_faithful_ordered_embedding_axiomA`：直接实例化 `AxiomA.compose_assoc`。
+
+**判定**：A 档（否定）。这比 G14 更硬：G14 只说明二元复合交换；
+G22 说明**即使放弃交换律，结合律本身**已足以消灭括号结构。
+因此 A1 的有序 operad 不能经 `compose` 忠实表示——这是接口否定（A），
+A1 的 C*-代数/全息语义整体仍 **C**。
+
+### §15.4 G23：自生成满射的一般 Cantor 否定（A 档，否定）
+
+证明：任意**非平凡**类型 α 上不存在满射 `Φ : α → (α → α)`
+（`no_surjective_self_pi`，对角化）。这把 G3 的 `Bool` 有限反例
+推广到所有非平凡载体，关闭 22 号 §5.3 登记为「未机检」的无限情形。
+
+**边界**：该定理针对 A2 的**一元翻译**（`End(O)` 读作 `O → O` 全体）。
+V1 A2 的原生 operad 语义（`Φ : O → End(O)` 满于 operad 自同态）
+仍为 **C**；不能把本条写成「A2 已证否」。`Unit` 是唯一例外
+（函数空间单点），故 `Nontrivial` 不可去。
+
+### §15.5 四档汇总（本轮）
+
+| 目标 | 定理 | 档位 | 结论 |
+|---|---|---|---|
+| G20 相位族单射一般化 | `circleAmplitude_injective_of_irrational` | **A** | 任意无理 s 给出单射振幅族 |
+| G20 备选 AxiomC | `altAxiomC` | **A（存在性）** | 与见证模型同一 compose、不同振幅 |
+| G20 振幅差异 | `altAmplitude_zero_ne_witness` | **A（否定）** | 备选振幅 ≠ 见证振幅 |
+| G20 作用量差异 | `actionPhase_not_determined_by_compose` | **A（否定）** | S 不由 compose/因果结构决定 |
+| G21 自同态分类 | `witnessEndo_classification` | **A** | φ(n)=φ(0)+n(φ(0)+1) |
+| G21 保振幅判据 | `witnessEndo_amplitude_iff` | **A** | 保振幅 ⇔ φ=id |
+| G21 非平凡流实例 | `witnessEndo_nontrivial_exists` | **A（否定）** | 保序非满射流存在但必改 S |
+| G22 树值只依赖叶子数 | `treeEval_eq_power_leafCount` | **A** | 结合律消灭括号信息 |
+| G22 不存在忠实装配 | `no_faithful_ordered_embedding_axiomA` | **A（否定）** | 有序 operad 不能嵌入 v23 |
+| G23 无自生成满射 | `no_surjective_self_pi` | **A（否定）** | 任意非平凡 α 上不可能 |
+
+### §15.6 仍未解决（本轮不降格）
+
+| 项 | 档位 | 本轮变化 |
+|---|---|---|
+| V1 A5 测度刚性 | **C** | 其**最小代数翻译被 G20 否定（A）**：S 不被 compose 决定。完整路径积分/测度论语义仍 C。 |
+| V1 A2 RG 流 | **C** | G21 把「保 S 的流」封死（A）；完整尺度语义仍 C。 |
+| V1 A1 全息涌现 | **C** | G22 否定其有序 operad 的 compose 通道（A）；C*-代数语义仍 C。 |
+| operad 多输入复合 | **部分收口** | 有序二叉树通道已证不可能（G22，A）；带颜色/多类型的完整 operad 仍为 B（需新增 operad 类型定义后才可陈述）。 |
+
+### §15.7 构建验收
+
+- 单模块：`lake build CSQIT_V1Bridge.GaugeAndEndo` 成功（274s）；
+  `lake build CSQIT_V1Bridge.OperadImpossibility` 成功（251s）。
+- 全量：`LAKE_JOBS=1 lake build`（单进程）成功，**2348 jobs**。
+- 零新增 axiom、零 sorry；`CSQIT_W1` / `CSQIT_Enhanced` 内容零改动；
+  既有 V1Bridge 文件零改动（`lakefile.lean` 追加 2 行 roots）。
+
+### §15.8 Commit 日志
+
+- `5f61f8a feat(V1Bridge): G20-G21 作用量规范自由度与见证模型自同态分类`
+- `e9c938a feat(V1Bridge): G22-G23 有序 operad 不可嵌入与自生成满射的 Cantor 否定`
+

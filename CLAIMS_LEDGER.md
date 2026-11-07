@@ -264,3 +264,33 @@
 - N4 不构成「全息原理已证否」；只是否定 v23 唯一 `input` 通道上的实现。A1 整体仍 **C**。
 - N6 不构成「因果性不存在」；只说明线性全局时间不被 v23 强制（**B**：需新增结构后可条件化）。
 - A5（测度刚性）本轮无进展，仍为 **C**。
+
+---
+
+## 9. 第十五轮增量（2026-11-07，G18–G23 的新增部分 G20–G23）
+
+> 本节为增量附录，不改变 §0–§8 的 474 条基线；新增定理位于独立模块
+> `CSQIT_V1Bridge/GaugeAndEndo.lean`、`OperadImpossibility.lean`，
+> 零新增 axiom、零 sorry，`CSQIT_W1` / `CSQIT_Enhanced` 零改动。
+
+| # | 主张 | 档位 | 证据 |
+|---|---|---|---|
+| N7 | 同一 `compose` 上存在两个合法 `AxiomC`，其振幅与作用量不同；S 不是 compose/因果结构的函数 | **A（否定）** | `GaugeAndEndo.lean` `altAxiomC`、`altAmplitude_zero_ne_witness`、`actionPhase_not_determined_by_compose` |
+| N8 | 见证模型自同态全分类为 `φ(n)=φ(0)+n(φ(0)+1)`；保振幅 ⇔ φ=id；`n↦2n+1` 是单射、严格递增、不满射且必改振幅 | **A** | 同文件 `witnessEndo_classification`、`witnessEndo_amplitude_iff`、`witnessEndo_nontrivial_exists` |
+| N9 | 结合律使任意有序二叉树装配只依赖叶子数，故有序 operad 不能经 `compose` 忠实嵌入 | **A（否定）** | `OperadImpossibility.lean` `treeEval_eq_power_leafCount`、`no_faithful_ordered_embedding_axiomA` |
+| N10 | 任意非平凡 α 上不存在满射 `α → (α → α)`；G3 的 Bool 反例推广到无限载体 | **A（否定）** | 同文件 `no_surjective_self_pi` |
+
+**边界注记**（防止过度主张）：
+
+- N7 不构成「A5 已证否」；它否定的是 A5 的**最小代数翻译**
+  （「S 由因果结构决定」）。A5 完整测度论语义仍 **C**。
+  它与 G10 相容：G10 的唯一性是「给定 amplitude 之后」。
+- N8 不构成「A2 已证否」；它只封死「保 S 的非平凡 compose-自同态」，
+  A2 的完整尺度/粗粒化语义仍 **C**。
+- N9 不构成「A1 已证否」；它否定的是有序 operad 的 compose 通道，
+  A1 的 C*-代数/全息语义仍 **C**。带颜色/多类型的完整 operad 仍为 **B**
+  （需新增 operad 类型定义后才可陈述）。
+- N10 只覆盖 A2 的**一元翻译**（`End(O)` 读作 `O → O` 全体）；
+  V1 A2 原生 operad 语义仍 **C**。
+
+构建验收：`LAKE_JOBS=1 lake build` 全量成功，**2348 jobs**；单进程、无并发。
