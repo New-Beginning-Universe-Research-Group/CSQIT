@@ -87,5 +87,6 @@ lean_lib CSQIT_V1Bridge where
     `CSQIT_V1Bridge.ColoredOperadNoGo,
     `CSQIT_V1Bridge.GeneralModelClassification,
     `CSQIT_V1Bridge.OrderRigidity,
-    `CSQIT_V1Bridge.FiniteSeparation
+    `CSQIT_V1Bridge.FiniteSeparation,
+    `CSQIT_V1Bridge.OrderUniqueness
   ]
