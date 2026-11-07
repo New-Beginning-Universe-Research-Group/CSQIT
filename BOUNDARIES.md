@@ -483,3 +483,85 @@ A5 测度刚性）与 v23 结构做逐行对照，挑出可形式化目标 G1–
 - 新增模块 `CSQIT_V1Bridge.CausalAmplitudeLayer` 编译耗时 276s。
 - 零新增 axiom、零 sorry；未修改 CSQIT_W1 / CSQIT_Enhanced 现有文件。
 
+## §11 第十二轮：因果-振幅层的收口与非空洞性（2026-11-07）
+
+承接 `D:\CSQIT历史脉络\23_路径结论.md` §3 与 §7 的剩余缺口。上一轮把
+因果层精确刻画为 `Nonempty layer ↔ 无右作用元`（G6），并证明有限载体
+不可能承载该层（G7），但留下两个问题：
+
+1. G7 只给必要性。若「无限 + 无右作用元 + 振幅单射」本身不相容，
+   则条件层就是空条件，G6 的等价会退化为空洞真理。
+2. 22 号 §7 把 G4 登记为「生成元覆盖下唯一（相差常数 c）」，
+   但生成元假设并非必要。
+
+本轮新增 `CSQIT_V1Bridge/LayerWitness.lean`（独立模块，不动既有文件），
+完成以下四条。
+
+### §11.1 G8：非空洞见证（A 档，存在性）
+
+在具体模型上同时验证 AxiomA、AxiomC 与层存在性：
+
+- 载体 `C = ℕ`，`compose a b = a + b + 1`。
+- 振幅 `amplitude n = exp(i(n+1)·π√2)`（`Circle.exp`，单位模、乘法性）。
+- 无右作用元：`a + b + 1 ≠ a`。
+- 振幅单射：`Circle.exp_eq_exp` 给出 `(a-b)·π√2 = m·2π`；约去 π
+  得 `(a-b)·√2 = 2m`；若 `m ≠ 0` 则 `√2` 为有理数，与
+  `irrational_sqrt_two` 矛盾；故 `m = 0`、`a = b`。
+
+由此 `Nonempty (V1CausalAmplitudeLayer (M := ℕ) (C := ℕ))`
+（`witness_layer_nonempty`）。**G7 的必要性条件因而非空**：层不要求
+退化振幅，也不依赖外加的因果序；「必须无限」是实质限制，而不是
+矛盾条件的伪装。同时 `witness_amplitude_zero_ne_one` 确认振幅非平凡。
+
+### §11.2 G9：可达序的最小性（A 档）
+
+`reachable_subset_of_compatible`：对任意 `CompilerAxiom` 模型与任意
+相容严格偏序 `r`，若 `β = α∘γ ∧ β ≠ α`，则 `r α β`。即 G1 条件构造
+的可达序是所有相容严格偏序中**最小**的一个。这条不需要「无右作用元」
+假设，把 G1′ 从「给出一个序」升级为「给出典范最小序」；
+层版本为 `layer_reachable_subset`。
+
+### §11.3 G10：G4 唯一性缺口关闭（A 档，强于原计划）
+
+`actionPhase_unique`：任意 `S : C → Real.Angle`，只要它重构出与
+`actionPhase` 相同的振幅，就逐点等于 `actionPhase`。证明只用
+`Real.Angle.toCircle` 单射，**不需要 S 的加法性，也不需要生成元覆盖**。
+因此 22 号 §7 的「相差常数 c」实际是 `c = 0`：一旦要求重构同一个
+amplitude，唯一性是无条件的。
+
+### §11.4 G11：五字段下不动点唯一性同样不成立（A 档，否定）
+
+`no_uniform_fixed_point_unique_five`：`CompilerAxiom` 不保证自指不动点
+唯一。反例仍是左投影模型（`compose a b = a`），每个 α 都是不动点。
+这与 G2 的「均匀存在性不可导」互补：V1「存在且唯一」的两半各有独立
+来源——唯一性来自 `AxiomC.amplitude_injective`（见
+`weave_fixed_point_unique`），存在性需要收缩/完备结构。五字段单独
+不提供任何一半。
+
+### §11.5 四档汇总
+
+| 目标 | 定理 | 档位 | 结论 |
+|---|---|---|---|
+| G8 层非空洞 | `witness_layer_nonempty` + `witness_no_right_id` | **A** | 存在具体无限模型承载层，振幅非平凡且单射 |
+| G8 振幅非平凡 | `witness_amplitude_zero_ne_one` | **A** | `amplitude 0 = exp(iπ√2) ≠ 1` |
+| G9 可达序最小性 | `reachable_subset_of_compatible` / `layer_reachable_subset` | **A** | 任何相容序都包含可达关系 |
+| G10 作用量唯一 | `actionPhase_unique` | **A** | 重构同振幅 ⇒ S 唯一，`c = 0` |
+| G11 五字段唯一性 | `no_uniform_fixed_point_unique_five` | **A（否定）** | 左投影模型每点不动，唯一性不成立 |
+
+### §11.6 仍未解决（不降格为「待形式化」）
+
+| 项 | 档位 | 说明 |
+|---|---|---|
+| V1 A5 测度刚性 | **C（只能作诠释假设）** | 需要路径积分/测度论层；v23 只有 `actionPhase` 与 `amplitude`，没有可赋测度的因果集范畴，无法表述「同构因果集上测度相同」。任何当前形式化都只是把结论重述为假设。 |
+| V1 A2 RG 流 | **C（只能作诠释假设）** | v23 无尺度参数与重整化算子；`SequenceStructure` 的层级不是 RG 半群。只能保留为跨框架诠释。 |
+| V1 A1 全息涌现 | **C（只能作诠释假设）** | operad 的「边界决定体」在 v23 中没有对应的代数结构；`AxiomA.input=[]` 使边界信息为空，不能承载全息原理。 |
+| operad 因果性与 v23 闭包的真正接口 | **未解决** | 需要先在 v23 内定义可组合的「过程范畴」；当前 `compose` 是单层二元运算，不能表达 operad 的多输入复合。 |
+
+### §11.7 构建验收
+
+- 单模块：`lake build CSQIT_V1Bridge.LayerWitness` 成功（265s）。
+- 全量：`lake build` 成功，**2342 jobs**（单进程、无并发构建命令）。
+- 新增模块含 8 条 theorem、2 个 def、2 个 instance，零 `sorry`、零 `axiom`；
+  `CSQIT_W1` / `CSQIT_Enhanced` 与既有 V1Bridge 文件零改动
+  （仅 `lakefile.lean` 加一行 root）。
+

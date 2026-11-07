@@ -152,3 +152,24 @@ basis=[12,60,168]、divisor=2 的实例。
 二者组合的独立层在该模型类上可构造且满足因果-相位相容，
 但不可对所有模型均匀构造（幂等元模型为障碍）。整体档位：**B（依赖声明假设）**。
 
+## 第十二轮：层的非空洞性与三条收口（2026-11-07）
+
+| 命题 | 档位 | Lean 证据 | 说明 |
+|---|---|---|---|
+| 层在具体无限模型上存在 | **已证（Forced，存在性）** | `witness_layer_nonempty` | `(ℕ, a+b+1, exp(i(n+1)·π√2))` 同时满足 AxiomA/AxiomC 且无右作用元 |
+| 见证模型振幅非平凡 | **已证（Forced）** | `witness_amplitude_zero_ne_one` | `amplitude 0 = exp(iπ√2) ≠ 1` |
+| 见证模型相位全非零 | **已证（Forced）** | `witness_phase_ne_zero` | 无右作用元的直接推论 |
+| 可达序是所有相容序的最小元 | **已证（Forced）** | `reachable_subset_of_compatible` | 任何相容严格偏序都包含 `β = α∘γ ∧ β ≠ α` |
+| 作用量唯一性 | **已证（Forced）** | `actionPhase_unique` | 重构同一 amplitude ⇒ `S = actionPhase`，`c = 0` |
+| 五字段下不动点唯一 | **已证（否定）** | `no_uniform_fixed_point_unique_five` | 左投影模型每点都是不动点，唯一性不成立 |
+
+**决定性更新**：
+
+- G7 的必要性条件**非空**：层不靠退化模型，也不靠外加序；「无限」限制是实质的。
+- G10 把 22 号 §7 的「生成元覆盖下唯一（相差 c）」收紧为**无条件唯一且 c = 0**。
+- G11 表明 `CompilerAxiom` 五字段既不保证不动点存在，也不保证唯一；
+  唯一性只能由 `AxiomC.amplitude_injective` 提供（`weave_fixed_point_unique`）。
+
+A5（测度刚性）、A2（RG 流）、A1（全息涌现）仍为 **C 档（只能作诠释假设）**，
+理由见 `BOUNDARIES.md` §11.6；不写成「待形式化」。
+
