@@ -934,3 +934,106 @@ V1 A2 的原生 operad 语义（`Φ : O → End(O)` 满于 operad 自同态）
 - `5f61f8a feat(V1Bridge): G20-G21 作用量规范自由度与见证模型自同态分类`
 - `e9c938a feat(V1Bridge): G22-G23 有序 operad 不可嵌入与自生成满射的 Cantor 否定`
 
+---
+
+## §16 第十六轮（2026-11-07）：G24 振幅层完全分类 + G25 颜色 operad 通道否定
+
+本轮从 §15.6 的两个未封口项出发：G20 只证明了「存在两个 AxiomC」，
+本升级为**全部枚举**；§15.6 登记的「带颜色 operad 仍为 B」补上定义并
+给出否定定理。模块：`CSQIT_V1Bridge.AxiomCClassification`、
+`CSQIT_V1Bridge.ColoredOperadNoGo`。
+
+### §16.1 G24：见证 compose 上 AxiomC 的完全分类（A 档）
+
+在 `compose a b = a+b+1` 的模型上（见证模型，v23 唯一非空通道）：
+
+- `amplitude_eq_pow_of_witness_compose`（G24a）：任何 AxiomC 必有
+  `amplitude n = amplitude 0 ^ (n+1)`。**一个点决定整个振幅层**。
+- `injective_pow_iff_not_root`（G24b）：`|c| = 1` 时 `n ↦ c^(n+1)` 单射
+  ⟺ `c` 非单位根。
+- `powAxiomC`（G24c，构造方向）：任何非单位根圆点 `c` 反向给出合法
+  AxiomC（声明为 `@[implicit_reducible]` def，不注册 instance）。
+- `axiomC_eq_iff_zero_eq`（G24d）：两个 AxiomC 相等 ⟺ 0 处振幅相等。
+  **振幅层数据无冗余：恰为一个圆上非单位根参数。**
+- `actionPhase_powAxiomC_smul`（G24e）：`S(n) = (n+1) • S(0)`——
+  作用量是生成元相位的整数倍，作用量层无独立自由度。
+- `witness_not_root`（G24f）：见证参数 `exp(iπ√2)` 非单位根，
+  witnessAxiomC 是分类空间的非退化成员。
+
+**判定**：全部 **A 档**（既有 AxiomA/AxiomC 定义上直接陈述并机检）。
+
+**信息增益**：
+1. G20 从「存在两个」升级为「全部枚举」：见证 compose 上的振幅层 =
+   `{c^(n+1) : c ∈ 圆, c 非单位根}`，与 `{c}` 一一对应；`altAxiomC`
+   （`c' = exp(2iπ√2) = c²`）只是其中一个成员。
+2. 回答用户重点问题 #2 的振幅层部分：**振幅层没有更多可挖的东西**——
+   它是单参数层，全部内容 = 单点相位的整数倍扫描。
+3. 结合 G21（自同态分类）与 G24：同一 compose 上「因果-振幅」组合的
+   全部自由度 = `(φ(0), c)` 两点数据，且两者独立（G20/G21）。
+
+**边界（不夸大）**：分类只在 `compose = a+b+1` 的模型上成立。
+一般模型（左投影、加法、非见证的 AxiomA）上 AxiomC 空间的分类
+**未做**，不声称。登记为未解决。
+
+### §16.2 G25：有色 operad 保单位表示不可嵌入（B 档：新增定义后可证）
+
+§15.6 登记「带颜色 operad 需新增 operad 类型定义后才可陈述」。本轮
+新增最小定义并给出否定：
+
+- `ColoredUnits`：有色 operad 的最小承重切片（颜色类型 + 每颜色操作
+  集合 + 每颜色单位操作）。否定只用到这三条字段，故对**完整**有色
+  operad（多输入、结合性、equivariance 全加上）自动成立——
+  条件越弱，否定越强。
+- `ColoredRepresentation` / `UnitalColoredRepresentation`：单载体表示
+  及其保单位条件（单位操作映为恒等函数，任何 operad 表示的必要条件）。
+- `colored_representation_not_injective`（G25a）：颜色 ≥ 2 时任何保单位
+  表示必不单射——不同颜色的单位操作被迫碰撞（恒等函数只有一个，
+  而单位操作随颜色而多）。
+- `trivialRep_not_injective`（G25b）：双颜色见证实例。
+- `colored_faithful_iff_subsingleton_color`（G25c）：接口陈述——
+  compose 通道至多承载单色 operad。
+
+**判定**：**B 档**（新增 `ColoredUnits` 定义后才可陈述；陈述后为 W1
+机检证明，零新增 axiom、零 sorry）。不是 C 档——它已是定理；不是
+A 档——定义是本轮新增。
+
+### §16.3 A1 operad 通道的三重封死（结构性总结）
+
+| operad 自由度 | 否定 | 机制 |
+|---|---|---|
+| 有序性（括号） | G22（A） | 结合律单独足以消灭树形信息 |
+| 颜色性（多类型） | G25（B） | 单载体上单位操作随颜色碰撞 |
+| 多输入复合 | G22（A） | 多输入经二元折叠退化为幂 |
+
+结论：V1 A1 的 operad 语义在 v23 的单 compose 通道上**没有忠实表示的
+可能空间**。这仍是接口否定，不是 A1 证否：A1 的 C*-代数/全息语义
+不受影响，仍为 **C**。
+
+**边界**：G25 不排除「每颜色一个独立载体」的多载体表示——那需要
+引入载体族类型层，超出 v23 的单 compose 通道，如实登记为未做（C 方向）。
+
+### §16.4 仍未解决（滚动更新）
+
+| 项 | 档位 | 本轮变化 |
+|---|---|---|
+| V1 A5 测度刚性 | **C** | 无变化（G20 的否定已收口其最小翻译；完整语义缺路径积分/测度论层） |
+| V1 A2 RG 流 | **C** | 无变化 |
+| V1 A1 全息涌现 | **C** | operad 通道三重封死（G22+G25）；C*-代数语义仍 C |
+| 一般模型上 AxiomC 分类 | **未做（新登记）** | G24 只覆盖 witness compose；其他 AxiomA 模型的振幅层分类未做 |
+| 多载体有色表示 | **未做（新登记）** | 需载体族类型层，超出当前框架 |
+| V1 A3（纠缠熵） | **C** | 无变化 |
+| V1 观察者层 | **C** | 无变化 |
+
+### §16.5 构建验收
+
+- 单模块：`lake build CSQIT_V1Bridge.AxiomCClassification` 成功（259s）；
+  `lake build CSQIT_V1Bridge.ColoredOperadNoGo` 成功（257s）。
+- 全量：`LAKE_JOBS=1 lake build`（单进程）成功，**2350 jobs**。
+- 零新增 axiom、零 sorry；`CSQIT_W1` / `CSQIT_Enhanced` 内容零改动；
+  既有 V1Bridge 文件零改动（`lakefile.lean` 追加 2 行 roots）。
+
+### §16.6 Commit 日志
+
+- `963f4d6 G24: witness-compose AxiomC full classification (amplitude n = c^(n+1), injective iff c non-root-of-unity, S(n) = (n+1)•S(0))`
+- `34f55ed G25: colored operad unital representation no-go (faithful only if single color; two-color witness) [B-tier, new definition]`
+

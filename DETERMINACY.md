@@ -250,3 +250,39 @@ A5（测度刚性）、A2（RG 流）、A1（全息涌现）仍为 **C 档（只
 构建验收：`LAKE_JOBS=1 lake build` 全量成功，**2348 jobs**；单进程、无并发。
 `CSQIT_W1` / `CSQIT_Enhanced` 与既有 V1Bridge 文件零改动（`lakefile.lean` +2 roots）。
 
+## 第十六轮（2026-11-07）：振幅层完全分类与颜色 operad 通道否定
+
+承接 `BOUNDARIES.md` §15.6 的两个未封口项。本轮新增两个独立模块
+`AxiomCClassification.lean`（G24）与 `ColoredOperadNoGo.lean`（G25），
+零新增 axiom、零 sorry，不修改 `CSQIT_W1` / `CSQIT_Enhanced` 与既有
+V1Bridge 文件。
+
+| 命题 | 档位 | Lean 证据 | 说明 |
+|---|---|---|---|
+| 振幅层一个点决定全部 | **A（已证 Forced）** | `amplitude_eq_pow_of_witness_compose` | 任何 AxiomC 在 witness compose 上 `amplitude n = c^(n+1)`，`c := amplitude 0` |
+| 幂振幅单射判据 | **A（已证 Forced）** | `injective_pow_iff_not_root` | `\|c\|=1` 时 `n ↦ c^(n+1)` 单射 ⟺ `c` 非单位根 |
+| 非单位根圆点反向构造 AxiomC | **A（已证 Forced）** | `powAxiomC` | `@[implicit_reducible]` def，不注册 instance |
+| AxiomC 相等判据 | **A（已证 Forced）** | `axiomC_eq_iff_zero_eq` | 相等 ⟺ 0 处振幅相等；数据无冗余 |
+| 作用量参数化 | **A（已证 Forced）** | `actionPhase_powAxiomC_smul` | `S(n) = (n+1) • S(0)`；作用量层无独立自由度 |
+| 见证参数非单位根 | **A（已证 Forced）** | `witness_not_root` | `exp(iπ√2)` 落在分类空间内 |
+| 有色保单位表示必不忠实 | **B（新增定义后已证）** | `colored_representation_not_injective` | 颜色 ≥ 2 时不同颜色的单位操作碰撞 |
+| 双颜色见证实例 | **B（新增定义后已证）** | `trivialRep_not_injective` | `Color = Bool` 的具体碰撞 |
+| compose 通道至多单色 | **B（接口陈述）** | `colored_faithful_iff_subsingleton_color` | 忠实 ⟺ 颜色坍缩为单点 |
+
+**决定性更新**：
+
+- **G20 升级为完全分类（A）**：见证 compose 上的振幅层 =
+  `{c^(n+1) : c ∈ 圆, c 非单位根}`，与单点参数 `c` 一一对应；
+  `altAxiomC` 只是 `c²` 成员。**振幅层无更多自由度可挖**——
+  它的全部内容 = 单点相位的整数倍扫描（G24a + G24e）。
+  结合 G21：同一 compose 上「因果-振幅」组合的全部自由度 =
+  `(φ(0), c)` 两点数据，且两者独立。
+- **A1 operad 通道三重封死**：有序性（G22，A）、颜色性（G25，B）、
+  多输入（G22 树值塌缩，A）。A1 的 C*-代数语义仍 **C**。
+- **新登记未解决**：一般模型上 AxiomC 分类（G24 只覆盖 witness
+  compose）；多载体有色表示（需载体族类型层）。
+
+构建验收：单模块构建成功（G24 259s，G25 257s）；`LAKE_JOBS=1 lake build`
+全量单进程成功。`CSQIT_W1` / `CSQIT_Enhanced` 与既有 V1Bridge 文件零改动
+（`lakefile.lean` +2 roots）。
+
