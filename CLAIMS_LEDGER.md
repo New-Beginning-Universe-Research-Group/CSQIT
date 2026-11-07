@@ -294,3 +294,30 @@
   V1 A2 原生 operad 语义仍 **C**。
 
 构建验收：`LAKE_JOBS=1 lake build` 全量成功，**2348 jobs**；单进程、无并发。
+
+---
+
+## 10. 第二十二轮增量（2026-11-08，G38–G40）
+
+> 本节为增量附录，不改变 §0–§9 的 474 条基线；新增定理位于独立模块
+> `CSQIT_V1Bridge/AmplitudeRigidity.lean`，零新增 axiom、零 sorry，
+> `CSQIT_W1` / `CSQIT_Enhanced` 与既有 V1Bridge 文件零改动。
+
+| # | 主张 | 档位 | 证据 |
+|---|---|---|---|
+| N11 | 组合相等 ⟺ 振幅标签乘积相等；组合被振幅完全决定（同振幅 ⇒ 同 `compose`、同 ρ） | **A（已证）** | `compose_eq_iff_amplitude_mul`、`compose_forced_by_amplitude`、`compose_eq_of_same_amplitude`、`oneStepReach_eq_of_same_amplitude` |
+| N12 | `x∘y = x ⟺ amp y = 1`；故因果层存在 ⟺ `1 ∉ range(amp)` | **A（已证）** | `compose_eq_left_iff_amplitude_eq_one`、`exists_compatible_order_iff_amplitude_ne_one` |
+| N13 | 同振幅 ⇒ 因果层存在性相同 | **A（已证）** | `compatible_order_exists_iff_of_same_amplitude` |
+| N14 | 无限载体上存在「振幅有、因果无」模型（加法模型）；存在「两者皆无」模型（左吸收） | **A（已证）** | `add_amplitude_without_causality`、`leftAbsorbing_no_amplitude_no_layer` |
+
+**边界注记**：
+
+- N11 只钉死 `compose`，不涉及 `input`/`output`；与 G20（同 compose、
+  不同 amplitude）不矛盾，二者合起来给出振幅→组合的单向依赖。
+- N12 仍是条件于 `AxiomC` 的模型内判据；五字段统一导出因果序仍被
+  G1 否定（`NeList` 无振幅却有因果层）。
+- N14 是 2×2 四格见证，不是完整分类。V1 A5（测度刚性）仍为 **C**。
+
+构建验收：单模块 242s、0 error；`LAKE_JOBS=1 lake build` 全量
+**2357 jobs**、0 error；`#print axioms` 仅 `[propext, Classical.choice,
+Quot.sound]`；零 sorryAx。

@@ -480,4 +480,46 @@ V1Bridge 文件。
 Quot.sound]`；零 sorryAx、零新增公理；既有文件零改动
 （`lakefile.lean` +1 root）。
 
+## 第二十二轮（2026-11-08）：振幅决定组合与因果层（G38–G40）
+
+新增 `CSQIT_V1Bridge.AmplitudeRigidity`。问题起点：G37 证明了
+「因果层可无振幅层」，反过来「有振幅层时因果层还有多少自由」未答。
+本轮的回答是：**没有自由**——`AxiomC` 的注入性把 `compose` 完全
+钉死，因果层随之成为振幅场的函数。零新增 axiom、零 sorry。
+
+| 命题 | 档位 | Lean 证据 | 说明 |
+|---|---|---|---|
+| 组合相等 ⟺ 振幅乘积相等 | **A（已证 Forced）** | `compose_eq_iff_amplitude_mul` | `compose` 的全部信息压到 `amplitude` |
+| 标签乘积唯一钉死组合元素 | **A（已证 Forced）** | `compose_forced_by_amplitude` | 单点形式 |
+| 同振幅 ⇒ 同 `compose` | **A（已证 Forced）** | `compose_eq_of_same_amplitude` | 不需 `input`/`output` 相同 |
+| 同振幅 ⇒ 同可达序 ρ | **A（已证 Forced）** | `oneStepReach_eq_of_same_amplitude` | 因果层候选空间相同 |
+| `x∘y = x` ⟺ `amp y = 1` | **A（已证 Forced）** | `compose_eq_left_iff_amplitude_eq_one` | 右作用元 = 振幅 1 元素 |
+| **因果层存在 ⟺ `1 ∉ range(amp)`** | **A（已证 Forced）** | `exists_compatible_order_iff_amplitude_ne_one` | 纯振幅判据；与 G34-pre 等价 |
+| 同振幅 ⇒ 因果层存在性相同 | **A（已证 Forced）** | `compatible_order_exists_iff_of_same_amplitude` | 存在性也是振幅的函数 |
+| 加法模型无因果层 | **A（已证 Forced）** | `add_no_causal_layer` | `0` 是右作用元 |
+| 无限载体：振幅有、因果无 | **A（已证 Forced）** | `add_amplitude_without_causality` | 排除「有限性假象」 |
+| 两者皆无的模型 | **A（已证 Forced）** | `leftAbsorbing_no_amplitude_no_layer` | 2×2 第四格 |
+
+**决定性更新**：
+
+- **用户问题 (i) 的最终形态**：由五字段统一导出因果序仍被 G1 否定；
+  但在 `AxiomC` 模型上，因果层的**存在性与候选关系**都由振幅场
+  唯一决定（G38d/G39b/G39c）。存在性判据极简：`1` 是否在振幅
+  值域里。
+- **用户问题 (ii) 的最终形态**：独立性是**单向**的。振幅 ⇒ 因果
+  （G38/G39）；因果 ⇏ 振幅（G37 `NeList`）。2×2 四格全部有具体
+  见证（G40 + G33 + G37），无需有限性假设。
+- **与 G20 的相容性**：G20 说同一 `compose` 可有两个不同振幅，
+  本轮说同一振幅只能有一个 `compose`。两条合起来刻画了
+  `(compose, amplitude)` 的不对称依赖：振幅是更细的数据。
+
+未解决：G40 只是四格见证而非完整分类；V1 A5（路径积分测度、
+Pachner 不变性）仍为 **C**。
+
+构建验收：单模块 242s、0 error；`LAKE_JOBS=1 lake build` 全量
+**2357 jobs**、0 error；`#print axioms` 全部新定理仅依赖
+`[propext, Classical.choice, Quot.sound]`（`add_no_causal_layer`
+更少）；零 sorryAx、零新增公理；既有文件零改动（`lakefile.lean`
++1 root）。
+
 

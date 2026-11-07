@@ -1484,4 +1484,99 @@ G29b/G29c/G29d/G30c 都成为 G34e/G34f 的实例。用户问题 (i) 的答案
 
 - （本轮）`G37: causal layer realizable without any amplitude layer (NeList model)`
 
+---
+
+## §22 第二十二轮（2026-11-08）：振幅对组合的刚性（G38–G40）
+
+上一轮（G37）只给出了独立性图谱的一侧（因果层可脱离振幅层）。
+本轮补上相反方向的结构事实，并回答「因果性由什么决定」的最后
+一块：**只要 `AxiomC` 存在，`compose` 与整个因果层就是振幅场的
+函数**。新增模块 `CSQIT_V1Bridge.AmplitudeRigidity`，零新增 axiom、
+零 sorry，不修改 `CSQIT_W1` / `CSQIT_Enhanced` 与既有 V1Bridge 文件。
+
+### §22.1 G38：振幅决定组合（全部 A 档）
+
+`AxiomC.amplitude` 是到单位圆的单射幺半同态（`comp_rule` +
+`amplitude_injective`），因此组合层没有超出振幅标签的自由度：
+
+- `compose_eq_iff_amplitude_mul`（G38a）：
+  `x∘y = x'∘y' ⟺ amp x · amp y = amp x' · amp y'`。
+- `compose_forced_by_amplitude`（G38b）：若 `amp z = amp x · amp y`
+  则 `z = x∘y`——组合元素被标签乘积唯一钉死。
+- `compose_eq_of_same_amplitude`（G38c）：同一载体上两个
+  `AxiomA + AxiomC` 结构，若振幅函数相同，则 `compose` 完全相同。
+  这**不需要** `input`/`output` 相同；被钉死的只是 `compose`。
+- `oneStepReach_eq_of_same_amplitude`（G38d）：振幅相同 ⇒ G34 的
+  单步可达关系 ρ 完全相同，故因果层的候选序空间也相同。
+
+语义：`AxiomC` 模型就是「单位圆子半群经 `amplitude` 搬运」。结合
+G20（同一 `compose` 上可有两个不同振幅），可知 `compose` 与
+`amplitude` 的不对称性：**振幅决定组合，组合不决定振幅**。
+
+### §22.2 G39：因果层的纯振幅判据（全部 A 档）
+
+- `compose_eq_left_iff_amplitude_eq_one`（G39a）：
+  `x∘y = x ⟺ amp y = 1`（对任意 x, y，无模型假设）。
+  右作用元恰是「振幅为 1」的元素；这同时统一了
+  `phase_zero_implies_right_id`（相位 0 ⇔ 振幅 1）与 G35b
+  （幂等元 ⇒ 振幅 1 ⇒ 双边单位元）。
+- `exists_compatible_order_iff_amplitude_ne_one`（G39b）：
+  **存在相容严格偏序 ⟺ 1 不在 `amplitude` 的值域里**。
+  这是 G34-pre 与 G39a 的合成，把组合条件「无右作用元」换成
+  可直接检查的振幅条件。
+- `compatible_order_exists_iff_of_same_amplitude`（G39c）：
+  振幅相同 ⇒ 两层模型要么都承载因果层，要么都不承载。
+
+### §22.3 G40：独立性图谱补全（2×2 四格全有见证，A 档）
+
+- `add_no_causal_layer`（G40a）：`addModel`（`compose a b = a+b`）
+  上 `0` 是右作用元，故无相容严格偏序。
+- `add_amplitude_without_causality`（G40b）：加法模型**无限载体、
+  振幅层非空、因果层不存在**——排除「因果缺失是有限性造成的假象」。
+- `leftAbsorbing_no_amplitude_no_layer`（G40c）：左吸收模型
+  （`compose a b = a`）振幅层为空、因果层也不存在（第四格）。
+
+| 模型 | 载体 | 振幅层 | 因果层 | 证据 |
+|---|---|---|---|---|
+| `Bool` | 有限 | 有（±1） | 无 | G33 + G35c-2 |
+| `addModel` | 无限 | 有 | **无** | G40 本轮 |
+| `NeList` | 无限 | **无** | 有 | G37 |
+| `leftAbsorbingAxiomA` | 无限 | **无** | **无** | G40 本轮 |
+| 见证模型 | 无限 | 有 | 有且唯一 | G24 + G34 |
+
+### §22.4 对两个核心问题的更新
+
+| 问题 | 上一轮状态 | 本轮更新 |
+|---|---|---|
+| 因果偏序能否不新增公设导出？ | G1 否定 + G34 唯一性二分 | **结论细化，不推翻 G1**：由五字段**统一**导出仍不可能（含无 `AxiomC` 的模型）。但**在 `AxiomC` 模型上，因果层的全部候选关系与存在性都是振幅场的函数**（G38d/G39b/c，A）。存在性判据 = `1 ∉ range(amplitude)`。 |
+| 因果性与振幅层能否独立架在 v23 上？ | G37：可分别实现（三态） | **独立性是单向的**：振幅 ⇒ compose ⇒ 因果层（G38/G39）；因果 ⇏ 振幅（G37 的 `NeList`）。2×2 四格均有见证（G40）。不存在「因果层携带超出振幅的信息」的 AxiomC 模型。 |
+
+### §22.5 边界（不夸大）
+
+1. **G38c 只钉死 `compose`**，不涉及 `input`/`output`。它与 G20
+   （同 compose、不同 amplitude）不矛盾：两个方向分别是「振幅 ⇒
+   组合」为真、「组合 ⇒ 振幅」为假。
+2. **G39b 不是「因果性已从公设导出」**：它仍是条件于 `AxiomC`
+   的模型内定理。无 `AxiomC` 的模型（`NeList`）上因果层照样存在，
+   因此五字段统一导出仍被 G1 否定。
+3. **G40 是四格见证，不是分类**：每格给一个具体模型；「哪些模型
+   落在哪一格」的完整刻画未做。
+4. **V1 A5/测度刚性仍为 C**：本轮只把「因果层 = 振幅场的函数」
+   做实，没有触及路径积分测度、Pachner 不变性或同构类求和。
+
+### §22.6 构建验收
+
+- 单模块：`lake build CSQIT_V1Bridge.AmplitudeRigidity` 成功，
+  0 error，242s。
+- 全量：`LAKE_JOBS=1 lake build`（单进程）成功，**2357 jobs**，0 error。
+- 公理核验（`#print axioms`）：全部新定理仅依赖
+  `[propext, Classical.choice, Quot.sound]`；`add_no_causal_layer`
+  更少（`[propext, Quot.sound]`）。零 sorryAx、零新增公理。
+- `git diff --ignore-cr-at-eol --numstat -- CSQIT_W1 CSQIT_Enhanced`
+  输出为空；既有 V1Bridge 文件零改动（`lakefile.lean` +1 root）。
+
+### §22.7 Commit 日志
+
+- （本轮）`G38-G40: amplitude determines composition and causal layer (2x2 independence table completed)`
+
 
