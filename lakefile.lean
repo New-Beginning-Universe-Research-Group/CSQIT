@@ -89,5 +89,6 @@ lean_lib CSQIT_V1Bridge where
     `CSQIT_V1Bridge.OrderRigidity,
     `CSQIT_V1Bridge.FiniteSeparation,
     `CSQIT_V1Bridge.OrderUniqueness,
-    `CSQIT_V1Bridge.AmplitudeStructure
+    `CSQIT_V1Bridge.AmplitudeStructure,
+    `CSQIT_V1Bridge.LayerIndependence
   ]

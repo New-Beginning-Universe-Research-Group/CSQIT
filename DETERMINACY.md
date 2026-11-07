@@ -454,4 +454,30 @@ V1Bridge 文件。
 **2355 jobs**、0 error；零新增 axiom、零 sorry；既有文件零改动
 （`lakefile.lean` +1 root）。
 
+## 第二十一轮（2026-11-08）：因果层可脱离振幅层独立存在（G37）
+
+新增 `CSQIT_V1Bridge.LayerIndependence`。构造 `NeList = {l : List Bool // l ≠ []}`，
+`compose = 拼接`（输入恒空、输出恒 `()`）。零新增 axiom、零 sorry。
+
+| 命题 | 档位 | Lean 证据 | 说明 |
+|---|---|---|---|
+| 拼接无右作用元 | **A（已证 Forced）** | `neList_no_right_id` | 长度论证：`x++y=x ⟹ y=[]` |
+| 该模型 AxiomC 空间为空 | **A（已证 Forced）** | `neList_no_axiomC` | 振幅层迫使交换性，与 `[true]`/`[false]` 矛盾 |
+| **因果层存在且振幅层不存在** | **A（已证 Forced）** | `neList_causal_without_amplitude` | G34-pre + G34a 实例化 |
+
+**决定性更新（用户问题 ii）**：V1 的因果性与振幅性在 v23 上**逻辑独立**：
+- `Bool`（有限、有单位元）：振幅层存在、因果层不存在（G33 + G35c-2）；
+- `NeList`（无限、非交换、无右作用元）：因果层存在、振幅层不存在（本轮）；
+- 见证模型：两者同时存在且因果序唯一（G24 + G34）。
+
+**边界**：此处的「因果层」是 G34 意义的相容严格偏序子结构，不是
+`V1CausalAmplitudeLayer` 复合类型；后者按定义含 `AxiomC` 与
+`phase_compat`，在 `NeList` 上按定义不存在。不主张「完整 V1 层在无
+振幅模型上存在」。
+
+构建验收：单模块 0 error；`LAKE_JOBS=1 lake build` 全量 **2356 jobs**、
+0 error；`#print axioms` 三条仅依赖 `[propext, Classical.choice,
+Quot.sound]`；零 sorryAx、零新增公理；既有文件零改动
+（`lakefile.lean` +1 root）。
+
 

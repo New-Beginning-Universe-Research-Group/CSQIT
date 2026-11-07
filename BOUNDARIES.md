@@ -1419,4 +1419,69 @@ G29b/G29c/G29d/G30c 都成为 G34e/G34f 的实例。用户问题 (i) 的答案
 
 - （本轮）`G35-G36: amplitude layer algebraic structure and coarse-graining rigidity`
 
+---
+
+## §21 第二十一轮（2026-11-08）：因果层可脱离振幅层独立存在（G37）
+
+上一轮回答的是「有限载体上两者不可兼得」（G35c-2）。本轮补上
+独立性图谱的另一侧：**存在只有因果层、没有振幅层的模型**。新增模块
+`CSQIT_V1Bridge.LayerIndependence`，零新增 axiom、零 sorry，
+不修改 `CSQIT_W1` / `CSQIT_Enhanced` 与既有 V1Bridge 文件。
+
+### §21.1 构造
+
+载体 `NeList = {l : List Bool // l ≠ []}`，`compose = 拼接`，
+输入恒 `[]`、输出恒 `()`。三条事实：
+
+- `neList_no_right_id`（G37a）：拼接没有右作用元。
+  证明只用长度：`x ++ y = x ⟹ x.length + y.length = x.length ⟹ y = []`，
+  与非空性矛盾。
+- `neList_no_axiomC`（G37b）：该模型 `AxiomC` 空间为空。
+  机制：`AxiomC` 的振幅是到单位圆的单射乘法同态，故
+  `amp (a∘b) = amp a * amp b = amp b * amp a = amp (b∘a)`，
+  单射迫使 `a∘b = b∘a`（交换性）。取 `[true]` 与 `[false]`，
+  两种拼接次序不同 ⇒ 矛盾。**交换性由振幅层反传到非交换模型。**
+- `neList_causal_without_amplitude`（G37，主结论）：
+  该模型同时满足「`AxiomC` 空间为空」与「存在相容严格偏序
+  （反自反 + 传递 + 相容）」。后半句由 G34-pre + G34a 直接实例化。
+
+### §21.2 独立性图谱（三态，全部 A 档）
+
+| 模型 | 振幅层 | 因果层 | 证据 |
+|---|---|---|---|
+| `Bool`（有限、有单位元） | 存在 | **不存在**（G35c-2 / G7） | G33 + G35 |
+| `NeList`（无限、非交换、无右作用元） | **不存在**（G37b） | 存在（G37） | 本轮 |
+| 见证模型（无限、交换、无右作用元） | 存在 | 存在且唯一（G34） | G24 + G34 |
+
+**边界（不夸大）**：这里的「因果层」指 G34 意义上的**相容严格偏序
+子结构**（反自反/传递/相容），不是 `V1CausalAmplitudeLayer` 复合类型；
+后者按定义含 `AxiomC` 与 `phase_compat`，因此在 `NeList` 上按定义
+不存在。可主张的是：**V1 的因果性内容与振幅内容在 v23 上逻辑独立，
+可分别实现，也可同时实现（见证模型）**；不可主张「完整 V1 层在无
+振幅模型上存在」。
+
+### §21.3 仍未解决（滚动更新）
+
+| 项 | 档位 | 本轮变化 |
+|---|---|---|
+| 任意 AxiomA 模型的 AxiomC 空间完整分类 | **未做** | 无变化 |
+| G28 双射的推广 | **未做** | 无变化 |
+| 多载体有色表示 | **未做** | 无变化（C 方向） |
+| V1 A5 测度刚性 / A1 全息涌现 / A3 纠缠熵 / 观察者层 | **C** | 无变化 |
+
+### §21.4 构建验收
+
+- 单模块：`lake build CSQIT_V1Bridge.LayerIndependence` 成功，0 error
+  （3 轮修复迭代：`AxiomA` 实例化、`neAppend` 与 `A.compose` 的
+  defeq 改写、字面列表等式被 `simp` 归约成 `False`）。
+- 全量：`LAKE_JOBS=1 lake build`（单进程）成功，**2356 jobs**，0 error。
+- 公理核验（`#print axioms`）：G37a/G37b/G37 仅依赖
+  `[propext, Classical.choice, Quot.sound]`，零 sorryAx、零新增公理。
+- `CSQIT_W1` / `CSQIT_Enhanced` 与既有 V1Bridge 文件零改动
+  （`lakefile.lean` 追加 1 行 root）。
+
+### §21.5 Commit 日志
+
+- （本轮）`G37: causal layer realizable without any amplitude layer (NeList model)`
+
 
