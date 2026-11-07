@@ -173,3 +173,41 @@ basis=[12,60,168]、divisor=2 的实例。
 A5（测度刚性）、A2（RG 流）、A1（全息涌现）仍为 **C 档（只能作诠释假设）**，
 理由见 `BOUNDARIES.md` §11.6；不写成「待形式化」。
 
+## 第十三轮（2026-11-07）：结构硬边界与因果集
+
+承接第十二轮（§ 上文，G8–G11）。新增三个模块
+`StructuralLimits` / `CausalSetWitness` / `NonTotalModel`，
+零新增 axiom、零 sorry，不修改 `CSQIT_W1` / `CSQIT_Enhanced`。
+
+| 命题 | 档位 | Lean 证据 | 说明 |
+|---|---|---|---|
+| 保振幅自映射必为恒等 | **已证（Forced，否定）** | `amplitude_preserving_eq_id` | 只用 `AxiomC.amplitude_injective` |
+| 保振幅尺度作用必平凡 | **已证（Forced，否定）** | `amplitude_scale_action_trivial` | 不需要作用律，对任意参数族成立 |
+| 振幅层对称群平凡 | **已证（Forced）** | `amplitude_symmetry_subsingleton` | 对称子类型是单元素 |
+| AxiomC 模型 `compose` 交换 | **已证（Forced）** | `compose_comm_of_axiomC` | 无条件版，实例化 `TwoAspectNoFinite` |
+| 层中复合是双方上界 | **已证（Forced）** | `layer_common_upper_bound` | `α ≺ α∘β` 且 `β ≺ α∘β` |
+| 层序向上定向 | **已证（Forced）** | `layer_upward_directed` | 任意两元素有共同上界 |
+| 层无幂等元、无极大元 | **已证（Forced）** | `layer_compose_self_ne` / `layer_no_maximal` | 每事件有后继 |
+| 每步有两个直接前驱 | **已证（Forced）** | `layer_step_two_predecessors` | 方向信息不可由 compose 导出 |
+| `input` 恒为空 | **已证（Forced，否定）** | `boundary_input_constant` / `causal_boundary_constant` | CompilerAxiom 与 AxiomA 两版 |
+| 只经 input 的映射必常值 | **已证（Forced，否定）** | `boundary_determined_constant` / `boundary_determined_not_injective` | 边界通道退化 |
+| 见证模型可达序 = 严格 `<` | **已证（Forced）** | `witnessReach_iff_lt` | — |
+| 见证模型是局部有限因果集 | **已证（Forced）** | `witness_is_locallyFiniteCausalSet` | `LocallyFiniteCausalSet ℕ witnessReach` |
+| 见证模型因果序是全序 | **已证（Forced）** | `witnessReach_total` | 线性时间实例 |
+| 乘积模型满足 AxiomA/AxiomC | **已证（Forced）** | `pairAxiomA` / `pairAxiomC` | 振幅单射用 `√2,√3` 线性无关 |
+| 乘积模型可达序非全序 | **已证（否定）** | `pairReach_not_total` | `(1,0)` 与 `(0,1)` 不可比 |
+| 存在非全序因果层 | **已证（Forced，存在性）** | `exists_nontotal_causal_layer` | `pairLayer` |
+
+**决定性更新**：
+
+- **线性全局时间不被 v23 强制**（G16 链、G17 非链）：这是**模型相关**性质，
+  不能写成 Forced 的全局定律；V1 若要求线性时间，必须新增结构（B）。
+- **方向信息不可由 compose 导出**（G14）：AxiomC 强制交换；要求非交换
+  有向复合则与框架冲突（D）。
+- **A1 的唯一形式化通道退化**（G15）：`input ≡ []`，经此通道的全息映射
+  为常值；A1 整体仍 C。
+- **A2 的振幅层实现被否定**（G12）：保振幅自映射恒等；完整 RG 语义仍 C。
+- **A5 无变化**：仍缺测度论层，保持 C。
+
+构建验收：`LAKE_JOBS=1 lake build` 全量成功，**2345 jobs**；单进程、无并发。
+

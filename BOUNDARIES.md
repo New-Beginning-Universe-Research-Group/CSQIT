@@ -569,3 +569,153 @@ amplitude，唯一性是无条件的。
   `CSQIT_W1` / `CSQIT_Enhanced` 与既有 V1Bridge 文件零改动
   （仅 `lakefile.lean` 加一行 root）。
 
+## §12 第十三轮：结构硬边界与因果集（2026-11-07）
+
+承接 §11（停在 G11：五字段下不动点唯一性不成立）。本轮从该现场继续，
+新增三个独立模块，全部只 import 既有定义，零新增 axiom、零 sorry，
+不修改 `CSQIT_W1` / `CSQIT_Enhanced` 与既有 V1Bridge 文件：
+
+- `CSQIT_V1Bridge/StructuralLimits.lean`（G12、G14、G15）；
+- `CSQIT_V1Bridge/CausalSetWitness.lean`（G16）；
+- `CSQIT_V1Bridge/NonTotalModel.lean`（G17）。
+
+### §12.1 G12：保振幅自映射必为恒等（A 档，否定）
+
+`AmplitudePreserving φ := ∀ α, amplitude (φ α) = amplitude α`。
+由 `AxiomC.amplitude_injective` 立即得到
+`amplitude_preserving_apply_eq_self`：`φ α = α`；进而
+`amplitude_preserving_eq_id`：`φ = id`。
+
+更强形式 `amplitude_scale_action_trivial`：任意参数族
+`ρ : S → C → C`，只要每个 `ρ s` 保振幅，则 `ρ s = id` 对所有 s 成立。
+这里**不要求** `S` 是幺半群、`ρ` 是作用，故对通常的 RG 流定义自动成立。
+`amplitude_symmetry_subsingleton` 进一步说明振幅层的对称群是平凡的。
+
+**判定**：定理本身 **A**。它排除的是「把 RG 固定点实现为保振幅的规则
+自映射」这一最小翻译：该翻译下不存在非平凡固定点流。
+V1 A2 的完整语义（存在尺度参数、粗粒化算子、耦合跑动）在 v23 中仍无
+承载对象，**仍为 C**。不得把「G12 已证」写成「RG 流已证否」。
+
+### §12.2 G14：任意因果层的定向性（A 档，结构）
+
+`compose_comm_of_axiomC` 把 `TwoAspectNoFinite` 的条件定理实例化为
+**无条件**结论：任何 `AxiomC` 模型都满足
+`compose α β = compose β α`。由此在任意
+`V1CausalAmplitudeLayer` 中：
+
+| 命题 | 定理 | 内容 |
+|---|---|---|
+| 复合是双方上界 | `layer_common_upper_bound` | `α ≺ α∘β` 且 `β ≺ α∘β` |
+| 向上定向 | `layer_upward_directed` | 任意两元素有共同上界 |
+| 无幂等元 | `layer_compose_self_ne` | `α∘α ≠ α` |
+| 无极大元 | `layer_no_maximal` | 每个事件都有后继 |
+| 每步双前驱 | `layer_step_two_predecessors` | 同一后果有两个不同直接前驱（当 `α ≠ β`） |
+
+**判定**：定理 **A**。结构含义：该因果层**不带方向信息**。
+`compose` 交换使「α 先于 β」与「β 先于 α」不可区分；V1 若把 operad
+复合的**有序输入**当作非交换方向，则该要求与 v23 的 AxiomC **冲突（D）**；
+若把方向当作额外标注，则 v23 无对应结构（**C**）。两种读法都不允许
+把「方向」写成从 compose 导出。这也从结构上再次确认 G1 的否定结论。
+
+### §12.3 G15：边界通道退化（A 档，接口否定）
+
+`boundary_input_constant`（CompilerAxiom）与 `causal_boundary_constant`
+（AxiomA）都给出：任意两条规则的 `input` 相同（均为 `[]`）。
+因此：
+
+- `boundary_input_not_injective`：非平凡规则集上 `input` 不是单射；
+- `boundary_determined_constant`：任何 `h = g ∘ input` 都是常值；
+- `boundary_determined_not_injective` / `causal_boundary_determined_not_injective`：
+  任何只经 `input` 通道的「边界 → 体」映射不可单射。
+
+**判定**：三条定理 **A**。V1 A1 若限定在 v23 的唯一「边界」通道
+（`input`）上，则「边界决定体」在该通道上**已证退化**；
+但 A1 的整体语义（C*-代数等距同构、全息映射）在 v23 中仍无承载对象，
+**整体仍为 C**。区分：接口否定是 A，原主张是 C。
+
+### §12.4 G16：见证模型的因果集公理（A 档，存在性）
+
+在 G8 的见证模型（`C = ℕ`，`compose a b = a+b+1`，
+`amplitude n = exp(i(n+1)·π√2)`）上定义可达序
+`witnessReach a b := ∃ γ, b = a+γ+1 ∧ b ≠ a`（即 `b = compose a γ` 且不相等）。
+
+| 命题 | 定理 | 内容 |
+|---|---|---|
+| 刻画 | `witnessReach_iff_lt` | `witnessReach a b ↔ a < b` |
+| 无环 | `witnessReach_irrefl` | — |
+| 传递 | `witnessReach_trans` | — |
+| 局部有限 | `witnessReach_interval_finite` | 每区间含于 `Icc a b`，故有限 |
+| 因果集 | `witness_is_locallyFiniteCausalSet` | 打包为 `LocallyFiniteCausalSet ℕ witnessReach` |
+| 全序 | `witnessReach_total` | `a ≠ b ⇒ a ≺ b ∨ b ≺ a` |
+| 相容 | `witnessReach_compatible` | `a ≺ compose a b` |
+| 无极大元 | `witnessReach_no_maximal` | — |
+
+**判定**：全部 **A**。这把 V1/V7 D2.2、T2.1 的「局部有限严格偏序」
+片段落到一个具体、非有限、振幅非平凡的合法 v23 模型上。
+注意：只证明**该模型**是因果集，不是「所有模型都是因果集」。
+
+### §12.5 G17：非全序模型——线性时间不被强制（A 档，否定）
+
+构造 `PairRule = (ℕ×ℕ) \ {(0,0)}`，`pairCompose u v = u + v`（分量加法），
+`pairAmplitude u = exp(i·2π·(√2 u₁ + √3 u₂))`。
+
+- `pairAxiomA` / `pairAxiomC`：满足 v23 两条公设；振幅单射归约为
+  `sqrt_two_three_linear_independent`（`√2·A + √3·B = m` 只有零解），
+  其证明用 `√2`、`√3`、`√6` 无理（`not_isSquare_three` / `not_isSquare_six`）。
+- `pairReach_iff`：可达序恰为分量偏序「逐分量 ≤ 且不相等」。
+- `pairReach_irrefl` / `pairReach_trans` / `pairReach_compat` /
+  `pair_no_right_id`：严格偏序、相容、无右作用元。
+- `pairLayer`：以可达序为因果序的显式因果-振幅层。
+- `pairReach_not_total`，`exists_nontotal_causal_layer`：取 `(1,0)` 与 `(0,1)`，
+  二者不可比，故该层**非全序**。
+
+**判定**：全部 **A**。结论：在 v23 中「因果序是否为链」是**模型相关**的，
+不能由 `compose` + `amplitude_injective` 强制。G16 给链，G17 给非链，
+两者都是合法模型。因此 V1 若需要线性全局时间，必须把它作为额外结构
+（层级/时间参数）加入；这属于 **B（需新增定义后可条件化）**，
+不是「待形式化」，也不是从现有公设可导出。
+
+### §12.6 四档汇总（本轮）
+
+| 目标 | 定理 | 档位 | 结论 |
+|---|---|---|---|
+| G12 保振幅 ⇒ 恒等 | `amplitude_preserving_eq_id` / `amplitude_scale_action_trivial` | **A（否定）** | 振幅层上无非平凡 RG 固定点流 |
+| G14 compose 交换 | `compose_comm_of_axiomC` | **A** | AxiomC 模型的组合无条件交换 |
+| G14 层定向 | `layer_common_upper_bound` / `layer_upward_directed` | **A** | 层序向上定向、每步双前驱 |
+| G14 层无极大元 | `layer_compose_self_ne` / `layer_no_maximal` | **A** | 时间无终点 |
+| G15 边界退化 | `boundary_input_not_injective` / `boundary_determined_not_injective` | **A（接口否定）** | 只经 input 的全息映射必常值 |
+| G16 因果集 | `witness_is_locallyFiniteCausalSet` | **A（存在性）** | 见证模型满足局部有限严格偏序公理 |
+| G16 链 | `witnessReach_total` | **A** | 见证模型给线性时间 |
+| G17 非全序 | `pairReach_not_total` / `exists_nontotal_causal_layer` | **A（否定）** | v23 不强制线性全局时间 |
+
+### §12.7 对 V1 两个问题的直接答复
+
+1. **因果偏序能否在不新增公设下从现有结构导出？**
+   不能。G1 已给出否定；本轮补上两条更强的结构理由：
+   （a）AxiomC 使 `compose` 交换（G14），方向信息不可由复合导出；
+   （b）层序虽是严格偏序且向上定向（G14），但其「是否为链」依赖模型
+   （G16 链、G17 非链）。要得到 V1 所需的**有向线性**因果序，必须新增
+   方向/时间结构，属 B；若坚持方向来自非交换 operad 复合，则与 AxiomC
+   冲突，属 D。
+2. **V1 的因果性与振幅层能否作为独立结构层架在 v23 之上？**
+   能，但带条件：当且仅当模型无右作用元（G6），且载体无限（G7）；
+   G8 给出非空洞见证。振幅层无需外加，`AxiomC.amplitude` 唯一决定 S
+   （G4/G10）；因果层以可达序为典范最小序（G9）。**层的存在性是 A**；
+   **层的线性形态不是 A**（G16/G17），必须作为额外假设。
+
+### §12.8 仍未解决（本轮不降格）
+
+| 项 | 档位 | 本轮变化 |
+|---|---|---|
+| V1 A5 测度刚性 | **C** | 无变化。仍缺路径积分/测度论层，无法表述「同构因果集上测度相同」。 |
+| V1 A2 RG 流 | **C** | 部分收口：振幅层上的非平凡实现已被 G12 否定（A）；完整尺度/粗粒化语义仍 C。 |
+| V1 A1 全息涌现 | **C** | 部分收口：唯一边界通道 `input` 已证退化（G15，A）；C*-代数语义仍 C。 |
+| operad 多输入复合 | **未解决** | `compose` 仍是单层二元运算；G14 进一步说明它交换，不能表达有序多输入。要形式化必须新增 operad 类型，属 B 的前置定义工作。 |
+
+### §12.9 构建验收
+
+- 单模块：`StructuralLimits`、`CausalSetWitness`、`NonTotalModel` 各自构建成功。
+- 全量：`LAKE_JOBS=1 lake build`（单进程）成功，**2345 jobs**（新增 3 个 root）。
+- 零新增 axiom、零 sorry；`CSQIT_W1` / `CSQIT_Enhanced` 内容零改动，
+  既有 V1Bridge 文件零改动（仅 `lakefile.lean` 追加 3 行 roots）。
+

@@ -240,3 +240,27 @@
 - [推断] 「推荐替代表述」是编辑建议，不构成新定理；其中涉及「n ≥ 8 递减」的判断只是对 `GenerationBridge.lean` 头注的分析性复述，未形式化。
 - [推断] 「P0/P1/P2」分级是本文档的风险判断，不是 Lean 层级的判定；四档数学判定仍以 `DETERMINACY.md` / `LAWS.md` / `BOUNDARIES.md` 为准。
 - [事实] 本台账没有新增数学结论，也没有替论文补充任何论证；所有「支撑定理」均指向仓库中已存在、已审计的定理名。
+
+---
+
+## 8. 第十三轮增量（2026-11-07，G12–G17）
+
+> 本节为增量附录，不改变 §0–§7 的 474 条基线；新增定理位于独立模块
+> `CSQIT_V1Bridge/StructuralLimits.lean`、`CausalSetWitness.lean`、
+> `NonTotalModel.lean`，零新增 axiom、零 sorry。
+
+| # | 主张 | 档位 | 证据 |
+|---|---|---|---|
+| N1 | 保振幅自映射必为恒等；保振幅参数族作用全平凡 | **A（否定）** | `StructuralLimits.lean` `amplitude_preserving_eq_id`、`amplitude_scale_action_trivial` |
+| N2 | AxiomC 模型 `compose` 无条件交换 | **A** | 同文件 `compose_comm_of_axiomC` |
+| N3 | 任意层的因果序向上定向、无极大元、每步双前驱 | **A** | 同文件 `layer_upward_directed`、`layer_no_maximal`、`layer_step_two_predecessors` |
+| N4 | `input ≡ []`；只经 input 的边界映射必常值、不可单射 | **A（接口否定）** | 同文件 `boundary_input_not_injective`、`boundary_determined_not_injective`、`causal_boundary_determined_not_injective` |
+| N5 | 见证模型（`ℕ, a+b+1, exp(i(n+1)π√2)`）的因果序是局部有限严格偏序且为链 | **A（存在性）** | `CausalSetWitness.lean` `witness_is_locallyFiniteCausalSet`、`witnessReach_total` |
+| N6 | 存在合法 v23 模型其典范因果序非全序 | **A（否定）** | `NonTotalModel.lean` `pairReach_not_total`、`exists_nontotal_causal_layer` |
+
+**边界注记**（防止过度主张）：
+
+- N1 不构成「RG 流已证否」；只是否定其在振幅层上的最小实现。A2 整体仍 **C**。
+- N4 不构成「全息原理已证否」；只是否定 v23 唯一 `input` 通道上的实现。A1 整体仍 **C**。
+- N6 不构成「因果性不存在」；只说明线性全局时间不被 v23 强制（**B**：需新增结构后可条件化）。
+- A5（测度刚性）本轮无进展，仍为 **C**。
