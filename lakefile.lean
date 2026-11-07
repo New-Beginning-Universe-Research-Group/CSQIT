@@ -80,5 +80,7 @@ lean_lib CSQIT_V1Bridge where
     `CSQIT_V1Bridge.StructuralLimits,
     `CSQIT_V1Bridge.CausalSetWitness,
     `CSQIT_V1Bridge.NonTotalModel,
-    `CSQIT_V1Bridge.PowerStructure
+    `CSQIT_V1Bridge.PowerStructure,
+    `CSQIT_V1Bridge.GaugeAndEndo,
+    `CSQIT_V1Bridge.OperadImpossibility
   ]
