@@ -377,3 +377,42 @@ V1Bridge 文件。
 `CSQIT_W1` / `CSQIT_Enhanced` 与既有 V1Bridge 文件零改动
 （`lakefile.lean` +2 roots）。
 
+## 第十九轮（2026-11-08）：唯一性二分的一般化（G34）
+
+闭合 §18.6 登记缺口「G30 二分的一般反命题（非全序 ⇒ 必不唯一）
+未证」。新增 `OrderUniqueness.lean`，把二分推广到任意 `AxiomA`
+模型。核心观察：无右作用元模型上，单步可达序 ρ 自身就是相容严格
+偏序——结合律把回头路压成单步，无右作用元把单步回头路排除，
+两步合起来消灭一切环，因此不需要传递闭包。
+
+| 命题 | 档位 | Lean 证据 | 说明 |
+|---|---|---|---|
+| ρ 反自反/传递/相容 | **A（已证 Forced）** | `oneStepReach_irrefl/_trans/_compat` | 传递性 = 结合律 + 无右作用元；纯 `AxiomA` |
+| 相容序存在 ⟺ 无右作用元（关系级） | **A（已证 Forced，零公理）** | `exists_compatible_order_iff_no_right_id` | 纯 `AxiomA`，强于 G6 层级版本（后者需 `AxiomC`） |
+| ρ 是最小相容序 | **A（已证 Forced）** | `oneStepReach_subset_of_compatible` | G9 的一般化重述 |
+| 全序 ⇒ 相容序两两逐点等价 | **A（已证 Forced）** | `compatible_orders_agree_of_reach_total` | G29a 的封装 |
+| 非全序 ⇒ 存在两个不同相容序 | **A（已证 Forced，零公理）** | `compatible_order_not_unique_of_reach_not_total` | `extReach`：只加一条边 x₀≺y₀ 并闭包；闭合 §18.6 缺口 |
+| **唯一性二分（关系级）** | **A（已证 Forced）** | `causal_order_unique_iff_reach_total` | 无右作用元模型上：唯一 ⟺ ρ 全序；任意模型 |
+| **唯一性二分（层级）** | **A（已证 Forced）** | `layer_order_unique_iff_reach_total` | V1 因果-振幅层的因果序满足同一二分 |
+| 见证模型 = 「唯一」侧实例 | **A（已证 Forced）** | `witness_order_unique_general` | 只引用 `witnessReach_total`，不再引用模型具体构造 |
+| 乘积模型 = 「不唯一」侧实例 | **A（已证 Forced）** | `pair_relation_order_not_unique` | 只引用 `pairReach_not_total` + 一般构造 |
+| 相容序升格为层（非封装） | **A（已证 Forced）** | `compatibleOrderLayer` | `causalOrder` 字段定义地等于输入序；G6(d) 的投影可用形式 |
+
+**决定性更新**：
+
+- **G30 的一般反命题闭合（A）**：「非全序 ⇒ 必不唯一」现在对任意
+  无右作用元模型成立，不再限于乘积模型。二分两侧在任意模型上双向
+  等价，G29b/c/d/G30c 全部成为实例。
+- **因果层自由度的最终刻画**：恰且仅由「时空中存在 ρ-不可比事件」
+  产生。用户问题 (i) 的答案定形：因果序不被「导出」为唯一对象，
+  而是被二分——唯一性等价于可判定的模型性质（ρ 全序）。
+- **公理核验**：`#print axioms` 确认 G34d/G34-pre 零公理依赖；
+  其余仅 `[propext, Classical.choice, Quot.sound]`（choice 来自
+  by_contra/push_neg）。零 sorryAx、零新增公理。
+
+构建验收：单模块 0 error（4 轮修复迭代如实记录于 BOUNDARIES §19.5）；
+`LAKE_JOBS=1 lake build` 全量单进程成功（**2354 jobs**，0 error）。
+`CSQIT_W1` / `CSQIT_Enhanced` 与既有 V1Bridge 文件零改动
+（`lakefile.lean` +1 root）。
+
+

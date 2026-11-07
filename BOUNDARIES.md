@@ -1250,3 +1250,92 @@ CSQIT_V1Bridge.FiniteSeparation` 持续编译 Mathlib 模块，未进入本项�
 - `5740a45 G29-G32: causal-order uniqueness dichotomy and RG-flow rigidity`
 - `983e608 G33: finite carrier with injective unit-root amplitude but no causal layer`
 
+## §19 第十九轮（2026-11-08）：唯一性二分的一般化——G34
+
+闭合 §18.6 登记的缺口「G30 二分的一般反命题（非全序 ⇒ 必不唯一）
+未证」。新增模块 `CSQIT_V1Bridge.OrderUniqueness`（G34），把唯一性
+二分从两个典范模型推广到**任意** `AxiomA` 模型。零新增 axiom、零
+sorry，不修改 `CSQIT_W1` / `CSQIT_Enhanced` 与既有 V1Bridge 文件。
+
+### §19.1 核心观察：单步可达序 ρ 本身就是相容严格偏序
+
+在无右作用元模型上定义 `oneStepReach A x y := ∃ γ, y = x∘γ ∧ y ≠ x`
+（G9/G29 可达序的一般化）。其传递性有一条纯结构的机制：
+
+  `y = x∘γ`、`z = y∘δ` ⟹ `z = (x∘γ)∘δ = x∘(γ∘δ)`（结合律），
+  而 `z ≠ x` 恰由无右作用元排除。
+
+结合律把回头路压成单步，无右作用元再把单步回头路排除——两条
+既有公理合起来消灭一切环。因此不需要 Mathlib 的传递闭包，ρ 自身
+即是最小相容序。由此：
+
+- `oneStepReach_irrefl/_trans/_compat`（G34a）：ρ 反自反、传递、相容。
+- `exists_compatible_order_iff_no_right_id`（G34-pre）：**关系级**
+  「相容序存在 ⟺ 无右作用元」——纯 `AxiomA`，强于 G6 的层级版本
+  （后者需要 `AxiomC`）。G34d/G34-pre 两条经 `#print axioms` 核验
+  **不依赖任何公理**。
+- `oneStepReach_subset_of_compatible`（G34b）：ρ ⊆ 任何相容序
+  （G9 的一般化重述）。
+
+### §19.2 一般反命题的构造（G34d）
+
+给定一对 ρ-互不可达的不同点 x₀, y₀，在 ρ 上「只加一条边
+`x₀ ≺ y₀`」并按传递性闭包：
+
+  `extReach u v := ρ u v ∨ ((ρ u x₀ ∨ u = x₀) ∧ (v = y₀ ∨ ρ y₀ v))`
+
+合法性（`extReach_irrefl/_trans/_compat`，全部 A 档）：双新边象限
+被 `¬ρ y₀ x₀` 与 `x₀ ≠ y₀` 逐一排除（穿过新边绕回 y₀ ⟺ ρ y₀ x₀）；
+且 `extReach x₀ y₀` 成立而 `¬ρ x₀ y₀`，故 extReach ≠ ρ。
+`compatible_order_not_unique_of_reach_not_total`：任意无右作用元
+模型上，ρ 非全序 ⟹ 存在两个不同的相容严格偏序。
+
+### §19.3 二分主定理（G34e/G34f）
+
+- `causal_order_unique_iff_reach_total`（G34e，关系级，纯 `AxiomA`）：
+  无右作用元模型上，**相容严格偏序唯一 ⟺ ρ 全序**。
+  (→) 逆否经 G34d；(←) 经 G34c（G29a 的封装）。
+- `layer_order_unique_iff_reach_total`（G34f，层级）：同样的二分对
+  V1 因果-振幅层的因果序成立。配套新增 `compatibleOrderLayer`：
+  G6(d) 反方向的非封装形式，`causalOrder` 字段定义地等于输入序
+  （绕开 Nonempty 包装导致投影无法还原定义的陷阱）。
+- 实例化（G34g）：`witness_order_unique_general`（见证模型落在
+  「唯一」侧，只引用 `witnessReach_total`）、
+  `pair_relation_order_not_unique`（乘积模型落在「不唯一」侧，
+  只引用 `pairReach_not_total` + 一般构造）。
+
+**结构性结论**：因果层的自由度**恰且仅**由「时空中存在 ρ-不可比
+事件」产生——这在所有无右作用元模型上成立，不再限于两个典范模型。
+G29b/G29c/G29d/G30c 都成为 G34e/G34f 的实例。用户问题 (i) 的答案
+最终形态：因果序不是被「导出」为唯一对象，而是被**二分**——其
+唯一性等价于一条可判定的模型性质（ρ 全序）。
+
+### §19.4 仍未解决（滚动更新）
+
+| 项 | 档位 | 本轮变化 |
+|---|---|---|
+| 任意 AxiomA 模型的 AxiomC 空间完整分类 | **未做** | 无变化 |
+| G28 双射的推广 | **未做** | 无变化 |
+| G30 二分的一般反命题（非全序 ⇒ 必不唯一） | **已闭合（A）** | G34d + G34e，对任意模型双向成立 |
+| 有限载体 AxiomC 的一般 `n`（`ZMod n`）版本 | **未做（登记）** | §18.5 工具层阻塞未变 |
+| 多载体有色表示 | **未做** | 无变化（C 方向） |
+| V1 A5 测度刚性 / A1 全息涌现 / A3 纠缠熵 / 观察者层 | **C** | 无变化 |
+
+### §19.5 构建验收
+
+- 单模块：`lake build CSQIT_V1Bridge.OrderUniqueness` 成功，0 error，
+  计时重建 **180s**（经历 4 轮修复迭代：trans 引理隐式参数在合取项
+  位置需 eta 展开、`push_neg` 把 ¬∃ 推成 ∀→ 形状、链式等式方向、
+  Or 分支次序）。
+- 全量：`LAKE_JOBS=1 lake build`（单进程）成功，**2354 jobs**，0 error。
+- 公理核验（`#print axioms`）：G34d 与 G34-pre **零公理依赖**；
+  G34e/G34f/G34g 仅依赖 Lean 标准公理 `[propext, Classical.choice,
+  Quot.sound]`（choice 来自 by_contra/push_neg）。零 sorryAx、零新增公理。
+- `CSQIT_W1` / `CSQIT_Enhanced` 与既有 V1Bridge 文件零改动
+  （`lakefile.lean` 追加 1 行 root）。
+
+### §19.6 Commit 日志
+
+- （本轮）`G34: general causal-order uniqueness dichotomy (unique iff reach-total, all AxiomA models)`
+
+
