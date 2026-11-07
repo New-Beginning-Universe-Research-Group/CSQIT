@@ -719,3 +719,93 @@ V1 A2 的完整语义（存在尺度参数、粗粒化算子、耦合跑动）�
 - 零新增 axiom、零 sorry；`CSQIT_W1` / `CSQIT_Enhanced` 内容零改动，
   既有 V1Bridge 文件零改动（仅 `lakefile.lean` 追加 3 行 roots）。
 
+## §14 第十四轮：因果层上的幂结构（2026-11-07）
+
+承接 §12（停在 G17：非全序因果模型）。上一轮已证因果层存在于
+「无限 + 无右作用元」模型上（A，G6/G7/G8），但 G14 只给出
+「层中每个元素有后继」（存在量词），没有具体迭代方式。
+本轮往下挖事件结构，新增独立模块
+`CSQIT_V1Bridge/PowerStructure.lean`。
+
+### §14.1 G18a：无右作用元 ⇒ 幂两两不同（A 档，核心引理）
+
+定义幂序列 `power compose α n = α, α∘α, α∘α∘α, ...`（显式 compose 参数，
+避免 typeclass instance 隐式解析失败）。先证幂加法公式（只用 compose assoc，
+不需要交换）：`power compose α n ∘ power compose α m = power compose α (n+m+1)`。
+
+反证：若 n < m 且 power α n = power α m，令 d = m - n ≥ 1，
+则 power α m = power α n ∘ power α (d-1)（由加法公式），
+直接违反无右作用元条件 `h_no_id`。对称情形 m < n 同理。
+
+**判定**：只用 compose assoc + h_no_id，不需要 compose 交换，**A 档**。
+
+### §14.2 G18b：可达序下幂严格递增（A 档）
+
+取 γ = α，直接满足可达序 `α ≺ α∘α` 的见证条件；
+严格不等由 G18a（n ≠ n+1）给出。
+把「存在后继」升级为「可计算无穷链」。**A 档**。
+
+### §14.3 G18c：amplitude 幂性质（A 档）
+
+三条子引理：
+1. `amplitude (power α n) = (amplitude α)^(n+1)`（只用 comp_rule）
+2. `amplitude α ≠ 1`（只用 h_no_id α α + amplitude_injective）
+3. amplitude 幂两两不同（直接用 amplitude_injective + G18a）
+
+第三条**独立于 amplitude α ≠ 1 的显式假设**——只要 amplitude 单射、
+compose assoc、无右作用元，amplitude 幂就两两不同。**A 档**。
+
+### §14.4 G19：amplitude 不能是有限阶单位根（A 档，G18c 直接推论）
+
+若 amplitude α 有有限阶 d（(amplitude α)^d = 1），则
+amplitude (power α d) = (amplitude α)^(d+1) = amplitude α = amplitude (power α 0)，
+与 amplitude_powers_ne（d ≠ 0 ⇒ amplitude (power α d) ≠ amplitude (power α 0)）
+矛盾。
+
+**判定**：amplitude 值域在因果层模型上不能是离散有限集合。**A 档**。
+这条比 G18c 弱，但表述更贴近 V1 A5（测度刚性）的最小翻译。
+
+### §14.5 四档汇总（本轮）
+
+| 目标 | 定理 | 档位 | 结论 |
+|---|---|---|---|
+| G18a 幂两两不同 | `no_right_id_implies_powers_ne` | **A** | compose assoc + h_no_id ⇒ 所有幂两两不同 |
+| G18b 可达序递增 | `power_reachable_succ` | **A** | 幂构成严格递增可达链 |
+| G18c amplitude 幂 | `amplitude_pow_eq_pow_amplitude` | **A** | amplitude (power α n) = z^(n+1) |
+| G18c amplitude≠1 | `amplitude_ne_one_of_no_self_idem` | **A** | z ≠ 1（比 G14 更底） |
+| G18c 振幅幂不同 | `amplitude_powers_ne` | **A** | amplitude 幂两两不同（直接用单射） |
+| G19 无有限阶 | `amplitude_not_finite_order` | **A** | amplitude 值域不能是有限循环群 |
+
+### §14.6 对 V1 两个问题的补充答复
+
+1. **因果层里事件结构有多丰富？**
+   至少**必含无穷递增幂链**（α, α∘α, α∘α∘α, ...），
+   每步都是可计算的迭代，且每个幂的振幅也两两不同。
+   这把 G14 的「无极大元」从定性升级为定量。
+
+2. **amplitude 值域的代数约束？**
+   不能是有限循环群（G19），且 amplitude α ≠ 1（G18c）。
+   这是 V1 A5（测度刚性）能在 v23 内表达的**最小代数约束**——
+   至少振幅层不能是平凡的有限群。完整测度论语义仍 C。
+
+### §14.7 仍未解决（本轮不降格）
+
+| 项 | 档位 | 本轮变化 |
+|---|---|---|
+| V1 A5 测度刚性 | **C** | 部分收口：amplitude 无有限阶（G19，A）；完整测度论层仍 C。 |
+| V1 A2 RG 流 | **C** | 无变化。 |
+| V1 A1 全息涌现 | **C** | 无变化。 |
+| operad 多输入复合 | **未解决** | 无变化。 |
+
+### §14.8 构建验收
+
+- 单模块：`lake build CSQIT_V1Bridge.PowerStructure` 成功（265s）。
+- 全量：`LAKE_JOBS=1 lake build` 成功，**2347 jobs**（+2，含 G19 增量）。
+- 零新增 axiom、零 sorry；只新增 `PowerStructure.lean` 并
+  `lakefile.lean` 追加 1 行 root；`CSQIT_W1` / `CSQIT_Enhanced` 内容零改动。
+
+### §14.9 Commit 日志
+
+- `178fd7b feat(v1bridge): add G18 power structure on causal layers`
+- `f2f9654 feat(v1bridge): add G19 amplitude not finite-order (PowerStructure)`
+
