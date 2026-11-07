@@ -227,6 +227,40 @@ theorem amplitude_powers_ne {M C : Type*} [A : AxiomA M C] [Cx : AxiomC M C]
   exact Cx.amplitude_injective.ne h_powers_ne
 
 /-! ============================================================================
+    §6. amplitude 无有限阶（G19）
+   ============================================================================ -/
+
+/-- **G19（W1，A 档）**：因果层模型上 amplitude α 不能是有限阶单位根。
+
+    定义：z 有有限阶 d ≥ 1 当且仅当 z^d = 1。
+    这会强制 amplitude (power α d) = amplitude (power α 0)（因为 z^(d+1) = z），
+    与 amplitude_powers_ne（d ≠ 0 ⇒ amplitude (power α d) ≠ amplitude (power α 0)）
+    矛盾。
+
+    这条比 amplitude_powers_ne 弱——它只是 amplitude_powers_ne 的一个直接推论，
+    但它的表述更贴近 V1 A5（测度刚性）中「同构因果集振幅相同」的最小翻译：
+    至少 amplitude 值域不能是离散的有限集合。 -/
+theorem amplitude_not_finite_order {M C : Type*} [A : AxiomA M C] [Cx : AxiomC M C]
+    (h_no_id : ∀ x y : C, A.compose x y ≠ x)
+    (α : C) (d : ℕ) (hd_pos : d ≥ 1)
+    (h_z_d_eq_one : Cx.amplitude α ^ d = 1) :
+    False := by
+  have h_contra : Cx.amplitude (power A.compose α d) =
+      Cx.amplitude (power A.compose α 0) := by
+    have h_amp_d : Cx.amplitude (power A.compose α d) =
+        Cx.amplitude α ^ (d + 1) := amplitude_pow_eq_pow_amplitude α d
+    have h_amp_0 : Cx.amplitude (power A.compose α 0) =
+        Cx.amplitude α ^ 1 := amplitude_pow_eq_pow_amplitude α 0
+    rw [h_amp_d, h_amp_0]
+    -- z^(d+1) = z · z^d = z · 1 = z
+    rw [pow_succ]
+    rw [h_z_d_eq_one]
+    <;> ring
+  have h_dne : d ≠ 0 := by omega
+  have h_impossible := amplitude_powers_ne h_no_id α d 0 h_dne
+  exact h_impossible h_contra
+
+/-! ============================================================================
     汇总：G18 四档
    ============================================================================ -/
 /-
