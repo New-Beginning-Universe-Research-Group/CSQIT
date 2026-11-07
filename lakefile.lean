@@ -82,5 +82,7 @@ lean_lib CSQIT_V1Bridge where
     `CSQIT_V1Bridge.NonTotalModel,
     `CSQIT_V1Bridge.PowerStructure,
     `CSQIT_V1Bridge.GaugeAndEndo,
-    `CSQIT_V1Bridge.OperadImpossibility
+    `CSQIT_V1Bridge.OperadImpossibility,
+    `CSQIT_V1Bridge.AxiomCClassification,
+    `CSQIT_V1Bridge.ColoredOperadNoGo
   ]
