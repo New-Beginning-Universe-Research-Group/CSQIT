@@ -330,3 +330,50 @@ V1Bridge 文件。
 （2351 jobs，0 error）。`CSQIT_W1` / `CSQIT_Enhanced` 与既有 V1Bridge
 文件零改动（`lakefile.lean` +1 root）。
 
+## 第十八轮（2026-11-08）：因果层唯一性二分与 RG 流刚性（G29–G33）
+
+承接用户两个主问题：(i) 因果偏序能否从现有结构导出；(ii) 因果性与
+振幅层能否作为独立结构层。此前的否定式回答（G1/G6）没有触及「唯一性」
+与「流」。本轮新增 `OrderRigidity.lean`（G29–G32）与
+`FiniteSeparation.lean`（G33），零新增 axiom、零 sorry。
+
+| 命题 | 档位 | Lean 证据 | 说明 |
+|---|---|---|---|
+| 全序 ⇒ 相容严格偏序唯一 | **A（已证 Forced）** | `eq_reach_of_reach_total` | 纯 `AxiomA`，不需 `AxiomC`；可达关系全 ⇒ 任何相容序 = 可达 |
+| 见证模型因果序唯一 | **A（已证 Forced）** | `witness_order_unique` | `compose a b = a+b+1` 上唯一相容序 = `<` |
+| 见证模型任意两层同序 | **A（已证 Forced）** | `witness_layer_order_unique` / `witness_two_layers_same_order` | 振幅可不同，因果序必相同 |
+| 乘积模型存在第二个相容序 | **A（已证 Forced）** | `pairAltOrder` + `pair_causal_order_not_unique` | 只加一条边 `(1,0)≺(0,1)` 并取传递闭包 |
+| 唯一性二分 | **A（已证 Forced）** | `causal_order_uniqueness_dichotomy` | 全序 ⇒ 唯一；非全序上界模型 ⇒ 不唯一 |
+| 自同态严格单调 | **A（已证 Forced）** | `witnessEndo_strictMono` | 分类式 `φ n = φ0+n(φ0+1)` 直接给出 |
+| 自同态是序嵌入 | **A（已证 Forced）** | `witnessEndo_order_iff` | `φ a < φ b ↔ a < b` |
+| 自同态保持因果序 | **A（已证 Forced）** | `witnessEndo_preserves_causal_order` | 全部 RG 流保持因果序 |
+| 保振幅自同态 = 恒等 | **A（已证 Forced）** | `witnessEndo_amplitude_preserving_eq_id` | 强化 G12：`φ0=0` 加分类式 ⟹ `φn=n` |
+| 满射自同态 = 恒等 | **A（已证 Forced）** | `witnessEndo_surjective_eq_id` | 不存在非平凡粗粒化流 |
+| RG 流结构总结 | **A（已证 Forced）** | `rg_flow_structure` | 因果序不变 / 振幅极脆 / 不可满射 |
+| 有限载体上 AxiomA | **A（已证 Forced）** | `boolAxiomA` | `C = Bool`，compose = 异或 |
+| 有限载体上 AxiomC | **A（已证 Forced）** | `boolAxiomC` | 振幅 `false↦1, true↦-1`：单射、单位模、乘法性 |
+| 有限载体振幅为单位根 | **A（已证 Forced）** | `bool_amplitude_pow_two` | 二次单位根；对照 G19 |
+| 有限载体无因果层 | **A（已证 Forced）** | `bool_no_causal_layer` | 引用 G7 `no_layer_of_fintype` |
+| 振幅层与因果层逻辑独立 | **A（已证 Forced）** | `amplitude_without_causality` | G7 的限制非空真 |
+
+**决定性更新**：
+
+- **「因果层是独立结构层」不是普遍命题，而是模型依赖的二分**：
+  全序模型上因果序被 `compose` 唯一钉死（G29，A）；非全序模型上
+  才出现真实选择（G30，构造性，A）。这把用户问题 (ii) 的答案从
+  「能/不能」细化为「在什么模型上能」。
+- **RG 流把因果与振幅彻底分开**：所有自同态都保持因果序，但只有
+  恒等保振幅，且没有非平凡满射流（G31/G32，A）。这是 V1 A2 在 v23
+  中最锐利的最小翻译。
+- **两层逻辑独立获得正面证据**：有限载体 `Bool` 上振幅层存在
+  （单射、单位模、单位根），因果层不存在（G33，A）。此前 G7 只给
+  「有限 ⟹ 无因果层」，未证明前件非空；本轮补上，G7 非空真。
+- **工具层阻塞如实登记**：`ZMod`/`CircleAddChar` 导入触发 Mathlib
+  代数塔 >30 分钟重编译（WSL + `/mnt/d`），已终止；改用 `Bool`
+  最小模型，未产出任何伪造结果。一般 `n` 版本登记为未做。
+
+构建验收：`OrderRigidity` 284s、`FiniteSeparation` 238s；
+`LAKE_JOBS=1 lake build` 全量单进程成功（2353 jobs，0 error）。
+`CSQIT_W1` / `CSQIT_Enhanced` 与既有 V1Bridge 文件零改动
+（`lakefile.lean` +2 roots）。
+

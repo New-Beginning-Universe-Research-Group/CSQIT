@@ -1139,3 +1139,114 @@ witnessAxiomA 定义上直接陈述并机检；`leftAbsorbingAxiomA` 是具体
 
 - `cead8a3 G26-G28: AxiomC space on general models (idempotent/absorbing obstructions, add-model full classification c^n, witness=add shift bijection)`
 
+## §18 第十八轮（2026-11-08）：因果层的唯一性二分与 RG 流刚性
+
+本轮回到用户的两个主问题：
+  (i) 因果偏序能否在不新增公设的前提下从现有结构导出；
+  (ii) V1 的因果性与振幅层能否作为**独立结构层**架在 v23 之上。
+
+前几轮已给出 (i) 的否定式回答（G1：无统一构造；G6：存在性 ⟺ 无右
+作用元）。本轮把问题细化到「唯一性」与「流」两个此前未触碰的维度，
+新增模块 `CSQIT_V1Bridge.OrderRigidity`（G29–G32）与
+`CSQIT_V1Bridge.FiniteSeparation`（G33）。
+
+### §18.1 G29：全序 ⇒ 相容严格偏序唯一（A 档）
+
+- `eq_reach_of_reach_total`（G29a，一般定理，纯 `AxiomA`，不需
+  `AxiomC`）：若可达关系在所有不同点对上至少一个方向成立，则任何
+  相容严格偏序 `r`（反自反 + 传递 + `r α (α∘β)`）都满足
+  `r x y ↔ ∃ γ, y = x∘γ ∧ y ≠ x`，即 `r` 恰为可达关系。
+- `witness_order_unique`（G29b）：见证模型（`compose a b = a+b+1`）上
+  相容严格偏序**唯一**，等于 `<`。
+- `witness_layer_order_unique` / `witness_two_layers_same_order`
+  （G29c/d）：见证模型上任意 V1 因果-振幅层的因果序都等于 `<`；
+  两个层可以振幅不同，但**因果序必然相同**。
+
+**读法**：在见证模型上因果层不是独立自由度——`compose` 一旦固定，
+因果序被唯一钉死。
+
+### §18.2 G30：非全序 ⇒ 因果序不唯一（A 档）
+
+- `pairAltOrder`：在乘积模型的可达序上只加一条边 `(1,0) ≺ (0,1)`
+  并取传递闭包（显式形式为「可达 ∨ `u=(1,0)` 且 `(0,1)` 可达 `v`」）。
+- `pairAltOrder_irrefl/_trans/_compat` + `pairAltLayer`：该关系确实是
+  合法因果-振幅层。
+- `pair_causal_order_not_unique`（G30c）：乘积模型上存在两个因果序
+  不同的层。
+- `causal_order_uniqueness_dichotomy`（G30d）：见证模型任意两层因果序
+  相同；乘积模型存在两层因果序不同。
+
+**读法**：因果层是否为独立结构层，**取决于模型是否分支**。全序时空
+上它是冗余结构；非全序（存在不可比较事件）时它是真实选择。
+
+**边界（不写成「待形式化」）**：G30 只证「非全序的上界模型上不唯一」
+（构造性见证），没有证明一般性反命题「非全序 ⇒ 必不唯一」。
+
+### §18.3 G31/G32：RG 流 —— 因果序不变、振幅极脆（A 档）
+
+对见证模型的任意自同态 `φ`（满足 `φ(a+b+1) = φ a + φ b + 1`）：
+
+- `witnessEndo_strictMono`（G31a）：`φ` 严格单调。
+- `witnessEndo_order_iff`（G31b）：`φ a < φ b ↔ a < b`，即 `φ` 是
+  序嵌入。
+- `witnessEndo_preserves_causal_order`（G31c）：`φ` 保持典范因果序。
+- `witnessEndo_amplitude_preserving_eq_id`（G31d）：保振幅 ⟹ `φ = id`
+  （由 G21 的「保振幅 ⟺ φ0 = 0」加分类式得到，比 G12 的表述更强）。
+- `witnessEndo_surjective_eq_id`（G31e）：满射 ⟹ `φ = id`，即**不存在
+  非平凡的粗粒化流**。
+- `rg_flow_structure`（G32）：把上述四条合并为一条结构陈述。
+
+**读法**：因果序对全部 RG 流不变；振幅只对恒等流不变；流不可能满射。
+这为 V1 A2（RG 流）在 v23 中给出最锐利的最小翻译。
+
+### §18.4 G33：有限载体上振幅/因果分离（A 档）
+
+- `boolAxiomA`（G33a）：`C = Bool`，`compose = 异或` 满足 `AxiomA`。
+- `boolAxiomC`（G33b）：`amplitude(false)=1`、`amplitude(true)=-1`
+  单射、单位模、乘法性 ⟹ `AxiomC` 在**有限载体**上非空。
+- `bool_amplitude_pow_two`（G33c）：振幅是二次单位根——与 G19
+  「无限无右作用元模型上振幅不可为有限阶根」形成正面对照。
+- `bool_no_causal_layer`（G33d）：同一载体上层不存在（G7）。
+- `amplitude_without_causality`（G33e）：两层**逻辑独立**，G7 的限制
+  不是空真。
+
+**判定**：G29–G33 全部 **A 档**（机检，无新增公设）。
+
+### §18.5 工具层记录（本轮唯一阻塞）
+
+原计划用 `C : ZMod n` + `ZMod.stdAddChar`（Mathlib
+`Analysis/SpecialFunctions/Complex/CircleAddChar`）给出一般 `n` 版本。
+在 WSL `Ubuntu_24.04.1_LTS` + `/mnt/d` 上，该导入触发 Mathlib 代数塔
+（`RingTheory/Jacobson/Radical`、`Spectrum/Maximal/Defs` 等）大规模
+重编译；单模块构建运行超过 30 分钟仍未结束（原始现象：`lake build
+CSQIT_V1Bridge.FiniteSeparation` 持续编译 Mathlib 模块，未进入本项目
+文件；已用 `pkill` 终止，未产出任何伪造结果）。
+
+处置：改为 `C = Bool` 的最小有限模型，只依赖既有已编译的 `Complex`，
+全部证明由 `cases` + `norm_num` 完成；分离结论不受影响（只需一个
+有限非空例子即可否定「振幅层要求无限载体」的空真性）。一般 `n`
+版本登记为未做。
+
+### §18.6 仍未解决（滚动更新）
+
+| 项 | 档位 | 本轮变化 |
+|---|---|---|
+| 任意 AxiomA 模型的 AxiomC 空间完整分类 | **未做** | 无变化 |
+| G28 双射的推广 | **未做** | 无变化 |
+| G30 二分的一般反命题（非全序 ⇒ 必不唯一） | **未做** | 新增登记；本轮只给出构造性反例 |
+| 有限载体 AxiomC 的一般 `n`（`ZMod n`）版本 | **未做（登记）** | 由 §18.5 工具层阻塞；`Bool`（n=2）已闭合分离结论 |
+| 多载体有色表示 | **未做** | 无变化（C 方向） |
+| V1 A5 测度刚性 / A1 全息涌现 / A3 纠缠熵 / 观察者层 | **C** | 无变化 |
+
+### §18.7 构建验收
+
+- 单模块：`OrderRigidity` 284s；`FiniteSeparation` 238s；均 0 error。
+- 全量：`LAKE_JOBS=1 lake build`（单进程）成功，**2353 jobs**，0 error。
+- 零新增 axiom、零 sorry；`CSQIT_W1` / `CSQIT_Enhanced` 内容零改动；
+  既有 V1Bridge 文件零改动（`lakefile.lean` 追加 2 行 roots）。
+
+### §18.8 Commit 日志
+
+- `5740a45 G29-G32: causal-order uniqueness dichotomy and RG-flow rigidity`
+- `983e608 G33: finite carrier with injective unit-root amplitude but no causal layer`
+
