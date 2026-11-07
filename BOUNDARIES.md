@@ -561,6 +561,10 @@ amplitude，唯一性是无条件的。
 
 - 单模块：`lake build CSQIT_V1Bridge.LayerWitness` 成功（265s）。
 - 全量：`lake build` 成功，**2342 jobs**（单进程、无并发构建命令）。
+- 依赖注记：最初用 `amplitude n = exp(i(n+1))` 需要 `Real.irrational_pi`，
+  会引入 `Analysis.Real.Pi.Irrational` 的测度/积分依赖树（缺 223 个模块）；
+  改为相位角 `π√2` 后只需 `√2` 无理（`NumberTheory.Real.Irrational`），
+  依赖缺口降到 3 个模块，构建可复现且更轻。
 - 新增模块含 8 条 theorem、2 个 def、2 个 instance，零 `sorry`、零 `axiom`；
   `CSQIT_W1` / `CSQIT_Enhanced` 与既有 V1Bridge 文件零改动
   （仅 `lakefile.lean` 加一行 root）。
