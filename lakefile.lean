@@ -84,5 +84,6 @@ lean_lib CSQIT_V1Bridge where
     `CSQIT_V1Bridge.GaugeAndEndo,
     `CSQIT_V1Bridge.OperadImpossibility,
     `CSQIT_V1Bridge.AxiomCClassification,
-    `CSQIT_V1Bridge.ColoredOperadNoGo
+    `CSQIT_V1Bridge.ColoredOperadNoGo,
+    `CSQIT_V1Bridge.GeneralModelClassification
   ]
