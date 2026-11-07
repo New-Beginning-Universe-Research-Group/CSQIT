@@ -78,5 +78,6 @@ lean_lib CSQIT_V1Bridge where
     `CSQIT_V1Bridge.CausalLayerSharpening,
     `CSQIT_V1Bridge.LayerWitness,
     `CSQIT_V1Bridge.StructuralLimits,
-    `CSQIT_V1Bridge.CausalSetWitness
+    `CSQIT_V1Bridge.CausalSetWitness,
+    `CSQIT_V1Bridge.NonTotalModel
   ]
