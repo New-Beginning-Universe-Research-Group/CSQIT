@@ -2,7 +2,7 @@
 ================================================================================
 CSQIT_V1Bridge — 第一代（V1.0 → V7.1.1）与 v23 的接口检验
 模块: CSQIT_V1Bridge.OrderAndFixedPoint
-版本: v0.1.0（2026-11-06）
+版本: v0.2.0（2026-11-07）
 ================================================================================
 
 本模块只做两件事，均为否定性结论（no-go），不新增任何公设：
@@ -22,6 +22,8 @@ CSQIT_V1Bridge — 第一代（V1.0 → V7.1.1）与 v23 的接口检验
       这里用一个合法的 AxiomA 模型（compose α β := α+β+1）证明存在性
       不是 AxiomA 的推论；再给出一个存在不动点的模型，说明该性质是
       模型依赖的，而不是可导的公理后果。
+      另给同一反例在**极简五字段** `CompilerAxiom` 上的版本，直接对应
+      「存在性在现有五字段下不可导出」。
 
 纪律：零新增 axiom、零 sorry；只 import 既有模块；
       不修改 CSQIT_W1 / CSQIT_Enhanced 的任何文件。
@@ -168,5 +170,39 @@ theorem fixed_point_exists_in_some_model :
     ∃ A : AxiomA ℕ ℕ, ∃ α : ℕ, A.compose α α = α := by
   refine ⟨addModel, 0, ?_⟩
   rfl
+
+/- 同一结论在极简五字段 `CompilerAxiom` 上的版本。 -/
+
+/-- 五字段反例模型：`noFixModel` 的 `compose`/`input` 分量。
+    注意 `CompilerAxiom` 没有 `output`，故这里只填五个字段。 -/
+@[reducible]
+def noFixCA : CompilerAxiom ℕ ℕ where
+  compose := fun a b => a + b + 1
+  assoc := by
+    intro a b c
+    omega
+  input := fun _ => []
+  compose_input := by
+    intro a b
+    simp
+  input_nodup := by
+    intro a
+    simp
+
+/-- **G2（五字段版，W1）**：`CompilerAxiom` 的五个字段不保证自指不动点存在。
+    即「存在 α 使 α∘α = α」不是五字段的推论；V1.0 的 Banach 存在性
+    还需要收缩与完备，属于额外结构。 -/
+theorem no_uniform_fixed_point_five :
+    ¬ ∀ CA : CompilerAxiom ℕ ℕ, ∃ α : ℕ, CA.compose α α = α := by
+  intro h
+  rcases h noFixCA with ⟨α, hα⟩
+  have hα' : α + α + 1 = α := hα
+  omega
+
+/-- **五字段独立性见证（W1）**：左投影模型上每个 `α` 都是不动点，
+    故「有没有不动点」在五字段层面同样是模型性质。 -/
+theorem fixed_point_exists_in_some_compiler :
+    ∃ CA : CompilerAxiom ℕ ℕ, ∃ α : ℕ, CA.compose α α = α :=
+  ⟨leftProjection, 0, rfl⟩
 
 end CSQIT_V1Bridge
