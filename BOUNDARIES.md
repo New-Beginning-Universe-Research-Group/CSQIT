@@ -1338,4 +1338,85 @@ G29b/G29c/G29d/G30c 都成为 G34e/G34f 的实例。用户问题 (i) 的答案
 
 - （本轮）`G34: general causal-order uniqueness dichotomy (unique iff reach-total, all AxiomA models)`
 
+---
+
+## §20 第二十轮（2026-11-08）：振幅层的代数结构（G35）与粗粒化刚性（G36）
+
+本轮从 §19.4 的两条登记出发：「有限载体 AxiomC 的一般 `n`（`ZMod n`）
+版本」与「任意 AxiomA 模型的 AxiomC 空间完整分类」。新增模块
+`CSQIT_V1Bridge.AmplitudeStructure`，零新增 axiom、零 sorry，
+不修改 `CSQIT_W1` / `CSQIT_Enhanced` 与既有 V1Bridge 文件。
+
+### §20.1 G35：AxiomC 的代数约束（全部 A 档，任意模型）
+
+核心观察：`AxiomC` 把 `compose` 编码为一个到单位圆的**单射幺半同态**
+（`amplitude` 本身）。单位圆的可消性因此反向传递回 `C`，得到：
+
+- `compose_right_cancel`（G35a-1）：`α∘β = α∘γ ⟹ β = γ`。
+- `compose_left_cancel`（G35a-2）：`α∘β = γ∘β ⟹ α = γ`。
+  两条都**不需要交换性、不需要载体假设**；机制是 `comp_rule` +
+  `amplitude_ne_zero` + 复数的左/右消去，最后经 `amplitude_injective`。
+- `amplitude_eq_one_of_idempotent`（G35b-1）：`e∘e = e ⟹ amp e = 1`。
+- `compose_idempotent_eq_left` / `_eq_right`（G35b-2/3）：
+  **幂等元必是双边单位元**。这是本轮最实质的新结构：幂等元不是
+  「退化/吸收」，而是唯一可能的恒等；结合 `idempotent_unique`
+  （G35b-4），任意模型中幂等元至多一个，且它若存在就是单位元。
+- `exists_right_id_of_idempotent`（G35b-5）：幂等元本身即右作用元，
+  给 G5 `no_layer_when_idempotent` 一个直接的结构解释。
+
+### §20.2 有限载体：单位根与因果层不可能（G35c/G35d，全部 A 档）
+
+- `exists_identity_of_fintype`（G35c-1）：`[Fintype C] [Nonempty C]` +
+  `AxiomC` ⇒ **存在双边单位元**。证明只用消去律与
+  `Finite.injective_iff_surjective`（「有限可消幺半群是群」的弱形式），
+  不引入 `Group` 类型类、不引入 `ZMod`。
+- `not_no_right_id_of_fintype`（G35c-2）：有限模型上「无右作用元」
+  为假 ⇒ 由 G34-pre，**有限载体上不存在因果层**。这与 G7 的有限半群
+  幂等元论证是两条独立路径：本条只经振幅层的消去律。
+- `amplitude_is_root_of_unity_of_fintype`（G35d-4）：有限载体 +
+  `AxiomC` ⇒ 每个振幅都是单位根（`∃ n>0, amp α ^ n = 1`）。
+  机制：在 `C` 内对幂 `compPow` 做鸽笼得 `α^i = α^j`，取振幅、
+  写 `j = i + (j-i)`、对非零 `amp α ^ i` 消去。
+- `fintype_amplitude_structure`（G35d-5）：上述三条的结构总结。
+
+**这闭合了 §19.4 的「一般 `n` 有限载体版本」——不是补 `ZMod n`
+特例，而是任意有限载体的定理；因此 `Bool`（G33）只是实例。
+`ZMod`/代数塔的工具层阻塞（§18.5）被绕开，不再是未解决项。
+
+### §20.3 G36：振幅守恒映射的刚性（A 档）
+
+- `amplitude_preserving_map_injective`（G36a）：若 `π : C → C'` 使
+  `amp' (π α) = amp α`，则 `π` 必为单射（不要求 `π` 保 `compose`）。
+- `amplitude_preserving_surjective_bijective`（G36b）：再加满射 ⇒ 双射。
+- `no_amplitude_merging`（G36c）：不存在合并两个不同振幅标签的映射。
+
+**结论（对 V1 A2 RG 流的最小翻译）**：任何「保持振幅标注」的粗粒化
+都退化为重标号（双射），不能减少状态数。这与 G31/G32（见证模型上
+满射自同态 = 恒等）互补：那条限制在**同载体自同态**，本条对任意
+**跨载体映射**成立，且不需要 `compose` 保持。RG 若要非平凡，必须
+不保持振幅标注——这一点现在有了精确的否定形态。
+
+### §20.4 仍未解决（滚动更新）
+
+| 项 | 档位 | 本轮变化 |
+|---|---|---|
+| 任意 AxiomA 模型的 AxiomC 空间完整分类 | **未做** | 由「无结构信息」降为「结构约束已完整（消去/幂等=单位/有限⇒挠）」；集合级枚举仍开放 |
+| G28 双射的推广 | **未做** | 无变化 |
+| 有限载体 AxiomC 的一般 `n`（`ZMod n`）版本 | **已闭合（A）** | 升级为任意有限载体（G35d），不再需要 `ZMod` 塔 |
+| 多载体有色表示 | **未做** | 无变化（C 方向） |
+| V1 A5 测度刚性 / A1 全息涌现 / A3 纠缠熵 / 观察者层 | **C** | 无变化；G36 只给「保持振幅 ⇒ 无粗粒化」的最小翻译，不是完整 A5 |
+
+### §20.5 构建验收
+
+- 单模块：`lake build CSQIT_V1Bridge.AmplitudeStructure` 成功，0 error，
+  计时重建 **255s**（2 轮修复迭代：`mul_left_cancel₀` 的 `M₀ := ℂ`
+  显式化、幂等元↔单位元方向）。
+- 全量：`LAKE_JOBS=1 lake build`（单进程）成功，**2355 jobs**，0 error。
+- 零新增 axiom、零 sorry；`CSQIT_W1` / `CSQIT_Enhanced` 与既有
+  V1Bridge 文件零改动（`lakefile.lean` 追加 1 行 root）。
+
+### §20.6 Commit 日志
+
+- （本轮）`G35-G36: amplitude layer algebraic structure and coarse-graining rigidity`
+
 

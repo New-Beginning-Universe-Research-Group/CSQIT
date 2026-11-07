@@ -415,4 +415,43 @@ V1Bridge 文件。
 `CSQIT_W1` / `CSQIT_Enhanced` 与既有 V1Bridge 文件零改动
 （`lakefile.lean` +1 root）。
 
+## 第二十轮（2026-11-08）：振幅层代数结构与粗粒化刚性（G35–G36）
+
+新增 `CSQIT_V1Bridge.AmplitudeStructure`。核心观察：`AxiomC` 的
+`amplitude` 是一个到单位圆的单射幺半同态，单位圆的可消性反向传递
+回 `compose`。零新增 axiom、零 sorry。
+
+| 命题 | 档位 | Lean 证据 | 说明 |
+|---|---|---|---|
+| 右消去律 | **A（已证 Forced）** | `compose_right_cancel` | 任意模型；`comp_rule` + 非零消去 + 单射 |
+| 左消去律 | **A（已证 Forced）** | `compose_left_cancel` | 不需要交换性 |
+| 幂等元振幅 = 1 | **A（已证 Forced）** | `amplitude_eq_one_of_idempotent` | 任意模型 |
+| 幂等元是左/右单位元 | **A（已证 Forced）** | `compose_idempotent_eq_left/_right` | 幂等 ⇒ 双边恒等 |
+| 幂等元唯一 | **A（已证 Forced）** | `idempotent_unique` | 至多一个幂等元 |
+| 幂等元即右作用元 | **A（已证 Forced）** | `exists_right_id_of_idempotent` | 解释 G5 障碍 |
+| 有限载体 ⇒ 双边单位元 | **A（已证 Forced）** | `exists_identity_of_fintype` | 经典有限可消幺半群论证，不用 Group |
+| 有限载体 ⇒ 无因果层 | **A（已证 Forced）** | `not_no_right_id_of_fintype` | 与 G7 独立的第二条路径 |
+| 有限载体 ⇒ 振幅是单位根 | **A（已证 Forced）** | `amplitude_is_root_of_unity_of_fintype` | 任意有限载体，不只 `Bool`/`ZMod n` |
+| 结构总结 | **A（已证 Forced）** | `fintype_amplitude_structure` | 上三条合取 |
+| 振幅守恒映射单射 | **A（已证 Forced）** | `amplitude_preserving_map_injective` | 跨载体，不要求保 `compose` |
+| 振幅守恒满射 ⇒ 双射 | **A（已证 Forced）** | `amplitude_preserving_surjective_bijective` | 无非平凡粗粒化 |
+| 无振幅合并 | **A（已证 Forced）** | `no_amplitude_merging` | G36 的否定形态 |
+
+**决定性更新**：
+
+- **§19.4「一般 n 有限载体（`ZMod n`）」闭合（A）**：不再需要
+  `ZMod` 代数塔；定理对任意有限载体成立。`Bool`（G33）成为实例。
+- **幂等元语义反转**：幂等元不是退化/吸收，而是**唯一可能的单位元**；
+  这把「有限载体不能承载因果层」与「有限载体必有单位元」统一到
+  同一机制：`AxiomC` 的消去律 + 有限性 ⇒ 恒等 ⇒ 右作用元。
+- **RG 的最小否定形态**：任何保持振幅标注的跨载体粗粒化必为双射。
+  非平凡 RG 必须放弃振幅标注，而不是放弃 compose 保持。
+
+未解决：任意 `AxiomA` 模型上 AxiomC 空间的集合级完整枚举（结构约束
+已完整，计数/参数化仍开放）；G28 双射推广；多载体有色表示（C）。
+
+构建验收：单模块 255s、0 error；`LAKE_JOBS=1 lake build` 全量
+**2355 jobs**、0 error；零新增 axiom、零 sorry；既有文件零改动
+（`lakefile.lean` +1 root）。
+
 
