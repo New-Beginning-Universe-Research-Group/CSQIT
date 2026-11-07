@@ -286,3 +286,47 @@ V1Bridge 文件。
 全量单进程成功。`CSQIT_W1` / `CSQIT_Enhanced` 与既有 V1Bridge 文件零改动
 （`lakefile.lean` +2 roots）。
 
+## 第十七轮（2026-11-07）：一般模型上的 AxiomC 空间（G26–G28）
+
+承接上一轮新登记的未做项「一般模型上 AxiomC 分类」。本轮新增模块
+`GeneralModelClassification.lean`（G26 一般障碍 + G27 加法模型完全
+分类 + G28 分类空间双射），零新增 axiom、零 sorry，不修改
+`CSQIT_W1` / `CSQIT_Enhanced` 与既有 V1Bridge 文件。
+
+| 命题 | 档位 | Lean 证据 | 说明 |
+|---|---|---|---|
+| 幂等元必映到 1 | **A（已证 Forced）** | `amplitude_eq_one_of_idempotent` | 任意模型、任意载体；乘法性 + 非零消去 |
+| 左单位元映到 1 | **A（已证 Forced）** | `amplitude_eq_one_of_left_unit` | 幂等元的特例 |
+| 左吸收元 ⟹ AxiomC 空间为空 | **A（已证 Forced）** | `no_axiomC_of_left_absorbing` | 非平凡载体；全部振幅被迫为 1，与单射矛盾 |
+| 右吸收元 ⟹ AxiomC 空间为空 | **A（已证 Forced）** | `no_axiomC_of_right_absorbing` | 对称机制 |
+| 两个不同幂等元 ⟹ 空间为空 | **A（已证 Forced）** | `no_axiomC_of_two_idempotents` | 两者都被迫到 1 |
+| 左吸收模型空空间（具体实例） | **A（已证 Forced）** | `no_axiomC_leftAbsorbing` | `leftAbsorbingAxiomA`（`compose a b = a`，leftProjection 的 AxiomA 版） |
+| 加法模型分类主引理 | **A（已证 Forced）** | `amplitude_eq_pow_of_add` | `amplitude n = (amplitude 1)^n`；幂等元 0 迫 `amplitude 0 = 1`，参数退到 1 处 |
+| 加法模型单射判据 | **A（已证 Forced）** | `injective_pow_zero_iff_not_root` | `n ↦ c^n` 单射 ⟺ `c` 非单位根 |
+| 加法模型构造方向 | **A（已证 Forced）** | `addPowAxiomC` | `@[reducible]` def，广义到任意 `compose a b = a+b` 模型 |
+| 加法模型相等判据 | **A（已证 Forced）** | `axiomC_add_eq_iff_one_eq` | 相等 ⟺ 1 处振幅相等；数据无冗余 |
+| 加法模型作用量参数化 | **A（已证 Forced）** | `actionPhase_addPowAxioC_smul` | `S(n) = n • S(1)`（对照 G24e 平移一位） |
+| 加法模型非空性 | **A（已证 Forced）** | `addAxiomCOfWitness` | 见证参数 `exp(iπ√2)` 给出具体成员 |
+| 平移映射 add → witness | **A（已证 Forced）** | `shiftAxiomC` | `(shift χ)(n) = χ(n+1)` |
+| 平移映射 witness → add | **A（已证 Forced）** | `unshiftAxiomC` | `(unshift ψ)(n) = ψ(0)^n`（显式 `@AxiomC.mk` 构造） |
+| 往返 I / II | **A（已证 Forced）** | `unshift_shiftAxiomC` / `shift_unshiftAxiomC` | 振幅函数层面互逆 |
+| 两分类空间同构 | **A（已证 Forced）** | `axiomC_shift_bijective` | 同一参数 c 的两种求值，振幅层无本质差异 |
+| 参数对应 | **A（已证 Forced）** | `shiftAxiomC_param` / `unshiftAxiomC_param` | 双射不改变 U(1) 相位数据 |
+
+**决定性更新**：
+
+- **AxiomC 空间呈三态结构（全部 A）**：空（含两个幂等元或吸收元的
+  模型，G26c/d/e）／单参数非空（witness：`c^(n+1)` 参数在 0；add：
+  `c^n` 参数在 1，G24+G27）／两非空空间同构（平移双射，参数不变，
+  G28）。振幅层「是什么」的答案不依赖具体模型形态——凡非空，就
+  是一个非单位根圆点的幂扫描。
+- **幂等元障碍解释参数点差异**：add 含幂等元 0 → `amplitude 0 = 1`
+  被迫 → 自由参数退到 1 处；witness 无幂等元 → 参数留在 0 处（G26a）。
+- **新登记未解决**：任意 AxiomA 模型的完整分类（非吸收、非加法型
+  开放）；G28 双射只连 witness 与 add；有限载体上 AxiomC 可非空
+  （参数必为单位根，与 G7「层要求无限载体」对照，未形式化）。
+
+构建验收：单模块 268s；`LAKE_JOBS=1 lake build` 全量单进程成功
+（2351 jobs，0 error）。`CSQIT_W1` / `CSQIT_Enhanced` 与既有 V1Bridge
+文件零改动（`lakefile.lean` +1 root）。
+

@@ -1037,3 +1037,105 @@ A 档——定义是本轮新增。
 - `963f4d6 G24: witness-compose AxiomC full classification (amplitude n = c^(n+1), injective iff c non-root-of-unity, S(n) = (n+1)•S(0))`
 - `34f55ed G25: colored operad unital representation no-go (faithful only if single color; two-color witness) [B-tier, new definition]`
 
+## §17 第十七轮（2026-11-07）：G26–G28 一般模型上的 AxiomC 空间
+
+本轮从 §16.4 新登记的未做项①「一般模型上 AxiomC 分类」出发：G24 只
+覆盖 witness compose（`a+b+1`），本模块把分类推进到一般模型层——
+给出一般**障碍**判据、第二个规范模型（加法 `a+b`）的**完全分类**、
+以及两个非空分类空间的**同构**。模块：
+`CSQIT_V1Bridge.GeneralModelClassification`（新增，v0.1.0）。
+
+### §17.1 G26：一般障碍定理（A 档，对任意 AxiomA 模型成立）
+
+无载体限制、无模型类假设（除 Nontrivial）：
+
+- `amplitude_eq_one_of_idempotent`（G26a）：幂等元必映到 1。
+  机制：`amp e = amp (e∘e) = amp e²`，非零消去。
+- `amplitude_eq_one_of_left_unit`（G26b）：左单位元映到 1。
+- `no_axiomC_of_left_absorbing`（G26c，空空间判据 I）：左吸收元存在
+  ⟹ AxiomC 空间为空（全部振幅被迫为 1，与单射矛盾）。
+- `no_axiomC_of_right_absorbing`（G26d，空空间判据 II）：右吸收元同理。
+- `no_axiomC_of_two_idempotents`（G26e，空空间判据 III）：两个不同
+  幂等元 ⟹ 空间为空。
+- `no_axiomC_leftAbsorbing`（G26f）：具体实例——左吸收模型
+  `leftAbsorbingAxiomA`（`compose a b = a`，即五字段 `leftProjection`
+  的 AxiomA 版）上 AxiomC 空间为空。
+
+### §17.2 G27：加法模型的完全分类（A 档）
+
+在 `compose a b = a + b` 的模型上（广义签名，不限于 `addModel`）：
+
+- `amplitude_eq_pow_of_add`（G27a，主引理）：任何 AxiomC 必有
+  `amplitude n = (amplitude 1)^n`。**与 witness 的结构差别**：加法
+  模型含幂等元 0，G26a 迫 `amplitude 0 = 1`，自由参数退到 1 处；
+  witness 无幂等元，参数留在 0 处。
+- `injective_pow_zero_iff_not_root`（G27b）：`n ↦ c^n` 单射 ⟺ `c`
+  非单位根（对照 G24b 的 `c^(n+1)` 版）。
+- `addPowAxiomC`（G27c，构造方向）：任何非单位根圆点 `c` 反向给出
+  合法 AxiomC（`@[reducible]` def，广义到任意加法型模型）。
+- `axiomC_add_eq_iff_one_eq`（G27d）：相等 ⟺ 1 处振幅相等——
+  数据无冗余，恰为一个圆上非单位根参数。
+- `actionPhase_addPowAxioC_smul`（G27e）：`S(n) = n • S(1)`（对照
+  G24e 的 `(n+1) • S(0)`：平移一位，参数点从 0 换到 1）。
+- `addAxiomCOfWitness`（G27f，非空性）：见证参数 `exp(iπ√2)` 给出
+  具体成员。
+
+### §17.3 G28：分类空间双射（A 档）
+
+witness 空间与 add 空间由「单点平移」互为逆：
+
+- `shiftAxiomC`（G28a）：`(shift χ)(n) = χ(n+1)`，add → witness。
+- `unshiftAxiomC`（G28b）：`(unshift ψ)(n) = ψ(0)^n`，witness → add。
+- `unshift_shiftAxiomC` / `shift_unshiftAxiomC`（G28c/d）：往返为 id
+  （振幅函数层面）。
+- `axiomC_shift_bijective`（G28e）：shift 是双射——**两个分类空间
+  同构**：同一参数 c 的两种求值（`c^n` 与 `c^(n+1)`），振幅层无
+  本质差异。
+- `shiftAxiomC_param` / `unshiftAxiomC_param`（G28f）：参数对应——
+  两个空间的参数是**同一个** c，双射不改变 U(1) 相位数据。
+
+**判定**：G26/G27/G28 全部 **A 档**（既有 AxiomA/AxiomC/addModel/
+witnessAxiomA 定义上直接陈述并机检；`leftAbsorbingAxiomA` 是具体
+模型 def，不是公设）。零新增 axiom、零 sorry。
+
+### §17.4 结构性结论：AxiomC 空间的三态分类
+
+| 模型形态 | AxiomC 空间 | 判定 |
+|---|---|---|
+| 含两个不同幂等元 / 左或右吸收元 | **空** | G26c/d/e（A） |
+| witness compose（`a+b+1`，无幂等元） | 单参数 `c^(n+1)`，c ∈ 圆∖单位根，参数在 0 | G24（A） |
+| 加法 compose（`a+b`，含幂等元 0） | 单参数 `c^n`，参数在 1 | G27（A） |
+| witness 与 add 之间 | **同构**（平移双射，参数不变） | G28（A） |
+
+信息增益：1) G24 的分类从单一模型推广为「一般障碍判据 + 两个规范
+非空模型完全分类 + 两空间同构」；2) 幂等元障碍（G26a）结构性地
+解释了 witness 与 add 的参数点差异（0 vs 1）；3) 「平移一层」不
+改变振幅层的本质内容——U(1) 相位数据在双射下保持。
+
+### §17.5 仍未解决（滚动更新）
+
+| 项 | 档位 | 本轮变化 |
+|---|---|---|
+| 任意 AxiomA 模型的 AxiomC 空间完整分类 | **未做** | 障碍判据 + 两个规范模型分类 + 同构已闭合主体；非吸收、非加法型模型的分类开放 |
+| G28 双射的推广 | **未做** | 只连接 witness 与 add，不推广到任意模型对 |
+| 有限载体上 AxiomC（ℤ/n 型） | **未做（登记）** | 有限载体上 AxiomC 可非空（参数必为单位根），与 G7「层要求无限载体」对照；未形式化 |
+| 多载体有色表示 | **未做** | 无变化（§16.4 登记，C 方向） |
+| V1 A5 测度刚性 / A2 RG 流 / A1 全息涌现 / A3 纠缠熵 / 观察者层 | **C** | 无变化 |
+
+### §17.6 构建验收
+
+- 单模块：`lake build CSQIT_V1Bridge.GeneralModelClassification` 成功（268s）。
+- 全量：`LAKE_JOBS=1 lake build`（单进程）成功，**2351 jobs**，0 error。
+- 零新增 axiom、零 sorry；`CSQIT_W1` / `CSQIT_Enhanced` 与既有 V1Bridge
+  文件零改动（`lakefile.lean` 追加 1 行 root）。
+- 工具层经验（记录）：①`@[implicit_reducible]` 的 def 在 default 透明度
+  下不展开（rfl/show 穿不过），需 default 展开（如 `unshiftAxiomC_amplitude`
+  的 rfl）的 def 必须用 `@[reducible]`；②`where` 语法糖对 class 结果类型
+  触发实例合成——结果类型含非注册实例常量（`addModel`）时合成器错拿
+  `witnessAxiomA` 而失败，修法：广义化 `{A : AxiomA ℕ ℕ}`（fvar 成为
+  局部实例）或改用显式 `@AxiomC.mk` 构造。
+
+### §17.7 Commit 日志
+
+- `cead8a3 G26-G28: AxiomC space on general models (idempotent/absorbing obstructions, add-model full classification c^n, witness=add shift bijection)`
+
