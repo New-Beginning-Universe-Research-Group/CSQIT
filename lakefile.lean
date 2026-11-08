@@ -94,5 +94,6 @@ lean_lib CSQIT_V1Bridge where
     `CSQIT_V1Bridge.AmplitudeRigidity,
     `CSQIT_V1Bridge.AxiomCRigidity,
     `CSQIT_V1Bridge.FreeModel,
-    `CSQIT_V1Bridge.V23Interface
+    `CSQIT_V1Bridge.V23Interface,
+    `CSQIT_V1Bridge.OrderMaximality
   ]
