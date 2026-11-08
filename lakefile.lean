@@ -92,5 +92,6 @@ lean_lib CSQIT_V1Bridge where
     `CSQIT_V1Bridge.AmplitudeStructure,
     `CSQIT_V1Bridge.LayerIndependence,
     `CSQIT_V1Bridge.AmplitudeRigidity,
-    `CSQIT_V1Bridge.AxiomCRigidity
+    `CSQIT_V1Bridge.AxiomCRigidity,
+    `CSQIT_V1Bridge.FreeModel
   ]
