@@ -1675,5 +1675,181 @@ norm_one 是纯的值域约束——它把 amplitude 值域限定在单位圆 U(
 
 - （本轮）`G41: AxiomC monoid rigidity comes from comp_rule + amplitude_injective + amp≠0 (norm_one is pure value-range constraint)`
 
+---
+
+## §24 第二十四轮：见证模型泛性质、v23 有限模型接口、因果序导出谱（G42–G44）
+
+### §24.0 本轮定位
+
+上一轮（G41）终点：AxiomC 的幺半群刚性来自三字段；四个未解决项为
+AxiomC 存在性充要条件、G40 四格分类、V1 A1/A2/A5。
+
+本轮不再重复「振幅 → compose」的模型内刚性，转向两个此前只在抽象
+模型上回答过的问题：
+
+1. **V1 的组合链本身是什么范畴对象？**（G42）
+2. **V1 的因果层与振幅层能否架在 v23 的真实有限模型上？**（G43）
+3. **因果序的「导出谱」是否闭合到最大元？**（G44）
+
+三问全部给出 A 档结论；其中两个是否定性结论。
+
+### §24.1 G42：见证模型的泛性质（A 档）
+
+新增模块 `CSQIT_V1Bridge/FreeModel.lean`。
+
+| 定理 | 内容 | 档位 |
+|---|---|---|
+| `composePow_add` | `g^(a+b+1) = g^a ∘ g^b`（纯结合律） | A |
+| `witnessHom_classification` | 任意 `φ : ℕ → C` 满足 `φ(a+b+1)=φa∘φb` ⟹ `φ n = (φ 0)^(n+1)` | A |
+| `witnessHom_iff_composePow` | 上述为充要条件 | A |
+| `exists_witnessHom_of_element` | 每个 `g : C` 都实现一个同态 | A |
+| `witnessHom_unique_of_zero` | 同态由 `φ 0` 唯一决定 | A |
+| `composePow_amplitude` | 目标 AxiomC 时 `amp(g^(n+1)) = amp(g)^(n+1)` | A |
+| `witnessHom_amplitude` | 沿同态 `amp(φ n) = amp(φ 0)^(n+1)` | A |
+| `witnessHom_not_injective_periodic` | 非单射同态必周期（有限像） | A |
+
+**结构性结论**：
+
+- 见证模型 `(ℕ, a+b+1)` 是 v23 签名下的**单生成元自由半群**：
+  `n ↦ n+1` 把它同构到 `(ℕ⁺, +)`。`Hom(见证模型, C) ≃ C`。
+- 任意 RG 流的振幅是**单参数指数**，生成元相位决定整条流。
+- RG 像二分：无限载体上的 compose-同态必为单射；丢信息的流只能
+  落在有限（周期）像上。与 G36（保振幅满射 ⇒ 双射）互补。
+
+**边界**：G42 不涉及 `input`/`output`（AxiomA 已强制输入为空、
+输出取后者），因此分类的是 compose 层，不是完整五字段层。
+
+### §24.2 G43：v23 有限循环模型上的层判定（A 档，含否定）
+
+新增模块 `CSQIT_V1Bridge/V23Interface.lean`。
+
+首次把 v23 的**真实模型**（`Fin 7`、`Fin 8`，compose = 模 n 加法）
+接入 W1 的 `AxiomA / AxiomC` 签名：
+
+| 定理 | 内容 | 档位 |
+|---|---|---|
+| `instAxiomAFin` | `Fin n` 的循环 compose 满足全部 AxiomA 条款 | A |
+| `instAxiomCFin` | 复用增强层 `cyclicAmplitude` 满足全部 AxiomC 条款 | A |
+| `fin_zero_right_absorbing` | `0` 是右作用元（必要条件失效） | A |
+| `fin_no_causal_layer` | `Fin n` 上**不存在** V1 因果-振幅层 | A（否定） |
+| `v23Finite_amplitude_without_causality` | 振幅层可架 ∧ 因果层不可架 | A |
+| `fin7_/fin8_...` | 两个 v23 主体实例的具体判定 | A |
+| `v23Finite_layer_requires_infinite` | 层存在 ⟹ 载体无限 | A |
+
+**判定**：这不是 D 档「v23 与 V1 冲突」，而是——**振幅层可以作为
+独立结构层架在 v23 有限模型上（建设性），因果层不能（否定性）**。
+机制是 G7：有限半群必有幂等元，幂等元与 `compat` 冲突。此前
+`no_layer_of_fintype` 只在注释里声称「在 Fin 7 上恒为空」，本轮
+补上了 `Fin 7 / Fin 8` 的 `AxiomA + AxiomC` 实例与实例化证明。
+
+**边界**：`Fin n` 上的 `AxiomC` 依赖增强层既有 `cyclicAmplitude`
+三条款，不含新数学；G43 不讨论 `totalClosure = 420` 的素基底结构
+本身，只讨论其有限循环编织模型。
+
+### §24.3 G44：因果序导出谱的闭合（A 档，否定式）
+
+新增模块 `CSQIT_V1Bridge/OrderMaximality.lean`。
+
+| 定理 | 内容 | 档位 |
+|---|---|---|
+| `no_upper_bound_of_opposite_edges` | 方向相反的两条边排除一切共同上界（纯序论） | A |
+| `no_maximal_compatible_order` | 相容序集合**无最大元**（存在反向边时） | A（否定） |
+| `pair_two_compatible_orders_opposite` | 乘积模型上有两条方向相反的相容严格偏序 | A |
+| `not_universally_total` | 「纯 AxiomA ⇒ ρ 全序」为假（乘积模型反例） | A（元定理） |
+
+与 G34 合并，因果序问题完全闭合为五格表：
+
+| 问题 | 答案 | 档位 |
+|---|---|---|
+| ρ 是否由 compose 导出？ | 是，定义性导出，无需公设 | A |
+| 是否有典范最小相容序？ | 有，即 ρ | A |
+| 是否唯一？ | 仅当 ρ 全序 | A |
+| 是否有典范最大相容序？ | 一般没有 | A |
+| 全序性能否普遍导出？ | 不能（乘积模型反例） | A |
+
+**直接回答**：因果偏序**可以**从现有结构导出，但只能导出**最小的
+那一个（ρ）**；不能导出唯一的那个，也不能导出最大的那个。
+「唯一导出」等价于额外假设 ρ 全序——这已不在 `AxiomA` 签名内。
+
+### §24.4 与 V1 历史主张的对照（重要）
+
+据 `D:\CSQIT历史脉络\21_第一代理论结构清点.md` §4.1 的史料：
+
+- V4.0 公理 A1.1 原文声称「因果性由 operad 结构**自动保证，无需额外
+  假设**」（F11 L121）。
+- 该断言在 V4.0 **未被证明**；V7.1.1 把它降级/提升为**公理 3
+  （因果性）**，等于承认它不是免费的。
+
+本轮 G44d 给出这条历史降级的**形式化根据**：
+
+> 不存在「纯 AxiomA（operad 组合签名）⇒ 因果序全序」的普遍定理；
+> 乘积模型是 A 档反例。
+
+因此 V4.0 的「自动保证」在抽象签名下为**假**，V7.1.1 的降级是
+**必要的**，不是保守化措辞。这是本轮最重要的历史-形式化交叉结论。
+
+- V4.1 进一步声称作用量 `S` 只依赖因果集的「偏序同伦类」。
+  G44b/G44c 表明：相容序集合一般**无最大元**，且可含方向相反的边，
+  所以「偏序同伦类」不是一个能从 operad 数据唯一确定的典范对象；
+  该主张至多属于 C 档（诠释假设），不是可导出结论。
+- V1 A1.2（全息涌现，近似等距函子）与 A1.3（路径积分/测度）本轮
+  未触碰，仍为 **C**；A5（测度刚性）仍为 **C**。
+
+### §24.5 边界与未解决（更新）
+
+1. **AxiomC 存在性充要条件**仍未闭合（仍需交换幺半群表示理论）。
+2. **G40 四格完整分类**仍未闭合。
+3. **V1 A1/A2/A5** 仍为 **C**。
+4. G42 只分类 compose 层；把 `input/output` 一并纳入的「完整同态」
+   未定义。
+5. G43 的 `Fin n` 实例只覆盖循环编织；素基底 × 闭包 × Ω 和的
+   非循环部分未接入。
+6. **外部并发**：本轮期间检测到工作区存在非本轮的外来改动：
+   7 个 `CSQIT_W1` 文件被改为 docstring-only（删除「W1 严格」标签），
+   且 `CSQIT_Enhanced/PeriodicTable.lean` 处于未跟踪状态。
+   注意：`PeriodicTable` 的 lakefile root **早在 `cd0ab55` 就已存在**，
+   不是本轮或该会话新增；该文件从未被 git 跟踪。这些改动未由本轮
+   提交、也未由本轮回退；全量构建的 job 数可能因此漂移。
+
+### §24.6 构建验收
+
+- 新增 3 个模块：`FreeModel.lean`、`V23Interface.lean`、
+  `OrderMaximality.lean`；`lakefile.lean` 追加 3 个 root。
+- 3 个模块均单模块 0 error、0 sorry、0 axiom。
+- `#print axioms`：仅 `[propext, Classical.choice, Quot.sound]`。
+- 既有 `CSQIT_W1` / `CSQIT_Enhanced` / 既有 V1Bridge 文件**零改动**
+  （外部会话的改动不属于本轮）。
+- 全量 `LAKE_JOBS=1 lake build` 结果见 §24.7；若因外部并发导致
+  失败，原始报错逐字记录。
+
+### §24.7 构建与并发记录
+
+- G42 单模块：通过（0 error）。
+- G43 单模块：通过（0 error）。
+- G44 单模块：通过（0 error）。
+- 首次后台全量构建遇到 `CSQIT_V1Bridge.CausalSetWitness` 失败，
+  但该文件本轮未改动；同时检测到另一会话正在重写 7 个 W1 文件，
+  判定为**并发 olean 竞争**，已停止本轮后台构建并改为单进程重跑。
+- 单进程全量构建（外部改动为 docstring-only）：
+  `Build completed successfully (2361 jobs)`，0 error。
+  末段日志：
+  ```
+  ⚠ [2359/2361] Built CSQIT_V1Bridge.OrderMaximality (148s)
+  ✔ [2360/2361] Built CSQIT_V1Bridge.AmplitudeRigidity (147s)
+  Build completed successfully (2361 jobs).
+  ```
+  （`⚠` 为本轮代码的一处 unused variable 警告，已随后清除；
+  重编该模块后仍残留一条 `OrderUniqueness.lean:249:42: unused variable z`，
+  该文件属既有 G34 轮次代码，按「既有声明不动」纪律未作修改。）
+- 说明：由于外部会话把 7 个 `CSQIT_W1` 文件改为 docstring-only，
+  W1 与下游 21 个 V1Bridge 模块的 olean 缓存全部失效并重编，
+  故本轮全量构建耗时显著长于历史轮次（单进程串行，总时长约 70 分钟）。
+
+### §24.8 Commit 日志
+
+- `G42: witness-model universal property Hom(witness,C) ~ C, amplitude single-parameter form, RG image dichotomy`
+- `G43: v23 Fin-n cyclic models instantiate AxiomA/AxiomC; amplitude layer realizable, causal layer provably absent (A)`
+- `G44: causal-order export spectrum closed — minimal rho always, unique only if total, no maximal order (A)`
+
 
 
