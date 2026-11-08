@@ -523,3 +523,79 @@ Pachner 不变性）仍为 **C**。
 +1 root）。
 
 
+## 第二十三轮（2026-11-08）：AxiomC 的幺半群刚性精确来源（G41）
+
+### 本轮目标
+
+确认 AxiomC 对 compose 的全部结构约束（交换、消去律、幂等元判据、
+吸收元障碍）是否真的来自**所有四个字段**，还是可以精确收缩。
+具体：norm_one（单位模约束 ‖amp α‖ = 1）到底是不可替代的结构
+公设，还是可以剥离的纯值域约束？
+
+### 判定过程（纯数学，无新增公设）
+
+1. 检查 G14（compose 交换）的证明：
+   - 用了 `comp_rule` + `amplitude_injective` + `mul_comm`
+   - **没用到 amp ≠ 0**（只比较相等，不需要消去）
+   - **没用到 norm_one**
+   - 判定：A
+
+2. 检查 G26a（幂等元必映到 1）的证明：
+   - 用了 `comp_rule` + `mul_left_cancel₀ (amplitude_ne_zero e)`
+   - `amplitude_ne_zero` 来自 norm_one，但如果我们显式加 amp ≠ 0，
+     证明不需要 norm_one
+   - 判定：A
+
+3. 检查 G35（消去律）的证明：
+   - 用了 `comp_rule` + `mul_left_cancel₀ (amplitude_ne_zero α)` +
+     `amplitude_injective`
+   - amp ≠ 0 来自 norm_one，但显式加 amp ≠ 0 后不需要 norm_one
+   - 判定：A
+
+4. 检查 G38/G39 的证明：
+   - 同样用 comp_rule + injective + amp ≠ 0，不需要 norm_one
+   - 判定：A
+
+5. 构造 WeakAxiomC 类（去掉 norm_one，显式保留 amp ≠ 0）：
+   - WeakAxiomC 模型自动继承 G14/G26/G35 的全部结论
+   - 完整 AxiomC 模型自动是 WeakAxiomC 模型（norm_one → amp ≠ 0）
+   - 判定：A
+
+6. 哪些性质只在完整 AxiomC（不在 WeakAxiomC）上成立？
+   - 值域是 U(1) 而非 ℂ*：是（norm_one 定义）
+   - additive/witness 模型 amplitude 参数化 c^(n+1)（c ∈ U(1)）：
+     是（值域约束的直接推论）
+   - 有限载体 amplitude 为单位根：是（来自 ‖amp‖ = 1 + 有限性）
+   - 这些性质是 norm_one **独有的**——它们在 WeakAxiomC 上不成立
+   - 判定：性质本身 A；但"norm_one 是纯值域约束"这个结论 A
+
+### 本轮结论
+
+**AxiomC 对 compose 的全部幺半群约束**（交换 + 双消去律 + 幂等元唯一 +
+无吸收元 + 有限载体障碍）**完全来自三个字段**：
+`comp_rule + amplitude_injective + amp ≠ 0`。
+
+**norm_one 是纯的值域约束**——它把 amplitude 的值域从 ℂ* 收缩到
+U(1)，但不影响 amplitude 如何约束 compose 的结构。即便 amplitude
+允许取到任意非零复数（ℂ*），compose 仍然是交换、可消、幂等元
+唯一、无吸收元。
+
+这是一个可证的结构性发现：AxiomC 的四个字段中，只有三个贡献了
+对 compose 的约束；norm_one 是附加的值域选择。
+
+### 边界与未解决
+
+1. AxiomC 存在性充要条件仍未闭合（G26 必要条件 + G27/G24 充分条件
+   但仅对特定模型类；一般交换幺半群分类涉及表示理论）
+2. G40 四格完整分类仍未闭合
+3. V1 A1/A2/A5 仍为 C
+4. norm_one 独有的性质（值域 U(1)、参数化形式、有限载体单位根）
+   在完整 AxiomC 上仍成立，本轮只是精确刻画了它们是值域约束的
+   结果而非结构约束的来源
+
+构建验收：单模块 252s、0 error；`LAKE_JOBS=1 lake build` 全量
+**2358 jobs**（+1）、0 error；新定理仅依赖
+`[propext, Classical.choice, Quot.sound]`；零 sorryAx、零新增公理；
+既有文件零改动（`lakefile.lean` +1 root）。
+
+

@@ -1580,3 +1580,100 @@ G20（同一 `compose` 上可有两个不同振幅），可知 `compose` 与
 - （本轮）`G38-G40: amplitude determines composition and causal layer (2x2 independence table completed)`
 
 
+## §23 第二十三轮（2026-11-08）：AxiomC 的幺半群刚性精确来源（G41）
+
+### §23.1 动机
+
+G14（compose 交换）、G26（障碍判据）、G35（消去律 + 有限载体障碍）、
+G38（compose 被 amplitude 钉死）、G39（因果层振幅判据）这些结论
+此前都在 **完整 AxiomC**（四字段：amplitude + norm_one + comp_rule +
+amplitude_injective）上证明。
+
+**核心问题**：这些幺半群结构性质到底来自 AxiomC 的哪个/哪些字段？
+norm_one（单位模约束，即 `‖amp α‖ = 1`）到底是不可替代的结构公设，
+还是一个可以单独剥离的值域约束？
+
+### §23.2 WeakAxiomC 的定义（G41a-0，无新增公设）
+
+**WeakAxiomC** 保留 AxiomC 的三个字段：
+- `amplitude : C → ℂ`
+- `comp_rule`（组合振幅 = 振幅乘积，即 `amp (α∘β) = amp α * amp β`）
+- `amplitude_injective`（单射）
+- `amplitude_ne_zero`（显式加上；从 norm_one 推出但在此作为独立前提）
+
+**去掉的**：`norm_one : ‖amp α‖ = 1`——把 amplitude 的值域从 U(1)
+（单位圆）放宽到 ℂ*（全体非零复数）。
+
+### §23.3 核心定理（全部 A 档）
+
+**G41a（弱 compose 交换）**：`comp_rule + injective + mul_comm`
+无条件推出 compose 交换。证明中**完全不涉及 amp ≠ 0**（只比相等），
+更不涉及 norm_one。
+
+**G41b-e（弱消去律与幂等元判据）**：`comp_rule + injective + amp ≠ 0`
+推出：
+- 幂等元 `e∘e = e` 必映到 1（G41b）
+- 至多一个幂等元（G41c）
+- 左消去律 `α∘β = α∘γ ⟹ β = γ`（G41d）
+- 右消去律 `α∘β = γ∘β ⟹ α = γ`（G41e）
+
+**G41f（弱吸收元障碍）**：非平凡载体上（`[Nontrivial C]`），
+`comp_rule + injective + amp ≠ 0` 推出无左/右吸收元（G41f-1/2/3）。
+
+**G41（总结定理）**：一条 statement 打包上述全部核心结论：
+WeakAxiomC 模型上 compose 满足——交换、双消去律、幂等元唯一且必映到 1。
+
+**G41h-j（G38/G39 的 WeakAxiomC 版本）**：原 G38（compose 被 amplitude
+钉死）和 G39（因果层纯振幅判据）在 WeakAxiomC 上原样成立，证明
+不需要 norm_one。
+
+**AxiomC 自动满足 WeakAxiomC**（instance `axiomC_implies_weakAxiomC`）：
+`norm_one` 推出 `amplitude_ne_zero`（|amp|² = 1 > 0），所以任何完整
+AxiomC 模型也是 WeakAxiomC 模型。
+
+### §23.4 信息增益
+
+**norm_one 不影响 compose 结构**。AxiomC 对 compose 的全部约束
+（交换 + 可消 + 幂等元唯一 + 无吸收元 + 有限载体障碍）完全来自
+`comp_rule + amplitude_injective + amp ≠ 0`。
+
+norm_one 是纯的值域约束——它把 amplitude 值域限定在单位圆 U(1)，
+但不影响 amplitude 如何约束 compose 的幺半群结构。即便 amplitude
+允许取到任意非零复数（ℂ*），compose 仍然是交换、可消、幂等元
+唯一、无吸收元。
+
+这把 "AxiomC 的结构刚性来自四个字段" 精确收缩为
+"来自三个字段（去掉 norm_one）"。
+
+### §23.5 边界
+
+1. **norm_one 独有的性质**（仍成立于完整 AxiomC 但不成立于 WeakAxiomC）：
+   - 值域是单位圆 U(1)（不是 ℂ*）
+   - additive/witness 模型的 amplitude 参数化 `c^(n+1)` 形式（c ∈ U(1)）
+   - 有限载体上振幅为单位根（G33 中 Bool 的 amplitude）
+   这些性质在 WeakAxiomC 上不成立，正是"norm_one 是额外值域约束"的证据。
+
+2. **AxiomC 存在性充要条件仍未闭合**：G26 给了障碍（必要条件），
+   G27/G24 给了加法/witness 模型的完全分类。但一般交换、可消、
+   无吸收元、无幂等元的幺半群上是否一定存在 AxiomC——这涉及
+   交换幺半群的表示理论，超出本轮范围。
+
+3. **G40 四格完整分类**仍未闭合（G41 没碰这个问题）。
+
+4. **V1 A1/A2/A5** 仍为 **C**。
+
+### §23.6 构建验收
+
+- 新增模块 `CSQIT_V1Bridge/AxiomCRigidity.lean`（单文件、约 270 行）
+  + 5 行 lakefile 改动（末尾追加 root）
+- 新模块 0 sorry、0 axiom
+- `LAKE_JOBS=1 lake build` 全量 **2358 jobs**（+1）、0 error
+- `#print axioms` 新定理仅依赖 `[propext, Classical.choice, Quot.sound]`
+- 既有 CSQIT_W1 / CSQIT_Enhanced / 既有 V1Bridge 文件 **零改动**
+
+### §23.7 Commit 日志
+
+- （本轮）`G41: AxiomC monoid rigidity comes from comp_rule + amplitude_injective + amp≠0 (norm_one is pure value-range constraint)`
+
+
+
