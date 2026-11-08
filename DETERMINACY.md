@@ -598,4 +598,75 @@ U(1)，但不影响 amplitude 如何约束 compose 的结构。即便 amplitude
 `[propext, Classical.choice, Quot.sound]`；零 sorryAx、零新增公理；
 既有文件零改动（`lakefile.lean` +1 root）。
 
+## 第二十四轮（2026-11-08）：见证模型泛性质、v23 有限模型层判定、因果序导出谱（G42–G44）
+
+### 本轮三问
+
+1. V1 的组合链（见证模型 `(ℕ, a+b+1)`）作为范畴对象是什么？
+2. V1 的因果层与振幅层能否架在 v23 的真实有限模型（`Fin 7`/`Fin 8`）上？
+3. 因果序的导出谱是否闭合到「最大元」？
+
+### 判定过程（无新增公设）
+
+1. **G42（A）**：定义组合幂 `composePow`，证明
+   `g^(a+b+1) = g^a ∘ g^b`（纯结合律），进而
+   - 任意同态 `φ` 满足 `φ n = (φ 0)^(n+1)`（`witnessHom_classification`）；
+   - 反向成立（`witnessHom_iff_composePow`）；
+   - 每个元素实现一个同态（`exists_witnessHom_of_element`）；
+   - 同态由 `φ 0` 唯一决定（`witnessHom_unique_of_zero`）。
+   即 `Hom(见证模型, C) ≃ C`：见证模型是 v23 签名下的单生成元自由半群。
+2. **G42e/f（A）**：目标承载 AxiomC 时振幅为单参数指数
+   `amp(φ n) = amp(φ 0)^(n+1)`；非单射同态必周期（`witnessHom_not_injective_periodic`），
+   因此无限载体上的 RG 流必单射。
+3. **G43（A，含否定）**：在 `Fin n` 上同时构造 `AxiomA` 与 `AxiomC`
+   实例（复用增强层 `cyclicAmplitude`），证明：
+   - `0` 是右作用元，层必要条件失效（`fin_zero_right_absorbing`）；
+   - `Fin n` 上不存在 V1 因果-振幅层（`fin_no_causal_layer`）；
+   - 合取判定：振幅层可架 ∧ 因果层不可架
+     （`v23Finite_amplitude_without_causality`，含 `Fin 7`/`Fin 8`）。
+4. **G44（A，否定式）**：
+   - 方向相反的两条边排除一切共同上界（`no_upper_bound_of_opposite_edges`）；
+   - 相容序集合无最大元（`no_maximal_compatible_order`）；
+   - 乘积模型上两条方向相反的相容严格偏序具体存在
+     （`pair_two_compatible_orders_opposite`）；
+   - 「纯 AxiomA ⇒ ρ 全序」为假（`not_universally_total`）。
+
+### 本轮结论
+
+**因果序的决定性谱闭合为五格**：
+
+| 问题 | 答案 | 档位 |
+|---|---|---|
+| ρ 是否由 compose 导出？ | 是（定义性，无需公设） | A |
+| 典范最小相容序？ | 存在，即 ρ | A |
+| 唯一？ | ⟺ ρ 全序 | A |
+| 典范最大相容序？ | 一般不存在 | A |
+| 全序性能否普遍导出？ | 不能（乘积反例） | A |
+
+因此：
+- **「因果序能从现有结构导出」只在最小序意义上成立**；
+  唯一导出需要额外假设 ρ 全序，这不在 `AxiomA` 签名内。
+- **v23 有限主体模型上，振幅层可以架、因果层不可以架**；
+  层存在严格蕴含载体无限。
+- 因果层的唯一性**不是复合的**：见证模型唯一，但其乘积不唯一。
+
+### 历史对照
+
+V4.0 公理 A1.1 声称「因果性由 operad 结构自动保证，无需额外假设」；
+V7.1.1 将其改为公理 3。G44d 为该降级提供形式化根据：
+抽象 `AxiomA` 签名下不存在全序性定理，乘积模型是 A 档反例。
+V4.1「S 只依赖偏序同伦类」也因此至多为 C 档。
+
+### 边界与未解决
+
+1. AxiomC 存在性充要条件仍未闭合（需交换幺半群表示理论）。
+2. G40 四格完整分类仍未闭合。
+3. V1 A1/A2/A5 仍为 C。
+4. G42 只分类 compose 层，未纳入 `input/output` 的完整同态。
+5. G43 仅覆盖 `Fin n` 循环编织，未接入素基底 × 闭包 × Ω 和的非循环部分。
+
+构建验收：三个新模块均 0 error、0 sorry、0 axiom；`#print axioms`
+仅 `[propext, Classical.choice, Quot.sound]`；全量单进程构建结果与
+外部并发记录见 `BOUNDARIES.md` §24.6–24.7。
+
 
