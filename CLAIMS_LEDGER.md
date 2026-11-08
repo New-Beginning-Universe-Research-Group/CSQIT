@@ -321,3 +321,41 @@
 构建验收：单模块 242s、0 error；`LAKE_JOBS=1 lake build` 全量
 **2357 jobs**、0 error；`#print axioms` 仅 `[propext, Classical.choice,
 Quot.sound]`；零 sorryAx。
+
+---
+
+## 11. 第二十四轮增量（2026-11-08，G42–G44）
+
+> 本节为增量附录，不改变 §0–§10 的 474 条基线＋前几轮增量；新增定理位于
+> 独立模块 `CSQIT_V1Bridge/FreeModel.lean`、`V23Interface.lean`、
+> `OrderMaximality.lean`，零新增 axiom、零 sorry，
+> `CSQIT_W1` / `CSQIT_Enhanced` 与既有 V1Bridge 文件零改动。
+> 注意：本轮期间工作区存在非本轮的外来改动——7 个 `CSQIT_W1` 文件
+> （docstring-only：删除「W1 严格」标签）与未跟踪的
+> `CSQIT_Enhanced/PeriodicTable.lean`；后者的 lakefile root 早存在于
+> `cd0ab55`，并非本轮新增。这些改动不属于本轮，本轮未提交也未回退。
+
+| # | 主张 | 档位 | 证据 |
+|---|---|---|---|
+| N15 | 见证模型是单生成元自由半群：任意同态 `φ` 由 `φ 0` 唯一决定，且 `φ n = (φ 0)^(n+1)`；`Hom(见证, C) ≃ C` | **A（已证）** | `composePow_add`、`witnessHom_classification`、`witnessHom_iff_composePow`、`exists_witnessHom_of_element`、`witnessHom_unique_of_zero` |
+| N16 | 目标承载 AxiomC 时，沿任意同态振幅是单参数指数：`amp(φ n) = amp(φ 0)^(n+1)` | **A（已证）** | `composePow_amplitude`、`witnessHom_amplitude` |
+| N17 | 从见证模型出发的非单射同态必为周期（有限像）；无限载体上的 RG 流必单射 | **A（已证）** | `witnessHom_not_injective_periodic` |
+| N18 | v23 有限循环模型 `Fin n`（`n≥1`）可同时实例化 `AxiomA` 与 `AxiomC`（振幅 = 增强层 `cyclicAmplitude`） | **A（已证）** | `instAxiomAFin`、`instAxiomCFin` |
+| N19 | `Fin n` 上 `0` 是右作用元；V1 因果-振幅层在 `Fin n` 上**不存在**；故 v23 有限主体上「振幅层可架 ∧ 因果层不可架」 | **A（已证，否定）** | `fin_zero_right_absorbing`、`fin_no_causal_layer`、`v23Finite_amplitude_without_causality`、`fin7_/fin8_...` |
+| N20 | 方向相反的两条相容边排除一切共同上界；因此相容序集合一般**无最大元** | **A（已证，否定）** | `no_upper_bound_of_opposite_edges`、`no_maximal_compatible_order`、`pair_two_compatible_orders_opposite` |
+| N21 | 「纯 AxiomA ⇒ ρ 全序」为假（乘积模型反例） | **A（已证，元定理）** | `not_universally_total` |
+
+**边界注记**：
+
+- N15/N16 只分类 compose 层；`input`/`output` 已由 AxiomA 强制
+  （输入空、输出取后者），未纳入「完整同态」。
+- N19 是**否定**，但不是 D 档冲突：本轮不主张 v23 与 V1 矛盾，
+  只判定 V1 因果层在 v23 有限主体上不可实例化；振幅层则成功实例化。
+- N20/N21 为 V4.0「因果性由 operad 自动保证」的历史降级
+  （V7.1.1 改为公理 3）提供形式化根据。
+- V1 A1/A2/A5 仍为 **C**；AxiomC 存在性充要条件、G40 四格分类
+  仍未闭合。
+
+构建验收：三个新模块均 0 error、0 sorry、0 axiom；`#print axioms`
+仅 `[propext, Classical.choice, Quot.sound]`；全量单进程构建结果与
+外部并发记录见 `BOUNDARIES.md` §24.6–24.7。
