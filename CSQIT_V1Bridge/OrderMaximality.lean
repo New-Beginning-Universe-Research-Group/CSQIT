@@ -74,7 +74,7 @@ theorem no_upper_bound_of_opposite_edges {C : Type*}
     因此不存在包含二者的相容序，更不存在相容序集合的最大元。
 
     注意这里连 `compat` 都不要求——结论对更弱的关系类也成立。 -/
-theorem no_maximal_compatible_order {M C : Type*}
+theorem no_maximal_compatible_order {C : Type*}
     {r₁ r₂ : C → C → Prop} {x y : C}
     (h₁ : r₁ x y) (h₂ : r₂ y x) :
     ¬ ∃ r : C → C → Prop,
