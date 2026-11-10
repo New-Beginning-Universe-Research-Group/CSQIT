@@ -109,3 +109,12 @@ lean_lib CSQIT_LayerTower where
     `CSQIT_LayerTower.AxiomCMaximality,
     `CSQIT_LayerTower.Potential
   ]
+
+/-! 层级切口探索（第 25 轮）。
+独立目录；不改 CSQIT_W1 / CSQIT_Enhanced / CSQIT_V1Bridge 任何文件；
+零新增 axiom、零 sorry。仅落地已能证的部分。 -/
+@[default_target]
+lean_lib CSQIT_LayerCuts where
+  roots := #[
+    `CSQIT_LayerCuts.Cuts
+  ]
