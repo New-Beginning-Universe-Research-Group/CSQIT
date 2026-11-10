@@ -360,7 +360,7 @@ theorem speedOfLight_current_eq :
   unfold speedOfLight_current speedOfLight
   rfl
 
-/-- **定理：光速比值公式**（W1 严格）。
+/-- **定理：光速比值公式**。
     两个闭包索引处的光速之比等于其 (n+1)² 的反比：
     c(n₁) / c(n₂) = ((n₂ + 1) / (n₁ + 1))²
 
@@ -384,7 +384,7 @@ theorem speedOfLight_same_n (n : ℕ) :
     speedOfLight n - speedOfLight n = 0 := by
   ring
 
-/-- **定理：最高相对光速（QCD 尺度 vs 当前宇宙）**（W1 严格）。
+/-- **定理：最高相对光速（QCD 尺度 vs 当前宇宙）**。
     c(8) / c(420) = (421/9)² ≈ 2188
 
     物理意义：在 QCD 尺度（n=8），光速约为当前宇宙的 2188 倍。

@@ -92,7 +92,7 @@ theorem alpha_level_angle :
      径向修正 = 1 + Δ·cos θ = 1 → Weaver 径向修正消失！
    ============================================================================ -/
 
-/-- **α⁻¹ 层级的 cos 为零**（W1 严格）。
+/-- **α⁻¹ 层级的 cos 为零**。
     
     由 alpha_level_angle 和 cos π/2 = 0 直接推出。 -/
 -- 层级：W1 严格（由 alpha_level_angle 与 cos(π/2) = 0 直接推出的纯三角恒等式）。
@@ -101,7 +101,7 @@ theorem cos_at_alpha_level :
   rw [alpha_level_angle]
   rw [Real.cos_pi_div_two]
 
-/-- **α⁻¹ 层级的 sin 为 1**（W1 严格）。
+/-- **α⁻¹ 层级的 sin 为 1**。
     
     sin(π/2) = 1 → 最大 CP 破坏相位。 -/
 -- 层级：W1 严格（由 alpha_level_angle 与 sin(π/2) = 1 直接推出的纯三角恒等式）。
@@ -168,7 +168,7 @@ theorem observerBridge_mkBase_eq_250_over_9 :
   simp only [observerBridge, Foundation.p1, Foundation.p2, Foundation.p3]
   norm_num
 
-/-- **α⁻¹ 分数部分 = 1 / observerBridge**（W1 严格定理）。
+/-- **α⁻¹ 分数部分 = 1 / observerBridge**。
     
     这建立了 MinimalCost 的数论结构与 observerBridge 的直接联系。 -/
 -- 层级：W1 严格（α⁻¹ 分数部分 9/250 与 observerBridge 250/9 互为倒数的纯代数恒等式，无额外前提）。

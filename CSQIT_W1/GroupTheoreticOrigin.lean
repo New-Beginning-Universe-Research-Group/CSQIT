@@ -173,7 +173,7 @@ theorem triangle_235_is_compact_hurwitz :
 theorem triangle_237_is_hyperbolic :
     (1 : ℚ) / 2 + 1 / 3 + 1 / 7 < 1 := by norm_num
 
-/-- **W1 严格**：三个 Hurwitz 三角群的类型两两不同 — 它们代表三角群的三种基本类型：
+/-- 三个 Hurwitz 三角群的类型两两不同 — 它们代表三角群的三种基本类型：
    球面 (>1), 紧 Hurwitz (>1 且是球面的边界), 双曲 (<1)。
    
    数学分类：所有三角群按和数分三类
@@ -192,7 +192,7 @@ theorem three_triangle_types_distinct :
           triangle_235_is_compact_hurwitz,
           triangle_237_is_hyperbolic⟩
 
-/-- **W1 严格**：三个三角群的最小有限商的阶 = {12, 60, 168}。
+/-- 三个三角群的最小有限商的阶 = {12, 60, 168}。
    
    这些阶是：
    · |A₄| = 12 = 2² × 3
@@ -210,7 +210,7 @@ theorem three_quotient_prime_factors :
     PSL27_order = 2^3 * 3 * 7 := by
   exact ⟨by decide, by decide, by decide⟩
 
-/-- **W1 严格**：三个三角群最小商的素因子并集 = 基底 P。
+/-- 三个三角群最小商的素因子并集 = 基底 P。
    
    这就完成了从 Hurwitz 三角群（纯群论）到基底 P = {2,3,5,7} 的完整推导链！
    

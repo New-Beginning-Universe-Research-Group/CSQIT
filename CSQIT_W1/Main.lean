@@ -28,7 +28,7 @@ variable {M C : Type*}
 variable [A : AxiomA M C] [Cx : AxiomC M C]
 variable [Finite C] [DecidableEq C]
 
-/-- **统一系统终极总结定理**（W1 严格，零 sorry）。
+/-- **统一系统终极总结定理**。
 
     (1) 核心坍缩：任何模型 input 必为空
     (2) 两面性二分：有限模型中因果面与信息面不可兼得
@@ -36,7 +36,7 @@ variable [Finite C] [DecidableEq C]
     (4) 群论闭包 = 420
     (5) 量子纠缠是等价关系
     (6) ΛCDM 三成分总和 = 1 -/
--- 层级：W1 严格（沿用本文件 docstring 口径；各分项均由既有定理直接合取，零 sorry）。
+-- 层级：W1 严格（各分项均由既有定理直接合取，零 sorry）。
 theorem csqit_w1_final_synthesis :
     (∀ α : C, A.input α = []) ∧
     ((∀ α β : C, A.output α = A.output β) ∨

@@ -48,7 +48,7 @@ variable {M C : Type*}
      6. 因此 input α = []
    ============================================================================ -/
 
-/-- **核心坍缩定理**（W1 严格，只需要 AxiomA）。
+/-- **核心坍缩定理**（只需要 AxiomA）。
     在任何满足 AxiomA 的模型中，所有规则的 input 列表为空。
 
     这是整个 CSQIT 理论中最深刻的结构性结果。
@@ -74,7 +74,7 @@ variable {M C : Type*}
 @[simp] theorem input_length_zero [A : AxiomA M C] (α : C) : (A.input α).length = 0 := by
   rw [input_must_be_empty α] <;> simp
 
-/-- **推论 2: 无因果输入原则**（No Causal Input Principle，W1 严格）。
+/-- **推论 2: 无因果输入原则**（No Causal Input Principle）。
     对任意规则 α 和关系元 x，x ∉ input α。
 
     物理诠释：离散时空中的规则不需要"外部信息"来产生因果效应。
