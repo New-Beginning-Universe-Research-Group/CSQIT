@@ -1851,5 +1851,97 @@ AxiomC 存在性充要条件、G40 四格分类、V1 A1/A2/A5。
 - `G43: v23 Fin-n cyclic models instantiate AxiomA/AxiomC; amplitude layer realizable, causal layer provably absent (A)`
 - `G44: causal-order export spectrum closed — minimal rho always, unique only if total, no maximal order (A)`
 
+## §26 第二十六轮（2026-11-11）：G38/G39 结构化收口 —— 结论是「已经到顶」
+
+（注：第二十五轮 `CSQIT_LayerCuts` 未在本文件登记，本节按代码注释中的轮次编号为 26。）
+
+新增单一模块 `CSQIT_Bridge/AmplitudeSemigroup.lean`（独立目录，只 import 既有模块）。
+**零新增 axiom、零 sorry；`CSQIT_W1` / `CSQIT_Enhanced` / 既有 V1Bridge 文件零改动，
+仅 `lakefile.lean` 追加 4 行 root。**
+
+### §26.1 核查结论：结构定理早已成立，本轮不重复
+
+开工前对既有 474 条声明做了逐条比对，结果如下——**本轮想要的每一条「结构定理」
+都已有对应定理**：
+
+| 目标 | 既有定理 | 位置 |
+|---|---|---|
+| `compose` 交换 | `compose_comm_of_axiomC`（G14） | `CSQIT_V1Bridge/StructuralLimits.lean:110` |
+| 左/右可消去 | `compose_left_cancel` / `compose_right_cancel`（G35） | `CSQIT_V1Bridge/AmplitudeStructure.lean:57,69` |
+| 幂两两不同 | `no_right_id_implies_powers_ne`（G18a） | `CSQIT_V1Bridge/PowerStructure.lean:103` |
+| 振幅幂公式 | `amplitude_pow_eq_pow_amplitude`（G18c） | `CSQIT_V1Bridge/PowerStructure.lean` |
+| 振幅无有限阶 | `amplitude_not_finite_order`（G19） | `CSQIT_V1Bridge/PowerStructure.lean:243` |
+| 幂等 ⇒ 振幅 1 ⇒ 双边单位元 | `amplitude_eq_one_of_idempotent`（G35b）、`idempotent_unique` | `CSQIT_V1Bridge/AmplitudeStructure.lean:83,112` |
+| 有限载体必有右作用元（⇒ 无因果层） | `no_right_id_implies_infinite` | `CSQIT_V1Bridge/CausalLayerSharpening.lean:273` |
+
+因此「因果层 ⇒ 组合交换 + 可消去 + 载体无限 + 振幅全为无限阶」这四条强结论
+**不是本轮新得**。初稿曾把其中五条重写一遍，比对后全部删除，以免把重复计入增量。
+
+### §26.2 本轮实际增量（四条，均为 A 档）
+
+| 定理 | 内容 | 性质 |
+|---|---|---|
+| `amplitude_embedding_unitCircle` | 单射 + 乘性 + `‖amp‖ = 1` 三条合一 | **汇总**，非新数学 |
+| `amplitude_ne_one_iff_forall_pow_ne_one` | `1 ∉ amp(C)` ⟺ `amp(C)` 全为无限阶 | **合并**：正向即 G19，反向平凡 |
+| `exists_compatible_order_iff_forall_pow_ne_one` | 因果层存在 ⟺ 全体振幅无限阶 | **G39 的充要形态** |
+| `injective_amplitude_not_force_group` | `ℕ` 加法模型：单射但载体非群 | **新数学（反例）** |
+
+辅助：`amplitude_norm_eq_one`（`‖·‖` 形式的单位圆归约，与 `Cuts.amplitude_normSq_eq_one` 同源）、
+`amplitude_range_proper_of_no_one`（因果层 ⇒ 振幅像 ≠ `S¹`，因 `1` 缺失）。
+
+### §26.3 载体自由度：能说什么、不能说什么
+
+**能说（定理）**：`C` 作为 magma 同构于单位圆乘法群 `S¹` 的某个子半群，`compose` 就是
+`S¹` 乘法经 `amp` 的搬运。于是「载体自由度」精确等于「`S¹` 的哪个子半群」这一个参数；
+在这个参数之外，五字段 + AxiomC 不再留下任何自由度。
+
+**证否的反向主张**：不是「子群」。`injective_amplitude_not_force_group` 给出 `ℕ` 反例
+（单射、可消去、无逆元）。同时注意该反例**没有**因果层（`0` 使 `1 ∈ amp`），说明
+「非群」与「有因果层」互不蕴含。
+
+**不能说（诚实缺口，需要外部结构才可能说）**：
+1. **闭性/维数分类**——「`S¹` 的闭子群只能是有限循环群或整个 `S¹`」是经典定理，
+   但库中无拓扑、无闭包算子；本模块不引入，故不形式化。
+2. **o-minimal / 可定义性**——这是对子半群类的**外在**限制，不是五字段的推论；
+   要谈它必须先固定一个 o-minimal 展开，属元数学层，本轮不表态。
+3. **离散/稠密二择**——同样需要拓扑；`S¹` 的子半群既可能稠密也可能离散，
+   代数结构对此沉默。
+4. `S¹` 实维数 = 1 是 **`S¹` 自身的属性**，不是从公理推出的「维数上限」。
+   不得把 `amplitude_embedding_unitCircle` 读成「时空是一维」。
+
+### §26.4 物理约束分级（不许把数学结论直接说成物理结论）
+
+**L1 纯数学，可直接引用（A 档，已有定理）**
+- 复合交换、可消去（G14/G35）；
+- `amp(C) ⊆ S¹`，`C` ≅ `S¹` 子半群（§26.2）；
+- 有因果层 ⟺ `amp(C)` 挠自由（§26.2）；
+- 有因果层 ⇒ `C` 无限（`no_right_id_implies_infinite`）。
+
+**L2 需额外假设才能成为物理陈述（每条写明假设是什么）**
+- 「相位相加 = 时间演化/作用量叠加」：需假设 `G4` 的 `actionPhase : C → ℝ/2πℤ`
+  就是物理作用量（单位 ℏ）。**代价**：`G4` 只把 `S` 定到模 `2π`，标度仍需外部固定；
+  且「`S` 是作用量」是认同，不是定理（External）。
+- 「无单位元 ⇒ 无闭路/无恒等演化」：需认同「`amp = 1` 的元素 = 物理上什么都不做的演化」。
+  数学上 `amp = 1` 只等价于「该元是双边单位元」（G35b），物理读法属诠释（External）。
+- 「载体无限 ⇒ 宇宙无限」：需认同 `C` = 物理事件集。数学上只证 `Infinite C`
+  （且需 `Nonempty C`；空载体上空关系平凡相容，不构成因果层）。属 External。
+
+**L3 必须新立公设，且本轮明确登记「不立」**
+- **标度/量纲**：42 = `e1²−e3`、105 = `p2p3p4`、420、840、289 全是无量纲整数；
+  任何通往物理量的映射都需要标度。`no_determiner` 已表明闭包值、群阶、`α⁻¹`
+  都不由五字段决定，故标度**必然**是外部输入。要把它写成定理，必须新增一个
+  显式标度字段（`def` 字段或定理前提），本轮**不新增**，只登记为 Free。
+- **几何（时空/度规/FRW）**：库中无度规、无流形、无曲率张量。`Ω_Λ = 289/420`
+  只是有理数编码值，不含任何几何内容。要谈 FRW 必须新增微分几何结构，
+  属 B 前置定义工作；在现有结构上**不可证**，本轮登记为缺结构，不作「待形式化」。
+
+### §26.5 构建与公理核验
+
+- 单模块：`lake build CSQIT_Bridge.AmplitudeSemigroup` 成功（**2194 jobs**，单进程）。
+- 公理核验（`#print axioms`，临时文件已删除）：7 条定理全部只依赖
+  `[propext, Classical.choice, Quot.sound]`，无 `sorryAx`、无自定义 axiom。
+- 全量 `lake build` 在本轮前一次为 **2389 jobs 0 error**（含 §2 标注清理）；
+  本模块并入后由下一次全量构建复核。
+
 
 

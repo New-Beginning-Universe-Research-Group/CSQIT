@@ -118,3 +118,12 @@ lean_lib CSQIT_LayerCuts where
   roots := #[
     `CSQIT_LayerCuts.Cuts
   ]
+
+/-! 振幅结构定理桥（第二十六轮）：G38/G39 的结构化。
+独立目录；不改 CSQIT_W1 / CSQIT_Enhanced / CSQIT_V1Bridge 任何文件；
+零新增 axiom、零 sorry。 -/
+@[default_target]
+lean_lib CSQIT_Bridge where
+  roots := #[
+    `CSQIT_Bridge.AmplitudeSemigroup
+  ]
