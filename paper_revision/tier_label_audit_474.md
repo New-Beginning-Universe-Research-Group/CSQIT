@@ -100,7 +100,34 @@
 | `QuantumCorrection` | `obs_molecular_sum_eq_N` | W2（L180） | W2（L192） |
 | `TwoAspect` | `standard_theory_two_aspect_dichotomy` | W1（L171） | W1（L178） |
 
-这 14 条属同一档位的重复登记，不改变任何判档结论；如需精简注释可后续统一清理，本轮保留以维持「每条声明均有紧邻标签」的可审计形态。
+这 14 条属同一档位的重复登记，不改变任何判档结论。此前保留以维持「每条声明均有紧邻标签」的可审计形态；2026-11-08 已按「保留信息更完整的一条」原则清理（见下文「同档冗余清理」）。
+
+### 同档冗余清理（2026-11-08）
+
+处理原则：每对只留一条。保留各声明的 `-- 层级：…` 判定行（它含判档依据，信息更完整），删除 docstring 标题内重复的短档位短语（如「（W1 严格）」）；不合并语义、不改动档位判定、不动定理陈述与证明体。`Main.csqit_w1_final_synthesis` 的保留行原含自指短语「沿用本文件 docstring 口径；」，随 docstring 短语一并删除，避免悬空引用。改动规模 7 文件 +15/−15（14 条短语删除 + 该自指短语删除）。
+
+| 文件 | 声明 | 保留（`-- 层级` 行） | 删除（docstring 短语） |
+|---|---|---|---|
+| `CoreCollapse` | `input_must_be_empty` | W1，含 AxiomA 下自组合矛盾的判据 | 「W1 严格，」 |
+| `CoreCollapse` | `no_causal_input` | W1，含「由 input_must_be_empty 推出」判据 | 「，W1 严格」 |
+| `Foundation` | `speedOfLight_ratio` | W1，含 field_simp/ring 判据 | 「（W1 严格）」 |
+| `Foundation` | `speedOfLight_QCD_ratio` | W1，含代入与 norm_num 判据 | 「（W1 严格）」 |
+| `GroupTheoreticOrigin` | `three_triangle_types_distinct` | W1，含三条不等式合成判据 | 「**W1 严格**：」 |
+| `GroupTheoreticOrigin` | `three_minimal_quotient_orders` | W1，含 decide 判据 | 「**W1 严格**：」 |
+| `GroupTheoreticOrigin` | `three_triangle_quotients_give_baseP` | W1，含 Finset 并集 decide 判据 | 「**W1 严格**：」 |
+| `Main` | `csqit_w1_final_synthesis` | W1，含合取来源判据 | 「（W1 严格，零 sorry）」；保留行删自指短语 |
+| `ObserverLayering` | `cos_at_alpha_level` | W1，含三角函数判据 | 「（W1 严格）」 |
+| `ObserverLayering` | `sin_at_alpha_level` | W1，含三角函数判据 | 「（W1 严格）」 |
+| `ObserverLayering` | `alpha_fraction_is_inv_observerBridge` | W1，含倒数恒等式判据 | 「（W1 严格定理）」 |
+| `QuantumCorrection` | `e1_sq_sub_e3_eq_p1p2p4` | W1，含对称多项式求值判据 | 「（W1 严格定理）」 |
+| `QuantumCorrection` | `obs_molecular_sum_eq_N` | W2，含外部观测输入判据 | 「**W2 条件性定理**：」 |
+| `TwoAspect` | `standard_theory_two_aspect_dichotomy` | W1，含环境参数判据 | 「（W1 严格）」 |
+
+清理后复核：
+
+- `audit_tiers.py CSQIT_W1`：`TOTAL_DECL=474 LABELED=474 MISSING=0 W1=379 W2=55 W3=40`（与清理前逐项一致）。
+- 逐条复查：14 条声明的「声明行向上至空行」窗口内档位提及恰为 1 处，即保留的 `-- 层级` 行；无声明因删除而失去标签。
+- 全量 `lake build` 通过（单进程，无并发），零新增 axiom、零 sorry。
 
 ### 不同档（3 条，已按方案 A 修正）
 
