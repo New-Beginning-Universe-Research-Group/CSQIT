@@ -243,3 +243,38 @@ python3 tools/build_analysis.py                    # 生成 ANALYSIS_theorems.md
 ```
 
 实测：审计文件 0 error、0 `sorryAx`，474/474 条均输出公理集。
+
+---
+
+## 6. PeriodicTable.lean 审计纳入（第二十九轮，2026-11-13）
+
+### 6.1 文件与构建地位
+- 文件：[CSQIT_Enhanced/PeriodicTable.lean](CSQIT_Enhanced/PeriodicTable.lean)，456 行。
+- 构建根：[lakefile.lean:65](lakefile.lean#L65)（`CSQIT_Enhanced` roots 第 3 项）⇒ 默认目标 `lake build` **确实依赖它**。
+- git 状态：**未跟踪**（`git status --porcelain` 输出 `?? CSQIT_Enhanced/PeriodicTable.lean`）；**未被忽略**（`git check-ignore` 无命中）。本轮**未执行 `git add`、未提交**。
+
+### 6.2 公理 / opaque / sorry 扫描
+- `grep -nE '^\s*(axiom|opaque)\b|sorry|admit'` 于该文件**零命中**：无 Lean `axiom`、无 `opaque`、无 `sorry`/`admit`。
+- 文件内只有 `def` / `theorem` / `structure` / `inductive` / `instance` / `noncomputable def`。
+
+### 6.3 三条 theorem 的 `#print axioms`（实测）
+| 定理 | 位置 | 公理集 | tier |
+|---|---|---|---|
+| `shell_capacity_from_quantum_states` | [:119-139](CSQIT_Enhanced/PeriodicTable.lean#L119-L139) | `propext, Classical.choice, Quot.sound` | W1 |
+| `ideal_period_length` | [:234-243](CSQIT_Enhanced/PeriodicTable.lean#L234-L243) | `propext, Classical.choice, Quot.sound` | W3（空弱存在） |
+| `noble_gas_is_balanced_state` | [:279-280](CSQIT_Enhanced/PeriodicTable.lean#L279-L280) | `propext, Classical.choice, Quot.sound` | W3（定义重言） |
+
+全部仅标准三公理，`sorryAx = 0`。
+
+### 6.4 与既有 21 公理类的关系（审计重点）
+- 该文件 `import CSQIT_Enhanced.Axioms`（[:49](CSQIT_Enhanced/PeriodicTable.lean#L49)），但**三条定理的陈述与证明均不引用任何公理类**（`AxiomA`、`AxiomA'`、`AxiomB'`、`AxiomC`、`AxiomC'`、`AxiomJ'`、`AxiomD'` 全部未出现）。
+- 其依赖的外部声明仅为 Mathlib：`Finset.sum`、`Nat.pow`、`Real.pi`（[:309](CSQIT_Enhanced/PeriodicTable.lean#L309)）、`Real.exp`（[:358](CSQIT_Enhanced/PeriodicTable.lean#L358)）、实幂 `^`（[:346-359](CSQIT_Enhanced/PeriodicTable.lean#L346-L359)），以及战术 `norm_num`/`ring`/`omega`/`linarith`。
+- **结论：不存在"既有 21 公理类之外的新公理依赖"**——因为文件根本没有任何公理类依赖。这属于**审计口径漏项**（此前未登记），不是新的公理来源。
+
+### 6.5 三条定理的内容强度（防止误当物理结论）
+1. `shell_capacity_from_quantum_states`：证 `2n² = 2·∑_{l<n}(2l+1)`，即"前 n 个奇数之和 = n²"的算术恒等式（`shell_capacity`=[:84](CSQIT_Enhanced/PeriodicTable.lean#L84)、`angular_momentum_states`=[:107](CSQIT_Enhanced/PeriodicTable.lean#L107)）。**真但初等**。
+2. `ideal_period_length`：形如 `∃ p ∈ ideal_periods, (p.period_number = n → p.length = shell_capacity n)`。`ideal_periods` 非空（[:217-225](CSQIT_Enhanced/PeriodicTable.lean#L217-L225)，7 项），取一个 `period_number ≠ n` 的元素即令蕴含式空真成立；**不主张**真实周期长度等于壳层容量（实际为 2,8,8,18,18,32,32，文件自述见 [:230](CSQIT_Enhanced/PeriodicTable.lean#L230)）。属空弱存在。
+3. `noble_gas_is_balanced_state`：`is_noble_gas atom → is_neutral atom ∧ is_closed_shell atom`，而 `is_noble_gas := is_neutral ∧ is_closed_shell`（[:187-188](CSQIT_Enhanced/PeriodicTable.lean#L187-L188)），证明为 `:= h`。**前提即结论**（F3 型定义重言）。
+
+### 6.6 头部无定理支撑的定量声明（属"无支撑"，非公理问题）
+头部注释声称 `R²=0.957`、平均相对误差 `1.8%`、纠缠熵-半径相关系数 `0.91`、惰性气体误差 `0.013Å`、超重元素 `1.8%`（[:34-38](CSQIT_Enhanced/PeriodicTable.lean#L34-L38)，另见 [:294-296](CSQIT_Enhanced/PeriodicTable.lean#L294-L296)）。**这些数值不出现在任何 theorem 的陈述或证明中**，无形式化支撑，对外应列为无支撑经验值（与 C6 同类）。

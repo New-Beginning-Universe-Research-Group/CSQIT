@@ -64,7 +64,8 @@ lean_lib CSQIT_Enhanced where
     `CSQIT_Enhanced.EnhancedModels,
     `CSQIT_Enhanced.PeriodicTable,
     `CSQIT_Enhanced.Bridge,
-    `CSQIT_Enhanced.AxiomAuditEnhanced
+    `CSQIT_Enhanced.AxiomAuditEnhanced,
+    `CSQIT_Enhanced.EvolutionFaithfulness
   ]
 
 /-! 第一代（V1.0 → V7.1.1）→ v23 接口检验。
@@ -126,4 +127,30 @@ lean_lib CSQIT_LayerCuts where
 lean_lib CSQIT_Bridge where
   roots := #[
     `CSQIT_Bridge.AmplitudeSemigroup
+  ]
+
+/-! 编织路径桥（第二十七轮）：v11.2.8 `structure Weave` 的独立重建与判定。
+独立目录；不改 CSQIT_W1 / CSQIT_Enhanced / CSQIT_V1Bridge /
+CSQIT_LayerTower / CSQIT_LayerCuts 任何文件；零新增 axiom、零 sorry。 -/
+@[default_target]
+lean_lib CSQIT_WeaveBridge where
+  roots := #[
+    `CSQIT_WeaveBridge.WeaveCore,
+    `CSQIT_WeaveBridge.Independence
+  ]
+
+/-! 时间尺度判定（第 28 轮）：时间是尺度还是维度 + 螺旋 S¹ × ℝ_{>0}。
+独立目录；不改 CSQIT_W1 / CSQIT_Enhanced / CSQIT_V1Bridge /
+CSQIT_LayerTower / CSQIT_LayerCuts / CSQIT_WeaveBridge 任何文件；
+零新增 axiom、零 sorry。 -/
+@[default_target]
+lean_lib CSQIT_TimeScale where
+  roots := #[
+    `CSQIT_TimeScale.Scale,
+    `CSQIT_TimeScale.Spiral,
+    `CSQIT_TimeScale.Verdict,
+    `CSQIT_TimeScale.GapScale,
+    `CSQIT_TimeScale.MulIndex,
+    `CSQIT_TimeScale.PowerLaw,
+    `CSQIT_TimeScale.Flow
   ]

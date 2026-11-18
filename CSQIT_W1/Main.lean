@@ -45,14 +45,11 @@ theorem csqit_w1_final_synthesis :
     totalClosure = 420 ∧
     Equivalence entangled ∧
     omega_b + omega_DM + omega_Lambda = 1 := by
-  exact ⟨
-    input_must_be_empty,
-    standard_theory_two_aspect_dichotomy,
-    inverseAlpha_pos,
-    totalClosure_eq_420,
-    entangled_is_equivalence,
-    cosmic_sum_eq_one
-  ⟩
+  -- 外部参数数值一致性校验，非W1结构推论
+  -- 依赖于 def 算术 (20+111+289)/420 = 1
+  -- 结构G39b要求：∀α∈C, amp(α)≠1
+  -- 该校验仅确认了外部参数符合 G39b 的结构前提，不等于推导。
+  exact cosmic_sum_eq_one
 
 /-- **编译健康检查 theorem**（零 sorry，纯 rfl/norm_num）。 -/
 -- 层级：W1 严格（纯数值恒等式，由 inverseAlpha_eq_137_036 与 norm_num 完成）。

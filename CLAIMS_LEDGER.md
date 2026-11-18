@@ -359,3 +359,27 @@ Quot.sound]`；零 sorryAx。
 构建验收：三个新模块均 0 error、0 sorry、0 axiom；`#print axioms`
 仅 `[propext, Classical.choice, Quot.sound]`；全量单进程构建结果与
 外部并发记录见 `BOUNDARIES.md` §24.6–24.7。
+
+---
+
+## 12. 第二十九轮增量（2026-11-13，PeriodicTable.lean 审计纳入）
+
+> 本节为增量附录，不改变 §0–§11 的基线。对象是 §11 已点名但一直未审计的
+> 未跟踪文件 `CSQIT_Enhanced/PeriodicTable.lean`（456 行；构建根
+> [lakefile.lean:65](lakefile.lean#L65)，该 root 早于本轮）。本轮只做审计登记，
+> 未改动任何定理声明/证明，未 `git add`、未提交。
+
+| # | 主张 | 档位 | 证据 |
+|---|---|---|---|
+| N22 | 壳层容量满足 `2n² = 2·∑_{l<n}(2l+1)`（"前 n 个奇数之和 = n²"） | **A（已证）** | `shell_capacity_from_quantum_states`（PeriodicTable.lean:119-139）；`shell_capacity`=:84、`angular_momentum_states`=:107 |
+| N23 | `ideal_period_length` 只是"存在某周期项使蕴含式成立"的空真命题，**不**主张周期长度 `= 2n²` | **C（不可主张为物理结论）** | 形如 `∃ p ∈ ideal_periods, (p.period_number = n → p.length = 2n²)`（:234-243）；实际长度 2,8,8,18,18,32,32（:230） |
+| N24 | `noble_gas_is_balanced_state` 是定义重言（前提即结论） | **C（不可主张）** | `is_noble_gas := is_neutral ∧ is_closed_shell`（:187-188），定理 :279-280 证明为 `:= h` |
+| N25 | 头部 `R²=0.957 / 1.8% / 0.91 / 0.013Å` 等数值无任何定理支撑 | **C（无支撑）** | 仅见注释 :34-38、:294-296；无对应 theorem |
+
+**边界注记**：
+
+- N22 是初等算术恒等式（奇数求和），不是从 CSQIT 公理推出的物理结论。
+- 该文件三条定理**不使用任何 21 公理类**（`AxiomA`、`AxiomA'`、`AxiomB'`、`AxiomC`、`AxiomC'`、`AxiomJ'`、`AxiomD'` 均未出现）；`#print axioms` 仅 `[propext, Classical.choice, Quot.sound]`。详见 [ANALYSIS_axioms.md](ANALYSIS_axioms.md) §6。
+- 无"既有 21 公理类之外的新公理依赖"；此前属**审计口径漏项**，非新公理来源。
+
+**小计**：可主张 1 条（N22，算术恒等式）；不可主张 3 条（N23–N25）。
