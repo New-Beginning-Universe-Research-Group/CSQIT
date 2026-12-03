@@ -143,6 +143,15 @@ lean_lib CSQIT_WeaveBridge where
 独立目录；不改 CSQIT_W1 / CSQIT_Enhanced / CSQIT_V1Bridge /
 CSQIT_LayerTower / CSQIT_LayerCuts / CSQIT_WeaveBridge 任何文件；
 零新增 axiom、零 sorry。 -/
+/-! 附录重建（黑洞热力学）。
+独立目录；依赖 CSQIT_W1.Foundation；零新增 axiom、零 sorry。
+原归档 Appendices/ 从未进入构建（lakefile 无对应根），本次补编译并修正失实表述。 -/
+@[default_target]
+lean_lib CSQIT_Appendices where
+  roots := #[
+    `CSQIT_Appendices.AppendixD.BlackHoleThermo
+  ]
+
 @[default_target]
 lean_lib CSQIT_TimeScale where
   roots := #[
