@@ -1,9 +1,9 @@
 # CSQIT — 量子时空编织理论
 
-> 版本: v15.0.0 (feat-minimalcost-uniqueness)  
-> 日期: 2026-10-04  
+> 版本: v23.0.0 (honest) / tag paper-v23.2（附录 D 重建 D.1–D.103 + 论文方法论定稿；paper-v23.1 为不可变历史锚点）  
+> 日期: 2026-12-03  
 > 远程: https://github.com/New-Beginning-Universe-Research-Group/CSQIT  
-> 理论层级: **W1 严格核心 + W2 自然约束**（所有 W1 定理 Lean 形式化，0 sorry）
+> 理论层级: **W1 严格核心 + W2 自然约束**（所有 W1 定理 Lean 形式化，构建内 0 sorry；原唯一真 sorry 位于已退役的 `GenerationBridge_legacy.lean.disabled`，不参与构建；现役 `GenerationBridge.lean` 为墓碑模块，核心命题已被 `CurvatureEnergyRefutation.lean` 严格证否，见 BOUNDARIES §8）
 
 ---
 
