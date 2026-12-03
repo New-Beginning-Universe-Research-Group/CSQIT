@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.pdf binary
+*.zip binary
+*.docx binary
+*.olean binary
+*.o binary
+*.so binary
+*.dll binary
+*.exe binary

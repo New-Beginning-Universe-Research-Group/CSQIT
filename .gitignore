@@ -1,12 +1,47 @@
-﻿.lake/
+.lake/
 **/.lake/
 *.olean
 *.o
 *.so
-.dub/*.bak
-paper/*.aux
-paper/*.log
-paper/*.out
-paper/*.toc
-paper/*.snl
-paper/*.synctex.gz
+*.dll
+*.a
+.dub/
+*.bak
+*.tmp
+*~
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.synctex.gz
+*.snl
+*.bbl
+*.blg
+*.fdb_latexmk
+*.spl
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archives & local tooling (not part of the citable artifact)
+*.zip
+*.docx
+probe_axioms.lean
+paper_revision/*_backup_*.tex
+paper_revision/*_email.txt
+paper_revision/*.pdf
