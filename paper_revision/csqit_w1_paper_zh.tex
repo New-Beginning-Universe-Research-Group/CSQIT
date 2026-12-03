@@ -531,6 +531,8 @@ CSQIT 的形式化由 29 个命题模块（33 个 \texttt{.lean} 文件、32 个
 所有构建可用 Lean~4.29.0-rc6（由 \texttt{lean-toolchain} 固定）与 Mathlib（由 \texttt{lakefile.lean} 固定到提交 \texttt{6fc4d4f887b81826d7e577d31ff43075f0833dc9}）复现：克隆仓库后执行 \texttt{lake update} 与 \texttt{lake build} 即可全量构建（含附录 D 目标）。
 \texttt{Declaration.lean} 文件提供单一入口：任何克隆该仓库的人都可以独立编译此文件并验证 W1 结果。工具链分层与审计方法见第~\ref{sec:audit}~节。
 
+\noindent 注意：Zenodo 存档快照对应 tag \texttt{paper-v23.2}，其中论文文本不含本 DOI 引用；引用文本以默认分支最新版为准。
+
 \subsection{审计链的透明性}
 \label{sec:audit}
 零 \texttt{sorry} 只说明证明完整，不说明证明诚实——证明工具本身可能引入未宣言的假设。因此本项目的审计不数 \texttt{sorry}，而是逐条检查每条定理的\emph{公理依赖闭包}（\texttt{\#print axioms}），要求每条 W1 定理只依赖标准三公理（\texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound}）。一个值得记录的事故：附录 D 某定理的初版证明用 \texttt{native\_decide} 判定素因子性质，审计当场抓出它引入了两条编译器相关公理（\texttt{ax\_1\_1}、\texttt{ax\_1\_2}）——\texttt{native\_decide} 看起来像证明，但它绕过内核、把判定外包给编译器的运行时；改写为 \texttt{norm\_num} 证书后复审计干净。\emph{一个能发现自己工具问题的审计流程，比一个只报告"零 sorry"的流程更值得信任}：诚实不仅是对读者诚实，也是对工具诚实。
