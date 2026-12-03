@@ -438,7 +438,9 @@ $7 \in \mathrm{MUST\_HAVE}$。
 （见该文件头部"失实修正"14 条）。
 
 仓库公开于：
-\url{https://github.com/New-Beginning-Universe-Research-Group/CSQIT}
+\url{https://github.com/New-Beginning-Universe-Research-Group/CSQIT}；
+软件存档带版本 DOI：\url{https://doi.org/10.5281/zenodo.24775668}
+（对应 tag \texttt{paper-v23.2}，MIT 许可）。
 
 关键模块：
 \begin{itemize}
@@ -520,7 +522,12 @@ CSQIT 的形式化由 29 个命题模块（33 个 \texttt{.lean} 文件、32 个
 
 \subsection{可复现性}
 仓库公开于
-\url{https://github.com/New-Beginning-Universe-Research-Group/CSQIT}。
+\url{https://github.com/New-Beginning-Universe-Research-Group/CSQIT}，
+默认分支 \texttt{feat/weavebridge-timescale-honesty}；本文全部引用内容对应
+不可变 tag \texttt{paper-v23.2}，其软件存档由 Zenodo 赋予版本 DOI
+\url{https://doi.org/10.5281/zenodo.24775668}（concept DOI
+\texttt{10.5281/zenodo.21188078} 恒指向最新版本，故引用宜用版本 DOI；
+历史锚点 \texttt{paper-v23}、\texttt{paper-v23.1} 同样不可变）。
 所有构建可用 Lean~4.29.0-rc6（由 \texttt{lean-toolchain} 固定）与 Mathlib（由 \texttt{lakefile.lean} 固定到提交 \texttt{6fc4d4f887b81826d7e577d31ff43075f0833dc9}）复现：克隆仓库后执行 \texttt{lake update} 与 \texttt{lake build} 即可全量构建（含附录 D 目标）。
 \texttt{Declaration.lean} 文件提供单一入口：任何克隆该仓库的人都可以独立编译此文件并验证 W1 结果。工具链分层与审计方法见第~\ref{sec:audit}~节。
 
