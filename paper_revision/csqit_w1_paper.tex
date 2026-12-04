@@ -1,6 +1,13 @@
 ﻿\documentclass[11pt]{article}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{hyperref}
+\usepackage{xurl} % break URLs at any character
+\setlength{\emergencystretch}{3em} % relax line breaking, kill minor overfulls
+\makeatletter
+% in text mode allow a break after \_ (long \texttt identifiers); math keeps the original
+\let\org@us\_
+\renewcommand{\_}{\ifmmode\org@us\else\textunderscore\allowbreak\fi}
+\makeatother
 \usepackage[margin=1in]{geometry}
 \usepackage{amssymb}
 \usepackage{xcolor}
@@ -24,7 +31,7 @@ A Three-Tier Classification with Concentrated Declarations\\[4pt]
 \author{Zhang Jun\\
 Independent Researcher\\
 \texttt{cnjun939@163.com}}
-\date{\today}
+\date{December 4, 2026}
 
 \begin{document}
 \maketitle
@@ -58,7 +65,17 @@ with zero errors, importing three independently verified
 modules. The honest boundary is that the five definition
 choices are starting points, not corollaries---analogous
 to how general relativity assumes four-dimensional spacetime
-rather than deriving it.
+rather than deriving it. The methodology also contains a
+dynamic component: 21 strict refutations dismantle the
+placeholder claims, overstrong physical intuitions, type
+conflation claims, and axiom-sufficiency assumptions in the
+project's own archive;
+separation-validation theorems prove that the two chains
+behind a numerical coincidence must run on separate tracks;
+boundary-preservation theorems prove that the continuum can
+occupy only a boundary position relative to the discrete
+skeleton---so the boundaries are not a labeling preference
+but a structural necessity.
 
 We argue that this methodology is reusable: any formalization
 project can adopt the three-tier classification and
@@ -149,7 +166,7 @@ methodology in action. All formalized results are marked
 
 \subsection{Structure of This Paper}
 Section~\ref{sec:methodology} presents the honest boundaries
-methodology in full generality. Section~\ref{sec:casestudy}
+methodology in full generality. The subsequent case-study part
 demonstrates it on CSQIT. Section~\ref{sec:evaluation} evaluates
 coverage and reproducibility. Section~\ref{sec:related}
 compares with related approaches. Section~\ref{sec:discussion}
@@ -159,9 +176,34 @@ discusses applicability and limitations.
 \label{sec:methodology}
 
 This section presents the methodology in full generality.
-Section~\ref{sec:casestudy} demonstrates it on CSQIT.
+The subsequent case-study part demonstrates it on CSQIT.
+
+The components of the methodology are organized not as a flat
+list but along \textbf{two axes}:
+\begin{itemize}
+\item \textbf{The static axis}---where the boundaries
+  \emph{lie}: the three-tier classification
+  (Section~\ref{sec:threelayer}), the concentrated declaration
+  (Section~\ref{sec:declare}), and the toolchain honesty
+  boundary (Section~\ref{sec:audit}). The first two delimit
+  ``which contents follow from which starting points''; the
+  third delimits ``by which tools one may claim that
+  something follows.''
+\item \textbf{The dynamic axis}---how the boundaries \emph{are
+  found}: the falsification taxonomy
+  (Section~\ref{sec:falsify}) and cross- and
+  separation-validation (Section~\ref{sec:sepval}). The former
+  dismantles the false bridges the project itself once built;
+  the latter prevents welding distinct objects into one or
+  splitting one object into two.
+\end{itemize}
+The static axis is the map after the dismantling; the dynamic
+axis is the dismantling itself. Together they answer the full
+question of honest boundaries: not only where each boundary
+lies, but why it must lie there.
 
 \subsection{Three-Tier Classification}
+\label{sec:threelayer}
 Every result in a formalization is classified into exactly
 one of three tiers:
 
@@ -170,12 +212,30 @@ one of three tiers:
   follows from the declared starting points (axioms,
   definitions, modeling choices) through Lean-verified
   proofs. No free parameters, no external input beyond the
-  declared starting points. Every W1 theorem carries an explicit
-  \wone{W1} label.
+  declared starting points. Every W1 theorem carries an
+  explicit \wone{W1} label. Strictness is also relative to an
+  \emph{explicitly declared, layered, auditable toolchain}:
+  derivations must pass the kernel check, and every tactic a
+  theorem uses must fall within the declared audit tiers
+  (Section~\ref{sec:audit})---the toolchain honesty boundary
+  is a component of the W1 definition, not an add-on to the
+  evaluation.
 \item \textbf{W2}---\emph{Conditional}. The result requires
   assumptions beyond the declared starting points. Each
   assumption is listed with its impact on the result. If any
-  assumption is wrong, the result fails.
+  assumption is wrong, the result fails. Within W2 one may
+  further distinguish \textbf{weak W2} and \textbf{strong
+  W2}: weak W2 is a \emph{declared choice}---it is a starting
+  point, but no theorem proves it \emph{must} be one (all
+  five definition choices are of this kind); strong W2 is a
+  \emph{structural necessity}---theorems prove it cannot be a
+  conclusion of W1; to use it inside the system, its only
+  legitimate identity is that of a hypothesis (the continuum
+  is the first instance, see Section~\ref{sec:continuum}).
+  This sub-distinction comes with an operational criterion:
+  if a boundary-negation (Section~\ref{sec:falsify}) blocks
+  every internal derivation route of a hypothesis, then that
+  hypothesis is strong W2.
 \item \textbf{W3}---\emph{Conceptual}. The result is an
   interpretation, analogy, or philosophical picture. Not part
   of the formal mathematical development.
@@ -186,7 +246,39 @@ project. Every theorem statement specifies its tier. Every
 section header indicates whether its content is W1, W2, or W3.
 No W2 or W3 result may be stated without explicit labeling.
 
+\medskip
+\noindent\textbf{A boundary case study: the type of the mass
+generation chain.}
+CSQIT's Planck-mass pure-number $\to$ physical-unit
+conversion factor
+$\text{scale\_factor} = p_1\cdot(\alpha^{-1})^{5}\cdot 53/50
+\approx 1.02\times10^{11}$
+is declared \textbf{W2 calibration} (numerical match, no
+independent derivation), \emph{not} a thermodynamic mass
+ladder. The thermodynamic mass ladder is given by the
+piecewise structure of the closure sequence (Appendix D,
+D.56--D.71, W1): a geometric head ($8\to 64$, mass ratio
+exactly $2$, D.57$'$), an arithmetic tail
+($420\to840\to\cdots$, common difference $\ln 2/(16\pi)$,
+D.61/D.69), and a jump step $64\to420$ that is neither
+(D.70/D.71). The ratio-rigidity theorem (D.60: on squared
+levels the constant ratio can only be $2$) and the
+disjointness theorem (D.65: $420\cdot 2^k$ always carries the
+factors $3\cdot5\cdot7$, never a pure $2$-power) jointly
+prove: if the generation chain were used as a geometric mass
+spectrum $M_0\cdot r^k$, it would be mathematically
+incompatible with the first-law ladder. The two chains must
+run on separate tracks---this is the demonstration that the
+three-tier classification must be enforced at the \emph{type}
+level: the same numerical value ($\alpha^{-1}$) can legally
+appear in both a W2 calibration and W1 theorems; $420$
+appears both in W1 theorems and in a W2 declared choice (the
+$\Omega$-series)---they describe different physical objects;
+conflating the tiers disguises a decidable contradiction
+(D.59--D.60) as an unresolved tension.
+
 \subsection{Concentrated Declaration Files}
+\label{sec:declare}
 Starting points are listed in two centralized files:
 
 \begin{enumerate}
@@ -207,7 +299,8 @@ Starting points are listed in two centralized files:
   signaling the breakage immediately.
 \end{enumerate}
 
-\subsection{Cross-Validation as a Design Principle}
+\subsection{Cross-Validation and Separation-Validation as Design Principles}
+\label{sec:sepval}
 When multiple independent derivation paths reach the same
 numerical value, they must be proven \emph{formally identical}.
 In CSQIT, two Lean modules (\texttt{Foundation} and
@@ -215,10 +308,138 @@ In CSQIT, two Lean modules (\texttt{Foundation} and
 encodings of one closed form. The theorem
 \texttt{declaration\_alpha\_inv\_consistency} proves their
 numerical equality \emph{without} computing the value
-explicitly---it shows the encodings are algebraically identical.
-This cross-validation is a methodological requirement:
-independent paths must meet at the same point, and the meeting
-must be verified.
+explicitly---it shows the two encodings are algebraically
+identical. This cross-validation is a methodological
+requirement: independent paths must meet at the same point,
+and the meeting must be verified.
+
+Dual to cross-validation is \textbf{separation-validation}:
+when two independent paths reach the same numerical value but
+are claimed to describe \emph{different objects}, one must
+prove they are \emph{not} the same object. Numerical
+coincidence is the most dangerous temptation in formalization
+projects, because it looks like a discovery; the correct
+response is not a ``be careful'' warning but a theorem. In
+CSQIT, $\alpha^{-1}\approx 137$ appears in the mass generation
+chain's formula and $420$ appears in the thermodynamic
+ladder's sequence---the project did not stop at the verbal
+claim that ``the two objects differ'' but proved it as a
+decidable structural fact: D.60 (ratio rigidity on squared
+levels: the constant ratio $r$ can only be $2$, so a
+generation chain with ratio $\ge\alpha^{-1}\approx 137$ is
+strictly excluded from the thermodynamic ladder) and D.65
+($420\cdot 2^k$ always carries the out-of-basis prime factors
+$3,5,7$, disjoint pointwise from any pure $2$-power chain)
+jointly prove that the two chains \emph{must run on separate
+tracks}. Cross-validation guards against ``treating one as
+two''---a single object presented twice being split into two
+unrelated definitions, at the cost of redundancy;
+separation-validation guards against ``treating two as
+one''---distinct objects conflated through numerical
+coincidence, at the cost of false conclusions. Together they
+upgrade ``same value, different objects'' from an editorial
+convention to a \textbf{structural diagnosis}.
+
+The two lines of defense are not equally dangerous to drop,
+however: treating one as two wastes labor; treating two as
+one produces false conclusions. Separation-validation is
+therefore the more critical line---what it prevents is not
+redundant work but precisely this kind of conflation-born
+error. The value of D.60/D.65 lies here: they do not ``remind
+us to be careful,'' they ``prove the two chains cannot
+mathematically be the same''; on this basis they are not
+technical theorems but necessary components of the
+methodology.
+
+\subsection{A Taxonomy of Refutations: Dynamic Error-Correction}
+\label{sec:falsify}
+The three-tier classification tells readers where the
+boundaries \emph{lie}; the falsification taxonomy tells
+readers how the boundaries \emph{were found}. The project
+currently contains 21 strict refutations (zero
+\texttt{sorry}, zero new axioms), grouped into four families
+by the type of claim dismantled:
+\begin{enumerate}
+\item \textbf{Refutations of archived placeholders}. The
+  archived version (tag \texttt{paper-v23.1}) wrote the first
+  law as \texttt{firstLaw := True}---a truth-value placeholder
+  masquerading as a law. D.24 refutes the discrete difference
+  form $\Delta M = T\cdot\Delta S$; D.28 refutes the
+  differential form $\mathrm{d}M = T\cdot\mathrm{d}S$ (the
+  latter independent of the weaving-stiffness value). The
+  contradiction is exposed rather than concealed, and the
+  truly erroneous object is located---the mass definition
+  $M = B\cdot\mathrm{ws}$: D.30/D.31 show that after changing
+  the mass to the harmonic/logarithmic form determined by the
+  first law itself, both first-law forms \emph{hold exactly}.
+\item \textbf{Refutations of overstrong physical intuition}.
+  ``The larger the set, the more the effect vanishes'' is
+  refuted by D.48 (the decay is strict yet the effect is
+  never zero; $1/\sqrt{N}$ is an irreducible noise floor;
+  D.49 gives the quantitative instance from the user's level
+  table);
+  every $1/N$ dilution bound is refuted by D.51 (the tail is
+  strictly heavier than $1/N$); the level-by-level ``multiply
+  to zero'' picture is refuted by D.52/D.52$'$ (the
+  composition law carries a $\sqrt{3/2}$ factor---dilution,
+  not annihilation).
+\item \textbf{Refutations of type conflation}. D.59
+  ($4096\neq 420$: the power-law generation chain and the
+  closure sequence cannot both be mass ladders), D.60 (ratio
+  rigidity), D.70/D.71 (the jump step $64\to 420$ is neither
+  geometric nor arithmetic) together turn ``mixing the two
+  chains'' from a style issue into a decidable contradiction.
+\item \textbf{Refutations of axiom sufficiency}. D.95 refutes
+  ``the AxiomF condition (adjacent differences $\to 0$)
+  $\Rightarrow$ the limit exists'' (counterexample
+  $\ln(n+2)$); D.103 further refutes ``AxiomF $+$ monotonicity
+  $\Rightarrow$ the limit exists'' (the same counterexample is
+  strictly increasing). The \emph{absence} of the axiom is
+  thus not an item on an oversight list but a verdict with a
+  proof.
+\end{enumerate}
+The methodological implication of the four families is unified:
+\emph{a formalization project's most honest moment is not how
+many theorems it proves, but the theorems with which it
+overturns its own former claims}. Family 1 targets the
+project's own archive; Families 2--4 target the project's own
+intuitions, conventions, and axioms. Honest boundaries thus
+upgrade from static labeling to dynamic error-correction---the
+boundaries were not drawn by us; the structure forced us to
+dismantle our way to them.
+
+The four families are not flat, however: they sit on three
+\emph{strength layers}.
+
+\begin{itemize}
+\item \textbf{Empirical refutation} (Families 1, 2): find a
+  counterexample, prove ``this specific claim fails in this
+  model.'' D.24 refutes the discrete form of the first law,
+  D.48 refutes ``the effect vanishes''---they reveal
+  \emph{local} contradictions.
+\item \textbf{Structural refutation} (Family 3): prove two
+  chains must run on separate tracks, revealing ``no object
+  satisfies both at once.'' D.60/D.65 are not ``some numerical
+  coincidence fails'' but ``the generation chain and the
+  thermodynamic ladder cannot mathematically coexist''---they
+  reveal \emph{global} incompatibility.
+\item \textbf{Boundary-negation} (Family 4): prove every known
+  strengthening route fails, revealing ``no internal road; an
+  external road exists but reaches only the boundary.''
+  D.95/D.103 (all internal strengthenings fail) together with
+  D.97/D.98 (external strengthening still preserves the
+  boundary) say not ``we found no road'' but ``\textbf{all
+  roads are proved blocked}''---they reveal \emph{impossibility}.
+\end{itemize}
+
+The significance of the three-layer progression: refutation
+itself has a strength ladder from ``finding a counterexample''
+to ``proving impossibility''---the third layer targets not
+single claims but \emph{all known strengthening routes}. Its
+full unfolding appears in the continuum declaration of
+Section~\ref{sec:continuum} (the first instance of strong
+W2): the boundary was not drawn by us; theorems prove it can
+only be there.
 
 \subsection{How to Adopt the Methodology}
 Any formalization project can adopt the honest boundaries
@@ -233,11 +454,23 @@ methodology:
 \item Classify every theorem as W1, W2, or W3 at the point of
   statement.
 \item For numerical values reached by multiple paths, write a
-  cross-validation theorem.
+  cross-validation theorem (if the same object is claimed) or
+  a separation-validation theorem (if different objects are
+  claimed).
+\item Periodically attempt strict refutations of every claim
+  the project itself once made---placeholders, physical
+  intuitions, type assumptions, axiom sufficiency; when a
+  refutation succeeds, keep the refuting theorem and rewrite
+  the claim rather than deleting the trace.
+\item Declare the toolchain's audit tiers (kernel /
+  kernel-verified tactics / kernel-bypassing decision
+  procedures), and check every W1 theorem's axiom dependency
+  closure rather than merely counting \texttt{sorry}.
 \end{enumerate}
 The methodology imposes no restriction on what starting points
-are allowed. It only requires that they be \emph{listed} and
-\emph{labeled}.
+are allowed. It only requires that they be \emph{listed},
+\emph{labeled}, and that the project's own historical claims
+be \emph{periodically tested by refutation}.
 
 \section*{Case Study: CSQIT}
 \addcontentsline{toc}{section}{Case Study: CSQIT}
@@ -378,7 +611,7 @@ then Core Collapse fails.
 
 \begin{proof}
 Counterexample: take $M = \mathrm{Unit}$, $C = \mathrm{Bool}$,
-$\circ \equiv \mathrm{false}$,
+$\circ$ defined as the constant function $\mathrm{false}$,
 $\mathrm{input}\,\mathrm{true} = [\mathrm{unit}]$.
 Sub-additivity and Nodup both hold trivially, but
 $\mathrm{input}\,\mathrm{true} \neq []$.
@@ -539,17 +772,46 @@ among prime bases is not claimed (see
 
 All numbered theorems except the two counterexample arguments in
 Sections~5.2--5.3 are formalized in Lean~4 with Mathlib; those
-two remain paper-level arguments. The
-repository contains 29 theorem-bearing modules (33 \texttt{.lean}
-files, 32 build roots) totaling 10,158 physical lines (8,403
-non-blank): 474 theorem/lemma declarations and 153
+two remain paper-level arguments. The core
+library \texttt{CSQIT\_W1} contains 29 theorem-bearing modules
+(33 \texttt{.lean} files, 32 build roots) totaling 10,452
+physical lines (9,497 non-blank, counted as non-empty string
+lines): 472 theorem/lemma declarations and 153
 definition/structure/inductive declarations. The full build
-contains zero \texttt{sorry} and zero \texttt{sorryAx}; no Lean
-\texttt{axiom} declaration occurs in the repository.
+contains zero \texttt{sorry} and zero \texttt{sorryAx}; no
+Lean \texttt{axiom} declaration occurs in any build target
+(the repository additionally contains historical directories
+excluded from the build, whose W2-layer files carry two
+\texttt{axiom} declarations outside the W1 core and the audit
+scope).
+
+\medskip
+\noindent\textbf{Appendix D: build and audit.}
+Appendix D (black-hole thermodynamics, D.1--D.103), cited
+throughout this paper, lives in
+\texttt{CSQIT\_Appendices/\allowbreak AppendixD/\allowbreak BlackHoleThermo.lean}
+as an independent build target (\texttt{lean\_lib
+CSQIT\_Appendices}) depending only on
+\texttt{CSQIT\_W1.Foundation} and Mathlib. The file contains
+122 \texttt{theorem} declarations---93 strict proofs and 21
+strict refutations (the four-family classification of
+Section~\ref{sec:falsify})---with zero \texttt{sorry} and zero
+new \texttt{axiom}. Per-theorem axiom dependencies are
+re-checkable with \texttt{\#print axioms}: all 114 numbered
+results depend only on the three standard axioms
+\texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}. The \texttt{Appendices/} directory in the
+original archive (tag \texttt{paper-v23.1}) never entered the
+build; this working tree compiles it and corrects its
+misstatements one by one (the 14-item ``corrections'' header at
+the top of the file).
 
 {\sloppy
-The repository is available at:
-\url{https://github.com/New-Beginning-Universe-Research-Group/CSQIT}.
+The repository is public at
+\url{https://github.com/New-Beginning-Universe-Research-Group/CSQIT};
+the software archive carries the version DOI
+\url{https://doi.org/10.5281/zenodo.24775668} (corresponding to
+tag \texttt{paper-v23.2}, MIT license).
 \par}
 
 Key modules:
@@ -603,27 +865,30 @@ To avoid scattered annotations, we created two concentrated files:
   identical} ($137.036 = 137.036$).
 \end{itemize}
 \par}
-The legacy \texttt{GenerationBridge.lean} (1,948 lines) never
+{\sloppy
+The legacy \texttt{GenerationBridge.lean} (1,947 lines) never
 compiled; it is retired to
-\texttt{GenerationBridge\_legacy.lean.disabled} (excluded from
-the build). The current \texttt{GenerationBridge.lean} is a
-65-line tombstone containing four pure number-theory theorems,
-which compiles as part of the full build. The historical
-\texttt{sorry} (legacy line 1427) is outside the build; the
-build contains zero \texttt{sorry}. \texttt{Declaration.lean} imports only three modules; the
-tombstoned \texttt{GenerationBridge} is a build root but is
-deliberately not among them; this exclusion keeps the
-declaration chain independent of the project's still-evolving
-modules, which is the build-barrier behavior the methodology
-predicts.
+\texttt{GenerationBridge\_legacy.\allowbreak lean.\allowbreak disabled}
+(excluded from the build). The current
+\texttt{GenerationBridge.lean} is a 69-line tombstone
+containing four pure number-theory theorems, which compiles
+as part of the full build. The historical \texttt{sorry}
+(legacy line 1427) is outside the build; the build contains
+zero \texttt{sorry}. \texttt{Declaration.lean} imports only
+three modules; the tombstoned \texttt{GenerationBridge} is a
+build root but is deliberately not among them; this exclusion
+keeps the declaration chain independent of the project's
+still-evolving modules, which is the build-barrier behavior
+the methodology predicts.
+\par}
 
 \section{Evaluation of the Methodology}
 \label{sec:evaluation}
 
 \subsection{Project Statistics}
 CSQIT's formalization consists of 29 theorem-bearing modules
-(33 \texttt{.lean} files, 32 build roots) totaling 10,158
-physical lines (8,403 non-blank): 474 theorem/lemma
+(33 \texttt{.lean} files, 32 build roots) totaling 10,452
+physical lines (9,497 non-blank): 472 theorem/lemma
 declarations. The full build contains zero \texttt{sorry}. A
 naive text search over the 33 files reports 22 occurrences of
 the word ``sorry'', all in comments; the one real \texttt{sorry}
@@ -658,13 +923,95 @@ its derivation trace from these choices being in TheoryFoundations.
 
 \subsection{Reproducibility}
 {\sloppy
-The repository is publicly available at
-\url{https://github.com/New-Beginning-Universe-Research-Group/CSQIT}.
+The repository is public at
+\url{https://github.com/New-Beginning-Universe-Research-Group/CSQIT},
+default branch \texttt{feat/weavebridge-timescale-honesty};
+all content cited in this paper corresponds to the immutable
+tag \texttt{paper-v23.2} (the release page
+\url{https://github.com/New-Beginning-Universe-Research-Group/CSQIT/releases/tag/paper-v23.2}
+lists per-file verification facts and the DOI cross-reference
+for this snapshot), whose software archive carries the Zenodo
+version DOI
+\url{https://doi.org/10.5281/zenodo.24775668} (the concept DOI
+\texttt{10.5281/zenodo.21188078} always resolves to the latest
+version, so citations should use the version DOI; the
+historical anchors \texttt{paper-v23} and \texttt{paper-v23.1}
+are equally immutable; both point to the November 2026 archive
+snapshots, whose repository README still carries the old
+version label (v11.2.6)---the historical state of the snapshot
+rather than a version inconsistency; the archived claims
+dismantled in Section~\ref{sec:falsify} are sealed precisely
+there. The current citable version is tag \texttt{paper-v23.2}
+and the default branch).
+All builds are reproducible with Lean~4.29.0-rc6 (pinned by
+\texttt{lean-toolchain}) and Mathlib (pinned by
+\texttt{lakefile.lean} to commit
+\texttt{6fc4d4f887b81826d7e577d31ff43075f0833dc9}): clone the
+repository, run \texttt{lake update} and \texttt{lake build},
+and the full build succeeds (including the Appendix D target).
 \par}
-All builds are reproducible with Lean~4.29.0-rc6 and Mathlib.
 The \texttt{Declaration.lean} file provides a single
 entry point: anyone cloning the repository can compile this
-file independently and verify the W1 results.
+file independently and verify the W1 results. The toolchain
+layers and the audit method are described in
+Section~\ref{sec:audit}.
+
+\noindent Note: the Zenodo archive snapshot corresponds to tag
+\texttt{paper-v23.2}; the paper text inside it does not contain
+this DOI reference---the citation text is governed by the
+latest version on the default branch.
+
+\subsection{Transparency of the Audit Chain}
+\label{sec:audit}
+Zero \texttt{sorry} only says the proofs are complete, not
+that they are honest---the proof tools themselves can import
+undeclared assumptions. The audit in this project therefore
+does not count \texttt{sorry}; it checks, theorem by theorem,
+the \emph{axiom dependency closure} (\texttt{\#print axioms}),
+requiring every W1 theorem to depend only on the three
+standard axioms (\texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}). One incident worth recording: the first
+version of an Appendix D theorem used \texttt{native\_decide}
+to decide a prime-factor property, and the audit immediately
+caught that it imported two compiler-dependent axioms
+(\texttt{ax\_1\_1}, \texttt{ax\_1\_2})---\texttt{native\_decide}
+looks like a proof, but it bypasses the kernel and outsources
+the decision to the compiler's runtime; after rewriting with
+\texttt{norm\_num} certificates, the re-audit came out clean.
+\emph{An audit process that can discover problems in its own
+tools is more trustworthy than one that only reports ``zero
+sorry''}: honesty is honesty toward the reader and toward the
+tools.
+
+But this subsection's status goes beyond incident reporting.
+It answers the mandatory question ``strictness relative to
+what?'' with a definitional reply: relative to an
+\textbf{explicitly declared, layered, auditable toolchain}.
+The Lean kernel is the first tier---the ultimate warrant of
+every theorem; kernel-verified Mathlib tactics such as
+\texttt{norm\_num} and \texttt{omega} are the second
+tier---their dependency closures are auditable theorem by
+theorem; kernel-bypassing decision procedures such as
+\texttt{native\_decide} form the third tier---they outsource
+the decision to the compiler runtime, their dependency closures
+are not inspectable, and they are banned in W1 theorems. The
+difference between the first two tiers and the third is not a
+matter of degree of trust but a categorical difference of
+\emph{whether one is within the jurisdiction of the honesty
+boundary}. Hence the correct account of the
+\texttt{native\_decide} incident is not ``we made a mistake''
+but ``we discovered that the toolchain itself needs layers, and
+wrote those layers into the definition of W1'': a theorem may
+be strictly derivable from the declared starting points, yet
+if its proof uses a tool from an undeclared audit tier, it has
+still crossed the honesty boundary. The toolchain honesty
+boundary is a component of the W1 definition, not an add-on to
+the evaluation. Moreover, this audit is itself an instance of
+boundary-negation (Section~\ref{sec:falsify}): what it proves
+is not that ``some tactic is wrong'' but that
+``kernel-bypassing decision procedures have no road in W1''---the
+third rung of the refutation-strength ladder has jurisdiction
+over the toolchain as well.
 
 \section{Related Work}
 \label{sec:related}
@@ -709,15 +1056,26 @@ language text implicitly make?''; honest boundaries asks
 make, and what did we derive from them?''
 
 \subsection{What Honest Boundaries Adds}
-The honest boundaries methodology adds two capabilities that
-the above approaches do not:
+The honest boundaries methodology adds three capabilities the
+above approaches do not provide:
 \begin{enumerate}
 \item A \emph{concrete structure} for listing assumptions
   (TheoryFoundations + Declaration), rather than treating
-  them as an implicit property of the proof environment.
-\item A \emph{design principle} for cross-validation:
-  independent derivation paths must meet at the same result,
-  and the meeting must be verified formally.
+  assumptions as an implicit property of the proof
+  environment.
+\item A \emph{pair of design principles} for validating
+  numerical coincidences: cross-validation (the same object
+  must be proven identical) and separation-validation
+  (different objects must be proven necessarily on separate
+  tracks, as with D.60/D.65), rather than stopping at a
+  ``note the distinction'' warning.
+\item A discipline of \emph{dynamic error-correction}: strict
+  refutation of the project's own historical claims
+  (placeholders, intuitions, type assumptions, axiom
+  sufficiency)---21 of them---together with axiom-dependency
+  audits of the checking tools themselves (the
+  \texttt{native\_decide} incident of
+  Section~\ref{sec:evaluation}).
 \end{enumerate}
 
 \section{Structural Relations and Potential Physical Applications}
@@ -784,20 +1142,20 @@ structures is an empirical question, not addressed here.
 \begin{enumerate}
 \item Is there a classification-theoretic reason for the
   particular triple $A_4$, $A_5$, $\mathrm{PSL}(2,7)$?
-  These groups arise as the minimal finite quotients of the
-  three Hurwitz triangle groups:
-  $(2,3,3) \to A_4$ (spherical, $|A_4| = 12$),
-  $(2,3,5) \to A_5$ (compact Hurwitz, $|A_5| = 60$,
-  the smallest non-abelian finite simple group), and
-  $(2,3,7) \to \mathrm{PSL}(2,7)$ (hyperbolic Hurwitz,
-  $|\mathrm{PSL}(2,7)| = 168$, the second smallest
-  non-abelian finite simple group). Does this triple have
-  a unified characterization as the minimal quotients of
-  the three smallest Hurwitz triangle groups?
+  These three groups correspond to the two spherical cases
+  and the first hyperbolic case of the $(2,3,n)$
+  triangle-group family: $(2,3,3)$ is spherical and is
+  $A_4$ itself ($|A_4| = 12$); $(2,3,5)$ is spherical and is
+  $A_5$ itself ($|A_5| = 60$, the smallest non-abelian finite
+  simple group); $(2,3,7)$ is the first hyperbolic
+  case---the classical Hurwitz triangle group, whose smallest
+  non-abelian simple quotient is $\mathrm{PSL}(2,7)$
+  ($|\mathrm{PSL}(2,7)| = 168$, the second smallest
+  non-abelian finite simple group). Does this triple have a
+  unified characterization?
   (Note: $A_4$ is not itself simple; it is included as the
-  minimal quotient of the spherical $(2,3,3)$ triangle group,
-  complementing the two simple groups from $(2,3,5)$ and
-  $(2,3,7)$.)
+  spherical $(2,3,3)$ triangle group itself, complementing
+  the two simple groups from $(2,3,5)$ and $(2,3,7)$.)
 \item Can the exclusion argument be extended to other
   families of finite simple groups? What prime bases do
   they force?
@@ -809,6 +1167,23 @@ structures is an empirical question, not addressed here.
   $e_1^2 - e_3 = p_1 p_2 p_4$. Are there similar gap
   identities for other sets of primes?
 \end{enumerate}
+
+\paragraph{AxiomD: a known unknown pinned as a \texttt{def}.}
+The project has another axiom, AxiomD (local consistency of
+operational weaving), unrelated to this paper's skeleton.
+Whether it is independent under AxiomA + AxiomC is an open
+question---the treatment in the code is: the statement is
+written out in full as \texttt{axiomD\_independent\_of\_ABC},
+but declared as a \texttt{def} rather than a
+\texttt{theorem}---\emph{the proposition on record, no
+fabricated proof}. This treatment is itself a reusable pattern
+of the honest boundaries methodology: a \emph{known unknown}
+(an open question pinned as a \texttt{def}) is more honest
+than a \emph{hidden unknown} (a conjecture disguised as a
+\texttt{theorem}, or assumptions scattered in comments). What
+formalization projects are most easily criticized for has
+never been ``having unproven things,'' but ``hiding unproven
+things.''
 
 \subsection{Open Physical Questions}
 Whether the structural relations of
@@ -826,13 +1201,124 @@ empirical question. In particular:
 \end{itemize}
 These questions are outside the scope of this paper.
 
+\subsection{The Continuum as a W2 Declaration: the Handshake as Physical Motivation}
+\label{sec:continuum}
+
+The W1 core declares no continuity-limit axiom (\texttt{AxiomF}
+is absent from W1). Appendix D, Sections 20--21 (D.90--D.103,
+\wone{W1}, Lean-verified) pin this absence into theorems rather
+than oversights; three layers of fact must be stated separately:
+
+\begin{itemize}
+\item \textbf{The approach-unreachable schema} (D.90--D.94,
+  D.99--D.102). For each of four discrete projections---the
+  projective scale $s(n)=2\pi n/(n+1)\to 2\pi$, the speed of
+  light $c(n)=2\pi/(n+1)^{2}\to 0$, the weaver relative effect
+  $\sqrt{2/(3N)}\to 0$, the window/light-step ratio
+  $(n+1)/(n+2)\to 1$---the limit value is a \emph{boundary
+  point} of the range: the sequence is strictly monotone, the
+  range has no maximal/minimal element, the limit value is
+  unreachable at every finite level, yet the gap tends to
+  zero.
+\item \textbf{All internal strengthenings on the discrete side
+  fail} (D.95, D.103). Re-adding AxiomF in its existing form
+  (everywhere positive $+$ adjacent differences $\to 0$)
+  constructs no limit: the counterexample $\ln(n+2)$ meets
+  every requirement yet diverges; even appending monotonicity,
+  $\ln(n+2)$ is itself strictly increasing. No route exists
+  from inside the W1 discrete skeleton to bridge the
+  ``unreachable'' side.
+\item \textbf{The only effective strengthening comes from the
+  real side} (D.96--D.98). ``Monotone and bounded implies
+  convergent'' is Dedekind completeness of $\mathbb{R}$---a
+  theorem about the \emph{target space}, not a structural fact
+  about the discrete sequence skeleton; and even granting it,
+  the boundary-preservation theorems (D.97/D.98) prove the
+  limit is exactly the $\sup/\inf$ and lies outside the
+  range---``unreachability'' survives the strengthening intact.
+\end{itemize}
+
+\paragraph{Physical motivation (analogy, not derivation).}
+Two people shake hands. Physically, what happens is not
+``zero-distance contact''---the electron clouds are stopped by
+the repulsive potential at a finite separation (atomic radii,
+van der Waals scale); ``contact'' is physically a \emph{finite
+separation} at the discrete scale; the continuum's
+``coincidence of points'' is only the limiting idealization
+that describes this separation, and the idealized limit point,
+by the theorems above, can only be a boundary, never a state.
+In the language of D.97/D.98: \emph{``zero-distance contact''
+is a boundary point, not an attainable value}.
+\bc{The distinction that must hold} This is an analogy, not a
+derivation. Mathematical limit unreachability (D.97/D.98,
+theorems), zero-distance-contact unreachability (a finite
+minimum separation, empirical fact), and the borrowing of the
+completeness hypothesis (the continuum as target space, a
+declaration) each stand on their own; this paper claims no
+derivation of the latter from the former.
+
+\paragraph{The declaration and its logical inversion.}
+Accordingly, CSQIT lists the continuum explicitly as a
+\textbf{W2 hypothesis}: \emph{if physical quantities are
+admitted to take values in $\mathbb{R}$ (with its
+completeness), then the four discrete projections above have
+limits, and all of them are boundary points of their ranges}.
+The conditions are listed in full: should the hypothesis fail
+(e.g., if the limit concept were rebuilt with a purely
+discrete substitute for completeness), all limit statements
+retreat to the one-sided-approximation form of D.90--D.94,
+while the ``unreachable'' part (the $\notin\mathrm{range}$
+side of D.97/D.98) is unaffected.
+
+But the \emph{status} of this W2 declaration is not a
+methodological preference---it is a structural necessity. The
+boundary-preservation theorems (D.97/D.98) prove that \emph{even
+if} completeness is granted wholesale, the limit is still
+exactly the $\sup/\inf$ and still outside the range. The
+logical direction should therefore be inverted: not ``we
+\emph{choose} to declare the continuum as W2,'' but
+``D.97/D.98 prove the continuum can occupy only the
+\emph{boundary} position relative to the discrete
+projections---it cannot be a conclusion of W1; to enter the
+system, its only legitimate identity is a W2 declaration.''
+To the question ``why can the continuum not be derived from
+W1,'' this paper's answer is no longer ``we do not derive
+it'' but ``\textbf{theorems prove it cannot be derived}: the
+limit lives on the boundary, and boundary points are by
+construction not values of the sequence.'' The handshake
+picture (contact $=$ finite separation, zero distance $=$
+idealized boundary point) is the physical projection of this
+structural necessity---in the language of the analogy,
+\emph{physical quantities live on the boundary, not in
+states}. This is isomorphic to ``general relativity assumes
+four-dimensional spacetime rather than deriving it,'' but with
+one more degree of force---GR's assumption has no impossibility
+theorem behind it, whereas ``the continuum is not internally
+derivable from W1'' has double theorem support: D.95, D.103
+(all internal strengthenings fail) and D.97/D.98 (external
+strengthening still preserves the boundary). Honesty here is
+not a choice but a structural compulsion. This makes the
+continuum declaration the \textbf{first instance of strong
+W2}---W2 is not homogeneous: weak W2 is what we choose to
+assume (the five definition choices); strong W2 is what
+theorems prove we may only assume (the weak/strong distinction
+of Section~\ref{sec:threelayer}). The three-layer progression
+of the falsification taxonomy receives its most complete
+instance here: the continuum declaration is the direct product
+of boundary-negation.
+
 \subsection{Scope and Limitations}
 This paper is purely mathematical. No physical claims are
 made. Numerical coincidences observed in adjacent work
 are not endorsed here. The three structural relations of
 Section~\ref{sec:relations} are stated as conditional
 propositions; their physical relevance, if any, remains
-an open question.
+an open question. The handshake picture of
+Section~\ref{sec:continuum} is \emph{physical motivation}, not
+a physical assertion: its role is merely to make imaginable
+the methodological choice that ``the continuum is a declared
+starting point''; its content is entirely carried by the W1
+theorems and the explicit W2 hypothesis of that section.
 
 \paragraph{Explicit definition choices (starting points).}
 The framework depends on \emph{five explicit definition
