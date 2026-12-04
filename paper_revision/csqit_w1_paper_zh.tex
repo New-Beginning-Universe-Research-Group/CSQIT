@@ -527,7 +527,7 @@ CSQIT 的形式化由 29 个命题模块（33 个 \texttt{.lean} 文件、32 个
 不可变 tag \texttt{paper-v23.2}，其软件存档由 Zenodo 赋予版本 DOI
 \url{https://doi.org/10.5281/zenodo.24775668}（concept DOI
 \texttt{10.5281/zenodo.21188078} 恒指向最新版本，故引用宜用版本 DOI；
-历史锚点 \texttt{paper-v23}、\texttt{paper-v23.1} 同样不可变）。
+历史锚点 \texttt{paper-v23}、\texttt{paper-v23.1} 同样不可变；二者指向 2026 年 11 月的归档快照，其仓库 README 仍为归档当时的旧版口径（v11.2.6）——这是快照的历史原貌而非版本矛盾，第~\ref{sec:falsify}~节拆除的归档宣称正封存其中。当前可引用版本以 tag \texttt{paper-v23.2} 与默认分支为准）。
 所有构建可用 Lean~4.29.0-rc6（由 \texttt{lean-toolchain} 固定）与 Mathlib（由 \texttt{lakefile.lean} 固定到提交 \texttt{6fc4d4f887b81826d7e577d31ff43075f0833dc9}）复现：克隆仓库后执行 \texttt{lake update} 与 \texttt{lake build} 即可全量构建（含附录 D 目标）。
 \texttt{Declaration.lean} 文件提供单一入口：任何克隆该仓库的人都可以独立编译此文件并验证 W1 结果。工具链分层与审计方法见第~\ref{sec:audit}~节。
 
