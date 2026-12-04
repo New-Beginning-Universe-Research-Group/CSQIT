@@ -3,6 +3,13 @@
 
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{hyperref}
+\usepackage{xurl} % URL 任意字符处断行
+\setlength{\emergencystretch}{3em} % 放宽断行，消除轻微 overfull
+\makeatletter
+% 文本模式下 \_ 后允许断行（长 \texttt 标识符不再顶出边界）；数学模式保持原行为
+\let\org@us\_
+\renewcommand{\_}{\ifmmode\org@us\else\textunderscore\allowbreak\fi}
+\makeatother
 \usepackage[margin=1in]{geometry}
 \usepackage{amssymb}
 \usepackage{xcolor}
@@ -427,7 +434,7 @@ $7 \in \mathrm{MUST\_HAVE}$。
 \medskip
 \noindent\textbf{附录 D 的构建与审计。}
 本文引用的附录 D（黑洞热力学，D.1--D.103）位于
-\texttt{CSQIT\_Appendices/AppendixD/BlackHoleThermo.lean}，为独立构建目标
+\texttt{CSQIT\_Appendices/\allowbreak AppendixD/\allowbreak BlackHoleThermo.lean}，为独立构建目标
 （\texttt{lean\_lib CSQIT\_Appendices}），只依赖 \texttt{CSQIT\_W1.Foundation}
 与 Mathlib。该文件含 122 条 \texttt{theorem} 声明，其中 93 条为严格证明、
 21 条为严格证否（第~\ref{sec:falsify}~节的四族分类），零 \texttt{sorry}、
