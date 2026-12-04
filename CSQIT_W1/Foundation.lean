@@ -928,7 +928,7 @@ end PeriodicTableMaps
         - c(n), G(n) 纯数公式
 
      🟡 W2 calibration（需要物理输入，非 Lean 可单独推导）：
-        - M_Pl_PHYS = M_CSQIT × scale_factor (scale_factor = p₁·α⁻¹⁵·53/50)
+        - M_Pl_PHYS = M_CSQIT × scale_factor (scale_factor = p₁·(α⁻¹)⁵·53/50 ≈ 1.02×10¹¹)
           纯数→物理单位的桥梁，数值匹配但无独立推导
         - EW/QCD ≈ closure[1]/[0] × α⁻¹ (α⁻¹ 幂次来源未推导)
         - correction 值 (closure ratio 外的 α⁻¹ 幂次修正)

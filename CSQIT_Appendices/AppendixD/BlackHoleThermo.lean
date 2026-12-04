@@ -2131,7 +2131,7 @@ theorem prime_separation :
 
    D.95 是关键的诚实判定：CSQIT_Enhanced/Axioms.lean:553-557 中
    AxiomF 的形式内容只是"相邻差 → 0"（弱 Cauchy 条件）。本定理
-   严格证否"该条件 ⇒ 存在有限极限"——反例 √(n+2) 满足 AxiomF
+   严格证否"该条件 ⇒ 存在有限极限"——反例 ln(n+2) 满足 AxiomF
    全部要求却发散。故 AxiomF 在 W1 中的缺席不是遗漏：即便按
    现有形式加回，它也**给不出任何连续极限**。"连接物理宇宙"
    所需的极限存在性，必须来自比 AxiomF 更强的新公理。

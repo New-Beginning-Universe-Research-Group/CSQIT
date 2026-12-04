@@ -104,7 +104,7 @@
 \medskip
 \noindent\textbf{边界案例研究：质量生成链的类型。}
 CSQIT 的普朗质量纯数 $\to$ 物理单位换算因子
-$\text{scale\_factor} = p_1\cdot\alpha^{-15}\cdot 53/50 \approx 1.02\times10^{11}$
+$\text{scale\_factor} = p_1\cdot(\alpha^{-1})^{5}\cdot 53/50 \approx 1.02\times10^{11}$
 被宣言为 \textbf{W2 校准}（数值匹配，无独立推导），\emph{不是}热力学质量阶梯。
 热力学质量阶梯由闭包序列的分段结构给出（附录 D，D.56--D.71，W1）：
 头部几何（$8\to 64$，公比恰为 $2$，D.57$'$），尾段等差
@@ -429,7 +429,7 @@ $7 \in \mathrm{MUST\_HAVE}$。
 \section{形式化}
 \label{sec:formalization}
 
-所有编号定理（§5.2--§5.3 的两个反例论证除外）均以 Lean~4 与 Mathlib 形式化；这两个反例仍为论文层面的论证。仓库包含 29 个命题模块（33 个 \texttt{.lean} 文件、32 个构建根），共 10,452 物理行（9,497 非空行）：472 条 theorem/lemma 声明与 153 条 definition/structure/inductive 声明。全量构建零 \texttt{sorry}、零 \texttt{sorryAx}；仓库无 Lean \texttt{axiom} 声明。
+所有编号定理（§5.2--§5.3 的两个反例论证除外）均以 Lean~4 与 Mathlib 形式化；这两个反例仍为论文层面的论证。核心库 \texttt{CSQIT\_W1} 包含 29 个命题模块（33 个 \texttt{.lean} 文件、32 个构建根），共 10,452 物理行（9,497 非空行，按非空字符串行计）：472 条 theorem/lemma 声明与 153 条 definition/structure/inductive 声明。全量构建零 \texttt{sorry}、零 \texttt{sorryAx}；全部构建目标内无 Lean \texttt{axiom} 声明（仓库另含未参与构建的历史目录，其中 W2 层文件有 2 条 \texttt{axiom}，不在 W1 核心与审计范围内）。
 
 \medskip
 \noindent\textbf{附录 D 的构建与审计。}
@@ -498,9 +498,9 @@ $7 \in \mathrm{MUST\_HAVE}$。
   MinimalCost 的 $\alpha^{-1}$ 值\emph{数值相同}
   （$137.036 = 137.036$）。
 \end{itemize}
-原 \texttt{GenerationBridge.lean}（1,948 行）从未编译通过，已退役为
+原 \texttt{GenerationBridge.lean}（1,947 行）从未编译通过，已退役为
 \texttt{GenerationBridge\_legacy.lean.disabled}（不参与构建）。
-现行 \texttt{GenerationBridge.lean} 是 65 行墓碑，含 4 条纯数论定理，
+现行 \texttt{GenerationBridge.lean} 是 69 行墓碑，含 4 条纯数论定理，
 随全量构建编译通过。历史 \texttt{sorry}（旧第 1427 行）在构建之外；
 构建内零 \texttt{sorry}。
 \texttt{Declaration.lean} 只导入三个模块；墓碑化的
