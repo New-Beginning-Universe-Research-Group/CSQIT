@@ -51,7 +51,7 @@ that avoids scattered annotations across modules.
 
 We demonstrate the methodology on CSQIT, a formalized
 algebraic framework built in Lean~4 with Mathlib. The
-framework starts from five explicit definition choices and
+framework starts from four explicit definition choices and
 derives at the W1 level: a prime basis $\{2,3,5,7\}$, lexicographically minimal among solutions,
 a coupling constant $\alpha^{-1} = 137.036$ whose closed form
 is a declared definition choice, with two encodings proven
@@ -62,7 +62,7 @@ $\mathrm{lcm}(12,60,168)/2$), and
 nine other theorems. The concentrated declaration chain
 (\texttt{Declaration.lean}, 13 theorems, 137 lines) compiles
 with zero errors, importing three independently verified
-modules. The honest boundary is that the five definition
+modules. The honest boundary is that the four definition
 choices are starting points, not corollaries---analogous
 to how general relativity assumes four-dimensional spacetime
 rather than deriving it. The methodology also contains a
@@ -227,7 +227,7 @@ one of three tiers:
   further distinguish \textbf{weak W2} and \textbf{strong
   W2}: weak W2 is a \emph{declared choice}---it is a starting
   point, but no theorem proves it \emph{must} be one (all
-  five definition choices are of this kind); strong W2 is a
+  four definition choices are of this kind); strong W2 is a
   \emph{structural necessity}---theorems prove it cannot be a
   conclusion of W1; to use it inside the system, its only
   legitimate identity is that of a hypothesis (the continuum
@@ -478,7 +478,7 @@ be \emph{periodically tested by refutation}.
 
 The following sections present CSQIT as a case study of the
 methodology. All results marked \wone{W1} are strictly derivable
-from five definition choices listed in
+from four definition choices listed in
 \texttt{TheoryFoundations.lean} and verified in
 \texttt{Declaration.lean}.
 
@@ -848,9 +848,10 @@ Key modules:
 To avoid scattered annotations, we created two concentrated files:
 \begin{itemize}
 \item \texttt{TheoryFoundations.lean} ($\sim 410$ lines, comments only):
-  Lists all five definition choices (group selection,
+  Lists all four independent definition choices (group selection,
   $\alpha^{-1}$ formula structure, $\mathrm{closure}_N/2$
-  convention, $\Omega$-series structure, basis naming) and
+  convention, $\Omega$-series structure), records the basis
+  ordering as a derived naming convention, and lists
   all W1 strict derivations with source theorem references.
   Every entry carries an honest boundary mark: which items
   are definition choices, which are W1 corollaries.
@@ -907,7 +908,7 @@ single-point-of-truth for the W1 results regardless of
 development elsewhere in the project.
 
 \subsection{Coverage of the Boundary System}
-The five definition choices listed in
+The four independent definition choices listed in
 \texttt{TheoryFoundations.lean} are:
 \begin{enumerate}
 \item Three Hurwitz triangle group quotients (the Hurwitz triangle group choice).
@@ -915,8 +916,12 @@ The five definition choices listed in
 \item The normalization convention $\mathrm{closure}_N = \mathrm{lcm}/2$
   (the closure normalization convention).
 \item The $\Omega$-series formula structure (the $\Omega$-series choice).
-\item A basis naming convention $p_1 < p_2 < p_3 < p_4$.
 \end{enumerate}
+A fifth item often listed with them---the basis ordering
+$p_1 < p_2 < p_3 < p_4$---is \emph{not} an independent
+assumption: \texttt{baseP\_is\_union\_of\_group\_prime\_factors}
+derives $\{2,3,5,7\}$ from the three group orders, so the
+ordering only names the four primes increasingly.
 Every W1 result in the project is explicitly labeled and
 carries a source annotation. No theorem is labeled W1 without
 its derivation trace from these choices being in TheoryFoundations.
@@ -1300,7 +1305,7 @@ strengthening still preserves the boundary). Honesty here is
 not a choice but a structural compulsion. This makes the
 continuum declaration the \textbf{first instance of strong
 W2}---W2 is not homogeneous: weak W2 is what we choose to
-assume (the five definition choices); strong W2 is what
+assume (the four definition choices); strong W2 is what
 theorems prove we may only assume (the weak/strong distinction
 of Section~\ref{sec:threelayer}). The three-layer progression
 of the falsification taxonomy receives its most complete
@@ -1321,7 +1326,7 @@ starting point''; its content is entirely carried by the W1
 theorems and the explicit W2 hypothesis of that section.
 
 \paragraph{Explicit definition choices (starting points).}
-The framework depends on \emph{five explicit definition
+The framework depends on \emph{four explicit definition
 choices} that are not derivable internally:
 \begin{enumerate}
 \item The three Hurwitz triangle group quotients
@@ -1346,16 +1351,18 @@ choices} that are not derivable internally:
   \bc{Why these combination rules?} Numerators have clean
   group-theoretic interpretations, but the specific
   combination rules are definition choices.
-\item Basis naming convention: $p_1 < p_2 < p_3 < p_4$
-  are primes.
-  \bc{Why this ordering?} A naming convention, not
-  independent of Choice~1.
 \end{enumerate}
+A fifth item often counted with them---the basis ordering
+$p_1 < p_2 < p_3 < p_4$---is a naming convention, not an
+independent choice: the set $\{2,3,5,7\}$ is already forced
+as the union of the prime factors of the three group orders
+(\texttt{baseP\_is\_union\_of\_group\_prime\_factors}), and
+the ordering merely names it increasingly.
 All other results in this paper---Core Collapse, minimality,
 the prime-basis identification, the declared
 $\alpha^{-1}=137.036$, the $420=\mathrm{lcm}(12,60,168)/2$
 computation, the gap identity, and the sum rule---are W1
-derivations from these five choices, verified in Lean.
+derivations from these four choices, verified in Lean.
 Qualification: entries 8 and 64 of the closure sequence are
 literal entries of a declared definition, and the two necessity
 counterexamples in Sections~5.2--5.3 are not yet formalized.
@@ -1365,7 +1372,7 @@ These definition choices are analogous to starting points
 in any physical theory: general relativity does not derive
 that spacetime is four-dimensional; it assumes it. Quantum
 mechanics does not derive that amplitudes are complex
-numbers; it assumes it. CSQIT assumes five definition
+numbers; it assumes it. CSQIT assumes four definition
 choices and derives a substantial body of rigorous results
 from them. The honest boundary is that clear.
 
@@ -1376,7 +1383,7 @@ checking of label consistency}. A tool could parse
 \texttt{TheoryFoundations.lean} and \texttt{Declaration.lean}
 to verify that every theorem marked W1 has no dependencies
 outside the W1 set, that every theorem labeled W2 carries
-explicit assumption tracking, and that the five definition
+explicit assumption tracking, and that the four definition
 choices are exactly the external dependencies of the W1
 core. This would transform the honest boundaries methodology
 from a manual discipline into a verifiable invariant. We
