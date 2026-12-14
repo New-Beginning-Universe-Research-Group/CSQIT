@@ -931,22 +931,29 @@ its derivation trace from these choices being in TheoryFoundations.
 The repository is public at
 \url{https://github.com/New-Beginning-Universe-Research-Group/CSQIT},
 default branch \texttt{feat/weavebridge-timescale-honesty};
-all content cited in this paper corresponds to the immutable
-tag \texttt{paper-v23.2} (the release page
-\url{https://github.com/New-Beginning-Universe-Research-Group/CSQIT/releases/tag/paper-v23.2}
-lists per-file verification facts and the DOI cross-reference
-for this snapshot), whose software archive carries the Zenodo
+the final text of this paper is frozen at the immutable tag
+\texttt{paper-v23.3} (release page
+\url{https://github.com/New-Beginning-Universe-Research-Group/CSQIT/releases/tag/paper-v23.3});
+the code content cited in the paper corresponds to the tag
+\texttt{paper-v23.2} snapshot---between \texttt{paper-v23.2}
+and \texttt{paper-v23.3} the build libraries differ only in one
+display string and comment-level corrections, with theorem
+statements and proofs unchanged, and the raw machine-audit
+output directory \texttt{audit\_outputs/} was added. The
+software archive carries the Zenodo
 version DOI
-\url{https://doi.org/10.5281/zenodo.24775668} (the concept DOI
+\url{https://doi.org/10.5281/zenodo.24775668} (corresponding
+to the \texttt{paper-v23.2} snapshot; the concept DOI
 \texttt{10.5281/zenodo.21188078} always resolves to the latest
 version, so citations should use the version DOI; the
-historical anchors \texttt{paper-v23} and \texttt{paper-v23.1}
-are equally immutable; both point to the November 2026 archive
+historical anchors \texttt{paper-v23}, \texttt{paper-v23.1}
+and \texttt{paper-v23.2}
+are equally immutable; the first two point to the November 2026 archive
 snapshots, whose repository README still carries the old
 version label (v11.2.6)---the historical state of the snapshot
 rather than a version inconsistency; the archived claims
 dismantled in Section~\ref{sec:falsify} are sealed precisely
-there. The current citable version is tag \texttt{paper-v23.2}
+there. The current citable version is tag \texttt{paper-v23.3}
 and the default branch).
 All builds are reproducible with Lean~4.29.0-rc6 (pinned by
 \texttt{lean-toolchain}) and Mathlib (pinned by
@@ -960,11 +967,19 @@ entry point: anyone cloning the repository can compile this
 file independently and verify the W1 results. The toolchain
 layers and the audit method are described in
 Section~\ref{sec:audit}.
+The audit evidence ships with the code:
+\texttt{audit\_outputs/} stores the audit scripts and the raw
+\texttt{\#print axioms} outputs for the four upper libraries
+(325 audited theorems, all depending only on subsets of the
+three kernel axioms---30 of them fully constructive with zero
+axiom dependencies; non-kernel dependencies: zero), re-runnable
+with \texttt{lake env lean}.
 
 \noindent Note: the Zenodo archive snapshot corresponds to tag
 \texttt{paper-v23.2}; the paper text inside it does not contain
-this DOI reference---the citation text is governed by the
-latest version on the default branch.
+this DOI reference---the final citation text is governed by tag
+\texttt{paper-v23.3} and the latest version on the default
+branch.
 
 \subsection{Transparency of the Audit Chain}
 \label{sec:audit}

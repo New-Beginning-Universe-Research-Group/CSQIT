@@ -1,0 +1,18 @@
+warning: batteries: repository '/mnt/d/CSQIT-v23-fix/.lake/packages/batteries' has local changes
+'CSQIT_LayerCuts.pathLapForm_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_LayerCuts.pathLapForm_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_LayerCuts.path_const_of_adj_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_LayerCuts.pathLapForm_eq_zero_iff_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_LayerCuts.pathZeroMode_indep_of_pos_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_LayerCuts.finrank_ne_zero_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_LayerCuts.compressionRatio_add_nullity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_LayerCuts.compressionRatio_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_LayerCuts.compressionRatio_eq_one_of_ker_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_LayerCuts.compressionRatio_lt_one_of_ker_ne_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_LayerCuts.amplitude_factorization_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_LayerCuts.no_amplitude_factorization_of_not_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_LayerCuts.flow_amplitude_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_LayerCuts.flowAmplitude_layerInvariant_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_LayerCuts.flowAmplitude_not_layerInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_LayerCuts.amplitude_normSq_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0

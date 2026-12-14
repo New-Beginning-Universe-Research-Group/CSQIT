@@ -1,0 +1,37 @@
+CSQIT_Enhanced.AxiomA_to_AxiomA'	propext+quot	propext,Quot.sound
+CSQIT_Enhanced.amplitude_injective'	std3	propext,Classical.choice,Quot.sound
+CSQIT_Enhanced.axiomK_entropy_constant_on_past	std3	propext,Classical.choice,Quot.sound
+CSQIT_Enhanced.base_input_empty	propext	propext
+CSQIT_Enhanced.base_weaving_vacuous	propext	propext
+CSQIT_Enhanced.base_weaving_premise_never	propext	propext
+CSQIT_Enhanced.enhanced_input_empty	propext	propext
+CSQIT_Enhanced.enhanced_weaving_vacuous	propext	propext
+CSQIT_Enhanced.enhanced_weaving_premise_never	propext	propext
+CSQIT_Enhanced.fin7_opweaving_premise_witness	std3	propext,Classical.choice,Quot.sound
+CSQIT_Enhanced.fin7_opweaving_conclusion_witness	propext+quot	propext,Quot.sound
+CSQIT_Enhanced.fin7_opweaving_nonvacuous	std3	propext,Classical.choice,Quot.sound
+CSQIT_Enhanced.Models.finite_evolve_tradeoff	std3	propext,Classical.choice,Quot.sound
+CSQIT_Enhanced.Models.finite_evolve_tradeoff_strict	std3	propext,Classical.choice,Quot.sound
+CSQIT_Enhanced.Models.cyclicAmplitude_norm_one	std3	propext,Classical.choice,Quot.sound
+CSQIT_Enhanced.Models.cyclicAmplitude_comp_rule	std3	propext,Classical.choice,Quot.sound
+CSQIT_Enhanced.Models.cyclicAmplitude_injective	std3	propext,Classical.choice,Quot.sound
+CSQIT_Enhanced.Models.fin8_amplitude_double_periodic	std3	propext,Classical.choice,Quot.sound
+CSQIT_Enhanced.Models.fin8_nonunitary_amplitude_injective	std3	propext,Classical.choice,Quot.sound
+CSQIT_Enhanced.Models.fin8_nonunitary_amplitude_not_unitary	std3	propext,Classical.choice,Quot.sound
+CSQIT_Enhanced.Models.fin8_nonunitary_info_degree_gt_one	std3	propext,Classical.choice,Quot.sound
+CSQIT_Enhanced.Models.fin8_nonunitary_no_comp_rule	std3	propext,Classical.choice,Quot.sound
+CSQIT_Enhanced.Models.nat_future_infinite	std3	propext,Classical.choice,Quot.sound
+CSQIT_Enhanced.Models.nat_amplitude_comp_rule	std3	propext,Classical.choice,Quot.sound
+CSQIT_Enhanced.Models.nat_amplitude_injective	std3	propext,Classical.choice,Quot.sound
+CSQIT_Enhanced.Models.nat_amplitude_not_unitary	std3	propext,Classical.choice,Quot.sound
+CSQIT_Enhanced.Models.natPartialModel_broken_future	std3	propext,Classical.choice,Quot.sound
+CSQIT_Enhanced.Models.natPartialModel_broken_norm_one	std3	propext,Classical.choice,Quot.sound
+CSQIT_Enhanced.Models.fin7_theory_exists	std3	propext,Classical.choice,Quot.sound
+CSQIT_Enhanced.Models.nat_partial_theory_exists	std3	propext,Classical.choice,Quot.sound
+CSQIT_Enhanced.Models.PeriodicTable.shell_capacity_from_quantum_states	std3	propext,Classical.choice,Quot.sound
+CSQIT_Enhanced.Models.PeriodicTable.ideal_period_length	std3	propext,Classical.choice,Quot.sound
+CSQIT_Enhanced.Models.PeriodicTable.noble_gas_is_balanced_state	std3	propext,Classical.choice,Quot.sound
+CSQIT_Enhanced.lt_irrefl	none	
+CSQIT_Enhanced.op_weaving_multi	none	
+CSQIT_Enhanced.projection_fields_eq	none	
+CSQIT_Enhanced.projection_drops_output	none	

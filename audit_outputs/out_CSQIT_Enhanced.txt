@@ -1,0 +1,45 @@
+warning: batteries: repository '/mnt/d/CSQIT-v23-fix/.lake/packages/batteries' has local changes
+'CSQIT_Enhanced.AxiomA_to_AxiomA'' depends on axioms: [propext, Quot.sound]
+'CSQIT_Enhanced.lt_irrefl' does not depend on any axioms
+'CSQIT_Enhanced.op_weaving_multi' does not depend on any axioms
+'CSQIT_Enhanced.amplitude_injective'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_Enhanced.axiomK_entropy_constant_on_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_Enhanced.base_input_empty' depends on axioms: [propext]
+'CSQIT_Enhanced.base_weaving_vacuous' depends on axioms: [propext]
+'CSQIT_Enhanced.base_weaving_premise_never' depends on axioms: [propext]
+'CSQIT_Enhanced.enhanced_input_empty' depends on axioms: [propext]
+'CSQIT_Enhanced.enhanced_weaving_vacuous' depends on axioms: [propext]
+'CSQIT_Enhanced.enhanced_weaving_premise_never' depends on axioms: [propext]
+'CSQIT_Enhanced.fin7_opweaving_premise_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_Enhanced.fin7_opweaving_conclusion_witness' depends on axioms: [propext, Quot.sound]
+'CSQIT_Enhanced.fin7_opweaving_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_Enhanced.projection_fields_eq' does not depend on any axioms
+'CSQIT_Enhanced.projection_drops_output' does not depend on any axioms
+'CSQIT_Enhanced.Models.finite_evolve_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_Enhanced.Models.finite_evolve_tradeoff_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_Enhanced.Models.cyclicAmplitude_norm_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+/mnt/d/csqit-audit/audit_CSQIT_Enhanced.lean:47:14: error(lean.unknownIdentifier): Unknown constant `CSQIT_Enhanced.Models.val_add_eq`
+'CSQIT_Enhanced.Models.cyclicAmplitude_comp_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_Enhanced.Models.cyclicAmplitude_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_Enhanced.Models.fin8_amplitude_double_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+/mnt/d/csqit-audit/audit_CSQIT_Enhanced.lean:55:14: error(lean.unknownIdentifier): Unknown constant `CSQIT_Enhanced.Models.normSq_pow`
+'CSQIT_Enhanced.Models.fin8_nonunitary_amplitude_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_Enhanced.Models.fin8_nonunitary_amplitude_not_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_Enhanced.Models.fin8_nonunitary_info_degree_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_Enhanced.Models.fin8_nonunitary_no_comp_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_Enhanced.Models.nat_future_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_Enhanced.Models.nat_amplitude_comp_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_Enhanced.Models.nat_amplitude_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_Enhanced.Models.nat_amplitude_not_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_Enhanced.Models.natPartialModel_broken_future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_Enhanced.Models.natPartialModel_broken_norm_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_Enhanced.Models.fin7_theory_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_Enhanced.Models.nat_partial_theory_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_Enhanced.Models.PeriodicTable.shell_capacity_from_quantum_states' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CSQIT_Enhanced.Models.PeriodicTable.ideal_period_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_Enhanced.Models.PeriodicTable.noble_gas_is_balanced_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT=1

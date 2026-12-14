@@ -1,0 +1,6 @@
+warning: batteries: repository '/mnt/d/CSQIT-v23-fix/.lake/packages/batteries' has local changes
+'CSQIT_LayerTower.AdditivePotential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_LayerTower.witnessPotential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_LayerCuts.pathLapForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT_LayerCuts.compressionRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0
