@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this software or the accompanying paper, please cite it as below."
+type: software
+title: "CSQIT: Causal-Structure Quantum Information Theory — a Lean 4 formalization with honest boundaries"
+authors:
+  - family-names: Zhang
+    given-names: Jun
+    email: cnjun939@163.com
+version: "paper-v23.3"
+date-released: 2026-12-14
+license: MIT
+repository-code: "https://github.com/New-Beginning-Universe-Research-Group/CSQIT"
+url: "https://github.com/New-Beginning-Universe-Research-Group/CSQIT/releases/tag/paper-v23.3"
+doi: 10.5281/zenodo.25183348
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25183348
+    description: "Zenodo version DOI for the paper-v23.3 snapshot"
+  - type: doi
+    value: 10.5281/zenodo.21188078
+    description: "Zenodo concept DOI (always resolves to the latest version)"
+  - type: swh
+    value: "swh:1:snp:7b67af49594c8883ceeb5f5e60ff5fa81e51cd7d"
+    description: "Software Heritage snapshot of this archive"
+  - type: url
+    value: "https://github.com/New-Beginning-Universe-Research-Group/CSQIT/tree/paper-v23.3"
+    description: "Immutable git tag"
+keywords:
+  - "lean4"
+  - "formal verification"
+  - "honest boundaries"
+  - "formalized mathematics"
+  - "causal structure"
+  - "axiom audit"
+abstract: >-
+  Lean 4 formalization accompanying the paper "Honest Boundaries in
+  Formalized Mathematics: A Three-Tier Classification with Concentrated
+  Declarations" (bilingual EN/ZH edition). The methodology separates
+  strictly derivable results (W1) from conditional results (W2) and
+  conceptual interpretation (W3), concentrates all starting points in
+  single auditable files, ships per-theorem axiom audits (474 core
+  declarations and 325 upper-library theorems, kernel axioms only), and
+  includes strict refutations of the project's own earlier claims.

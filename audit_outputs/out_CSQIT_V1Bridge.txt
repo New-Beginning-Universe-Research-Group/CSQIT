@@ -1,4 +1,3 @@
-warning: batteries: repository '/mnt/d/CSQIT-v23-fix/.lake/packages/batteries' has local changes
 'CSQIT_V1Bridge.compose_eq_iff_amplitude_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT_V1Bridge.compose_forced_by_amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT_V1Bridge.compose_eq_of_same_amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -30,11 +29,9 @@ warning: batteries: repository '/mnt/d/CSQIT-v23-fix/.lake/packages/batteries' h
 'CSQIT_V1Bridge.no_amplitude_merging' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT_V1Bridge.amplitude_succ_of_witness_compose' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT_V1Bridge.amplitude_eq_pow_of_witness_compose' depends on axioms: [propext, Classical.choice, Quot.sound]
-/mnt/d/csqit-audit/audit_CSQIT_V1Bridge.lean:86:14: error(lean.unknownIdentifier): Unknown constant `CSQIT_V1Bridge.pow_eq_absorbs_le`
 'CSQIT_V1Bridge.injective_pow_iff_not_root' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT_V1Bridge.axiomC_eq_iff_zero_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT_V1Bridge.actionPhase_powAxiomC_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
-/mnt/d/csqit-audit/audit_CSQIT_V1Bridge.lean:94:14: error(lean.unknownIdentifier): Unknown constant `CSQIT_V1Bridge.circle_exp_pow`
 'CSQIT_V1Bridge.witness_not_root' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT_V1Bridge.witnessAmplitude_eq_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT_V1Bridge.weak_compose_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -110,7 +107,6 @@ warning: batteries: repository '/mnt/d/CSQIT-v23-fix/.lake/packages/batteries' h
 'CSQIT_V1Bridge.doubleEndo_not_surjective' depends on axioms: [propext, Quot.sound]
 'CSQIT_V1Bridge.doubleEndo_not_amplitude_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT_V1Bridge.witnessEndo_nontrivial_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
-/mnt/d/csqit-audit/audit_CSQIT_V1Bridge.lean:242:14: error(lean.unknownIdentifier): Unknown constant `CSQIT_V1Bridge.axiomC_ext`
 'CSQIT_V1Bridge.amplitude_eq_one_of_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT_V1Bridge.amplitude_eq_one_of_left_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT_V1Bridge.no_axiomC_of_left_absorbing' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -119,7 +115,6 @@ warning: batteries: repository '/mnt/d/CSQIT-v23-fix/.lake/packages/batteries' h
 'CSQIT_V1Bridge.no_axiomC_leftAbsorbing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT_V1Bridge.amplitude_succ_of_add' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT_V1Bridge.amplitude_eq_pow_of_add' depends on axioms: [propext, Classical.choice, Quot.sound]
-/mnt/d/csqit-audit/audit_CSQIT_V1Bridge.lean:260:14: error(lean.unknownIdentifier): Unknown constant `CSQIT_V1Bridge.pow_eq_absorbs_le_zero`
 'CSQIT_V1Bridge.injective_pow_zero_iff_not_root' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT_V1Bridge.axiomC_add_eq_iff_one_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT_V1Bridge.actionPhase_addPowAxiomC_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -160,10 +155,6 @@ warning: batteries: repository '/mnt/d/CSQIT-v23-fix/.lake/packages/batteries' h
 'CSQIT_V1Bridge.no_surjective_self_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT_V1Bridge.no_surjective_self_map_of_axiomA' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT_V1Bridge.no_surjective_bool_self' depends on axioms: [propext, Classical.choice, Quot.sound]
-/mnt/d/csqit-audit/audit_CSQIT_V1Bridge.lean:342:14: error(lean.unknownIdentifier): Unknown constant `CSQIT_V1Bridge.h1`
-/mnt/d/csqit-audit/audit_CSQIT_V1Bridge.lean:344:14: error(lean.unknownIdentifier): Unknown constant `CSQIT_V1Bridge.h2`
-/mnt/d/csqit-audit/audit_CSQIT_V1Bridge.lean:346:14: error(lean.unknownIdentifier): Unknown constant `CSQIT_V1Bridge._toCircle_inj_placeholder`
-/mnt/d/csqit-audit/audit_CSQIT_V1Bridge.lean:348:14: error(lean.unknownIdentifier): Unknown constant `CSQIT_V1Bridge.bridge`
 'CSQIT_V1Bridge.actionPhase_add' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT_V1Bridge.actionPhase_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT_V1Bridge.actionPhase_reconstructs_amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -251,4 +242,4 @@ warning: batteries: repository '/mnt/d/CSQIT-v23-fix/.lake/packages/batteries' h
 'CSQIT_V1Bridge.V23Interface.v23Finite_layer_requires_infinite' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-EXIT=1
+EXIT=0
