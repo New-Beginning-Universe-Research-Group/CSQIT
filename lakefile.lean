@@ -163,3 +163,12 @@ lean_lib CSQIT_TimeScale where
     `CSQIT_TimeScale.PowerLaw,
     `CSQIT_TimeScale.Flow
   ]
+
+/-! 净差层实验（第 29 轮，分支 exp/netdiff）：编织的「作用-反作用群体差」。
+独立目录；不改上述任何库；零新增 axiom、零 sorry。
+不进 default_target —— 实验层不参与全量构建口径。 -/
+lean_lib CSQIT_NetDiff where
+  roots := #[
+    `CSQIT_NetDiff.NetDiff,
+    `CSQIT_NetDiff.AuditNetDiff
+  ]
