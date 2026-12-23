@@ -178,6 +178,7 @@ lean_lib CSQIT_NetDiff where
     （Core/W2/B_V_Naturalness.lean:406、:415）与 4 处真实 sorry
     （Core/W2/Models/FiniteWeavingExamples.lean:183/185/186/187）。
     纳入构建的目的是把边界钉成可核文件，不是把它们升格为 W1 成果。 -/
+@[default_target]
 lean_lib CSQIT_CoreLegacy where
   roots := #[
     `Core.W1.AlgebraicCausality,
@@ -234,9 +235,34 @@ lean_lib CSQIT_CoreLegacy where
     `Core.W3.Weaver,
   ]
 
-/-! 遗留层纳入构建：Unified/（常数推导）与 DerivedLaws/（导出定律）。
-    与 CSQIT_CoreLegacy 同理：纳入是为可核，不是升格。 -/
-lean_lib CSQIT_DerivedLegacy where
+/-! 遗留层纳入构建：Unified/（常数推导，11 模块）。
+    2026-12-24 机检：11/11 通过，零 error。纳入目的是可核，不是升格。 -/
+@[default_target]
+lean_lib CSQIT_UnifiedLegacy where
+  roots := #[
+    `Unified.Constants.CrossConsistency,
+    `Unified.Constants.FineStructure,
+    `Unified.Constants.Gravity,
+    `Unified.Constants.Hubble,
+    `Unified.Constants.LambdaCDM,
+    `Unified.Interpretation,
+    `Unified.Models.Conductivity,
+    `Unified.Models.Electrostatics,
+    `Unified.Models.Magnetism,
+    `Unified.Models.PhaseStates,
+    `Unified.Models.Transparency,
+  ]
+
+/-! 遗留层：DerivedLaws/（导出定律，25 模块）。
+    2026-12-24 机检：0/25 通过，293 条 error。错误归类：
+      64 条 注释/文档字符串定界错（报 unexpected token 于文档注释起始处或 end，expected lemma）
+      47 条 实例合成失败、30 条类型不匹配、28 条 Function expected at
+      16 条 已删常数（Complex.abs、Complex.sqrt_normSq、CSQIT.AxiomA.id 等）
+       3 条 未知命名空间（Weave、TwoAspectTheorems）、2+2+2+1 条未知标识符（par_* 等）
+    结论：这批是 Mathlib pin 迭代后的真实 API 腐烂，不是配置问题。
+    故不并入 default_target；纳入构建只为把边界与失败清单钉成可核文件，
+    修复须单独立项（涉及改动历史文件，不在本轮范围）。 -/
+lean_lib CSQIT_DerivedLaws where
   roots := #[
     `DerivedLaws.Chemistry.ChemicalBond,
     `DerivedLaws.Chemistry.IdealGas,
@@ -263,15 +289,4 @@ lean_lib CSQIT_DerivedLegacy where
     `DerivedLaws.Thermodynamics.SecondLaw,
     `DerivedLaws.Thermodynamics.ThirdLaw,
     `DerivedLaws.Thermodynamics.ZerothLaw,
-    `Unified.Constants.CrossConsistency,
-    `Unified.Constants.FineStructure,
-    `Unified.Constants.Gravity,
-    `Unified.Constants.Hubble,
-    `Unified.Constants.LambdaCDM,
-    `Unified.Interpretation,
-    `Unified.Models.Conductivity,
-    `Unified.Models.Electrostatics,
-    `Unified.Models.Magnetism,
-    `Unified.Models.PhaseStates,
-    `Unified.Models.Transparency,
   ]

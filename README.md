@@ -103,7 +103,16 @@ lake build CSQIT_W1
 
 - Lean 版本：`lean-toolchain` 指定
 - 依赖：Mathlib（通过 Lake 自动拉取）
-- 预期输出：2620 jobs 编译成功（含附录 D 构建目标），0 sorry
+- 预期输出：默认目标 **11 个库**编译通过。原九库口径（2620 jobs）下为「0 sorry、0 自定义公理」；2026-12-24 起默认目标新增遗留两层，该表述需按下表限定
+- 遗留层机检状态（2026-12-24）：
+
+  | 库 | 规模 | 机检结果 | 与「0 sorry」口径的关系 |
+  |---|---|---|---|
+  | `CSQIT_CoreLegacy` | `Core/` 52 模块 | ✅ 3332 jobs，0 error | 含 **2 条自定义 axiom**（`Core/W2/B_V_Naturalness.lean:406/415`）与 **4 处有意保留的 sorry**（`Core/W2/Models/FiniteWeavingExamples.lean:183/185/186/187`）。属已记录边界，不计入 325 条 W1 |
+  | `CSQIT_UnifiedLegacy` | `Unified/` 11 模块 | ✅ 0 error | 无新增红名单项 |
+  | `CSQIT_DerivedLaws` | `DerivedLaws/` 25 模块 | ❌ 0/25 通过，293 条 error | **不在默认目标内**。Mathlib pin 迭代后的真实 API 腐烂（64 条注释定界、47 条实例合成、16 条已删常数如 `Complex.abs`），修复须单独立项 |
+
+  因此「零 sorry、零自定义公理」这句话自 2026-12-24 起**只对原九库成立**，对含遗留层的新默认目标不成立。`CSQIT_DerivedLaws` 保持构建外，失败清单见 `audit_outputs/legacy_layers_status.md`。
 
 ---
 
