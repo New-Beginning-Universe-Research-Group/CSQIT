@@ -163,3 +163,46 @@ lean_lib CSQIT_TimeScale where
     `CSQIT_TimeScale.PowerLaw,
     `CSQIT_TimeScale.Flow
   ]
+
+/-! 尺度—因果熵桥（2026-12-23）：约束机制随尺度分层的形式化。
+独立目录；只依赖 Mathlib；不改 CSQIT_W1 / CSQIT_Enhanced / CSQIT_V1Bridge /
+CSQIT_LayerTower / CSQIT_LayerCuts / CSQIT_WeaveBridge 任何文件；
+零新增 axiom、零 sorry。 -/
+@[default_target]
+lean_lib CSQIT_ScaleEntropy where
+  roots := #[
+    `CSQIT_ScaleEntropy.ScaleEntropy
+  ]
+
+/-! 乘法尺度阶梯（2026-12-23）：线性表与乘法群矛盾的修复。
+独立目录；只依赖 Mathlib；零新增 axiom、零 sorry。 -/
+@[default_target]
+lean_lib CSQIT_ScaleLadder where
+  roots := #[
+    `CSQIT_ScaleLadder.ScaleLadder
+  ]
+
+/-! 同个体不同塔（2026-12-23）：塔依赖组织方式的形式化。
+独立目录；依赖 Mathlib 与 CSQIT_ScaleEntropy；零新增 axiom、零 sorry。 -/
+@[default_target]
+lean_lib CSQIT_TowerVariety where
+  roots := #[
+    `CSQIT_TowerVariety.TowerVariety
+  ]
+
+/-! 生物可逆 vs 因果单调（2026-12-23）：双结构模型的形式化。
+独立目录；依赖 Mathlib 与 CSQIT_ScaleEntropy；零新增 axiom、零 sorry。 -/
+@[default_target]
+lean_lib CSQIT_BioCausal where
+  roots := #[
+    `CSQIT_BioCausal.BioCausal
+  ]
+
+/-! 熵-能量对应第一阶段（2026-12-23）：相位旋转 = 保振幅演化。
+独立目录；依赖 Core.W1.AmplitudeTheorems 与 CSQIT_ScaleEntropy；
+零新增 axiom、零 sorry。 -/
+@[default_target]
+lean_lib CSQIT_EnergyFrequency where
+  roots := #[
+    `CSQIT_EnergyFrequency.EnergyFrequency
+  ]
