@@ -218,6 +218,15 @@ lean_lib CSQIT_Observation where
     `CSQIT_Observation.ObservationChannel
   ]
 
+/-! 熵-能量对应第二阶段（2026-12-25）：温度与能量两只手握上。
+独立目录；依赖 Mathlib、CSQIT_ScaleEntropy 与 CSQIT_EnergyFrequency；
+零新增 axiom、零 sorry。 -/
+@[default_target]
+lean_lib CSQIT_EntropyEnergy where
+  roots := #[
+    `CSQIT_EntropyEnergy.EntropyEnergy
+  ]
+
 /-! 未机检目录纳入构建（2026-12-23，用户拍板「开始」）：
 Core/（52 文件）、Unified/（11 文件）、DerivedLaws/（25 文件）。
 零破坏纪律：不进 default_target、不改任何既有文件、不碰 tag。
