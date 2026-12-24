@@ -44,6 +44,7 @@ CSQIT 中的对应：
 -/
 
 import Core.W1.CausalLattice
+import DerivedLaws.Thermodynamics.SecondLaw
 
 namespace CSQIT.DerivedLaws.Thermodynamics
 
@@ -51,11 +52,11 @@ open CausalLattice
 
 variable {M : Type*} [BoundedCausalLattice M] [Fintype M]
 
-/--
-因果熵的定义（与 SecondLaw.lean 中一致）
+/-
+登记（2026-12-24 去重）：因果熵定义与 SecondLaw.lean 完全一致，
+为消除伞模块聚合时的重复声明冲突，此处删除本地副本，
+改由 import DerivedLaws.Thermodynamics.SecondLaw 提供。
 -/
-def causalEntropy (x : M) : ℕ :=
-  (Finset.univ.filter (· ∈ causalPast x)).card
 
 /--
 热平衡关系：两个事件处于热平衡当且仅当它们的因果熵相等。

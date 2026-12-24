@@ -44,6 +44,7 @@ import Mathlib.Data.Finset.Basic
 import Mathlib.Algebra.Ring.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 namespace CSQIT.DerivedLaws.Chemistry
 

@@ -56,6 +56,7 @@ CSQIT 中的对应：
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Core.W1.CausalLattice
+import DerivedLaws.Thermodynamics.SecondLaw
 
 namespace CSQIT.DerivedLaws.Thermodynamics
 
@@ -63,31 +64,17 @@ open CausalLattice
 
 variable {M : Type*} [BoundedCausalLattice M] [Fintype M]
 
-/--
-因果熵的定义（离散版本，与 SecondLaw.lean 一致）：
-  一个事件的因果熵 = 其因果过去集合的基数。
-
-这是熵的最纯粹形式——
-不涉及概率、不涉及统计，
-只是因果历史的大小。
+open Classical in
+/-
+登记（2026-12-24 去重）：因果熵定义与 SecondLaw.lean 完全一致，
+为消除伞模块聚合时的重复声明冲突，此处删除本地副本，
+改由 import DerivedLaws.Thermodynamics.SecondLaw 提供。
 -/
-def causalEntropy (x : M) : ℕ :=
-  (Finset.univ.filter (· ∈ causalPast x)).card
 
-/--
-因果熵的单调性（W1 严格定理）：
-  若 x ≤ y，则 causalEntropy x ≤ causalEntropy y。
-
-这是热力学第二定律的因果格版本。
+/-
+登记（2026-12-24 去重）：causalEntropy_monotone 与 SecondLaw.lean 版本一致，
+删除本地副本，改用 SecondLaw 提供的定理。
 -/
-theorem causalEntropy_monotone {x y : M} (h : x ≤ y) :
-    causalEntropy x ≤ causalEntropy y := by
-  have h1 : causalPast x ⊆ causalPast y := causalPast_downward_closed h
-  have h2 : (Finset.univ.filter (· ∈ causalPast x)) ⊆ (Finset.univ.filter (· ∈ causalPast y)) := by
-    intro z hz
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hz ⊢
-    exact h1 hz
-  exact Finset.card_le_card h2
 
 /--
 微观态数（Ω）的定义：
@@ -101,7 +88,7 @@ theorem causalEntropy_monotone {x y : M} (h : x ≤ y) :
   Ω(x) = f(causalEntropy(x))
   其中 f 是某个递增函数。
 -/
-def microstateCount (x : M) : ℕ :=
+noncomputable def microstateCount (x : M) : ℕ :=
   2 ^ causalEntropy x
 
 /--
@@ -113,7 +100,7 @@ def microstateCount (x : M) : ℕ :=
 
 这是连接因果熵与统计熵的桥梁。
 -/
-def boltzmannEntropy (k : ℝ) (x : M) : ℝ :=
+noncomputable def boltzmannEntropy (k : ℝ) (x : M) : ℝ :=
   k * Real.log (microstateCount x : ℝ)
 
 /--
@@ -132,14 +119,13 @@ theorem boltzmannEntropy_monotone (k : ℝ) (hk : 0 < k) {x y : M} (h : x ≤ y)
     boltzmannEntropy k x ≤ boltzmannEntropy k y := by
   have h1 : causalEntropy x ≤ causalEntropy y := causalEntropy_monotone h
   have h2 : (2 : ℝ) ^ causalEntropy x ≤ (2 : ℝ) ^ causalEntropy y := by
-    apply Real.pow_le_pow_of_le_left (by norm_num) h1
-  have h3 : Real.log ((2 : ℝ) ^ causalEntropy x) ≤ Real.log ((2 : ℝ) ^ causalEntropy y) := by
-    apply Real.log_le_log
-    · positivity
-    · exact h2
-  have h4 : k * Real.log ((2 : ℝ) ^ causalEntropy x) ≤ k * Real.log ((2 : ℝ) ^ causalEntropy y) := by
-    exact mul_le_mul_of_nonneg_left h3 (by linarith)
-  simpa [boltzmannEntropy, microstateCount] using h4
+    have h2n : (2 : ℕ) ^ causalEntropy x ≤ (2 : ℕ) ^ causalEntropy y :=
+      Nat.pow_le_pow_right (by decide) h1
+    exact_mod_cast h2n
+  have h3 : Real.log ((2 : ℝ) ^ causalEntropy x) ≤ Real.log ((2 : ℝ) ^ causalEntropy y) :=
+    Real.log_le_log (pow_pos (by norm_num) _) h2
+  simp only [boltzmannEntropy, microstateCount, Nat.cast_pow]
+  exact mul_le_mul_of_nonneg_left h3 (le_of_lt hk)
 
 /--
 熵的广延性（可加性）：
@@ -158,12 +144,11 @@ theorem boltzmannEntropy_monotone (k : ℝ) (hk : 0 < k) {x y : M} (h : x ≤ y)
 theorem entropy_extensive (k : ℝ) (x y : M) :
     boltzmannEntropy k x + boltzmannEntropy k y =
     k * Real.log ((microstateCount x : ℝ) * (microstateCount y : ℝ)) := by
-  have h1 : (microstateCount x : ℝ) > 0 := by positivity
-  have h2 : (microstateCount y : ℝ) > 0 := by positivity
-  simp [boltzmannEntropy, Real.log_mul h1 h2]
-  <;> ring
+  simp only [boltzmannEntropy, microstateCount, Nat.cast_pow]
+  rw [Real.log_mul (pow_ne_zero _ (by norm_num)) (pow_ne_zero _ (by norm_num))]
+  ring
 
-/--
+/-
 因果熵 vs 玻尔兹曼熵的关系：
 
   因果熵（离散，计数）
@@ -179,7 +164,7 @@ theorem entropy_extensive (k : ℝ) (x y : M) :
 -/
 /- 猜想：因果熵与玻尔兹曼熵的层级关系 状态：W2 框架性 -/
 
-/--
+/-
 玻尔兹曼常数 k_B 的 CSQIT 诠释：
 
 k_B 是"因果熵"到"热力学熵"的转换系数。

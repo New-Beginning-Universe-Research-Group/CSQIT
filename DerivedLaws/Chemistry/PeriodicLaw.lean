@@ -46,38 +46,24 @@ import Mathlib.Data.Finset.Basic
 import Mathlib.Algebra.Ring.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import DerivedLaws.Chemistry.ChemicalBond
 
 namespace CSQIT.DerivedLaws.Chemistry
 
 open Finset
 
-/--
-壳层容量：第 n 壳层最多容纳 2 * n² 个电子。
-
-来源：
-  - 因子 n²：角动量代数（前 n 个奇数之和 = n²）
-  - 因子 2：两面性 / 自旋
-
-这是周期律的核心数学规律。
+/-
+登记（2026-12-24 去重）：壳层容量定义与 ChemicalBond.lean 完全一致，
+为消除伞模块聚合时的重复声明冲突，此处删除本地副本，
+改由 import DerivedLaws.Chemistry.ChemicalBond 提供。
 -/
-def shell_capacity (n : ℕ) : ℕ := 2 * n ^ 2
 
-/--
-壳层容量定理：
-  shell_capacity n = 2 * ∑_{k=0}^{n-1} (2k+1)
-
-即：第 n 壳层的电子数 = 2 × 前 n 个奇数的和
-                         = 2 × n²
+/-
+登记（2026-12-24 去重）：本文件的壳层容量公式定理与 ShellCapacity.lean 的
+shell_capacity_formula 陈述重复（后者以 2·∑(2k+1) = 2n² 形式给出同一事实），
+为消除伞模块聚合时的同名冲突，此处删除本地副本。
 -/
-theorem shell_capacity_formula (n : ℕ) :
-    shell_capacity n = 2 * ∑ k ∈ range n, (2 * k + 1) := by
-  have h : ∑ k ∈ range n, (2 * k + 1) = n ^ 2 := by
-    induction n with
-    | zero => simp
-    | succ n ih =>
-      rw [sum_range_succ, ih]
-      <;> ring_nf <;> omega
-  rw [shell_capacity, h]
 
 /--
 稀有气体的原子序数：第 n 个稀有气体的原子序数
@@ -101,23 +87,20 @@ def noble_gas_Z (n : ℕ) : ℕ :=
 -/
 theorem noble_gas_formula (n : ℕ) :
     noble_gas_Z n = n * (n + 1) * (2 * n + 1) / 3 := by
-  have h : ∀ n : ℕ, ∑ k ∈ range n, (k + 1) ^ 2 = n * (n + 1) * (2 * n + 1) / 3 := by
-    intro n
+  rw [noble_gas_Z]
+  have h3 : 3 * ∑ k ∈ range n, shell_capacity (k + 1) = n * (n + 1) * (2 * n + 1) := by
     induction n with
     | zero => simp
     | succ n ih =>
-      rw [sum_range_succ, ih]
-      <;> ring_nf <;> omega
-  have h2 : noble_gas_Z n = 2 * ∑ k ∈ range n, (k + 1) ^ 2 := by
-    rw [noble_gas_Z]
-    apply Finset.sum_congr rfl
-    intro k _
-    rw [shell_capacity]
-    <;> ring
-  rw [h2, h n]
-  <;> ring_nf <;> omega
+      rw [Finset.sum_range_succ]
+      have hsplit : 3 * (∑ k ∈ range n, shell_capacity (k + 1) + shell_capacity (n + 1))
+          = 3 * ∑ k ∈ range n, shell_capacity (k + 1) + 3 * shell_capacity (n + 1) := by ring
+      rw [hsplit, ih]
+      simp only [shell_capacity]
+      ring
+  omega
 
-/--
+/-
 稀有气体稳定性原理（两面性模型）：
 
 稀有气体之所以特别稳定，
@@ -130,7 +113,7 @@ theorem noble_gas_formula (n : ℕ) :
 -/
 /- 猜想：noble_gas_stability 状态：🟢 W2 条件性 -/
 
-/--
+/-
 周期律的信息论解释：
 
 元素的化学性质主要由最外层电子决定，
@@ -146,7 +129,7 @@ theorem noble_gas_formula (n : ℕ) :
 -/
 /- 猜想：periodic_law_information 状态：🟡 W2 框架性 -/
 
-/--
+/-
 化学键的编织模型：
 
 两个原子之间形成化学键，

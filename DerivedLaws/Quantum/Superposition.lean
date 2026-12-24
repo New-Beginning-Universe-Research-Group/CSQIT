@@ -47,11 +47,12 @@ CSQIT 中的对应：
 ================================================================================
 -/
 
-import Core.W1.BasicProperties
+import Core.W3.Core
 
 namespace CSQIT.DerivedLaws.Quantum
 
-open Weave
+open CSQIT.W3
+open CSQIT.W3.Weave
 
 variable {W : Type*} [Weave W]
 
@@ -88,7 +89,7 @@ theorem superposition_commutative (x y : W) :
 -/
 theorem superposition_associative (x y z : W) :
     par (par x y) z = par x (par y z) :=
-  par_assoc x y z
+  (par_assoc x y z).symm
 
 /--
 空编织（empty / skip）= 叠加的单位元。
@@ -120,7 +121,7 @@ Interchange 律：顺序复合与并行复合的相容性。
 -/
 theorem space_time_consistency (a b c d : W) :
     par (seq a c) (seq b d) = seq (par a b) (par c d) :=
-  interchange a c b d
+  (interchange a b c d).symm
 
 /--
 Eckmann-Hilton 定理（简化版）：

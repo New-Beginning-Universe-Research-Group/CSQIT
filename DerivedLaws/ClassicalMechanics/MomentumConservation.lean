@@ -46,12 +46,13 @@ CSQIT 中的对应：
 ================================================================================
 -/
 
-import Core.W1.BasicProperties
-import Core.W1.AmplitudeTheorems
+import Core.W1.Axioms
+import Core.W3.Core
 
 namespace CSQIT.DerivedLaws.ClassicalMechanics
 
-open Weave
+open CSQIT.W3
+open CSQIT.W3.Weave
 
 variable {W : Type*} [Weave W]
 
@@ -80,7 +81,7 @@ theorem spatial_translation_symmetry (x : W) :
   · exact par_right_empty x
   · exact par_left_empty x
 
-/--
+/-
 动量守恒的定性版本：
 
 如果系统具有空间平移对称性，
@@ -95,7 +96,7 @@ theorem spatial_translation_symmetry (x : W) :
 -/
 /- 猜想：momentumConservation_qualitative 内容：空间平移对称性 → 动量守恒 状态：🟢 W2 条件性 -/
 
-/--
+/-
 诺特定理的离散代数直觉：
 
   对称性操作 ↔ 守恒量
@@ -115,7 +116,7 @@ theorem spatial_translation_symmetry (x : W) :
 ================================================================================
 -/
 
-/--
+/-
 旋转对称性与两面性：
 
 两面性结构（Z₂ 对称性）是最基本的旋转对称性——
@@ -128,7 +129,7 @@ theorem spatial_translation_symmetry (x : W) :
 -/
 /- 猜想：旋转对称性与两面性 状态：W2 框架性 -/
 
-/--
+/-
 角动量量子化的代数起源：
 
 两面性给出 Z₂（1/2 自旋的基本结构），
@@ -144,7 +145,7 @@ theorem spatial_translation_symmetry (x : W) :
 -/
 /- 猜想：角动量量子化的代数起源 状态：W2 框架性 -/
 
-/--
+/-
 角动量守恒的定性版本：
 
 如果系统具有旋转对称性，
@@ -164,7 +165,7 @@ theorem spatial_translation_symmetry (x : W) :
 ================================================================================
 -/
 
-/--
+/-
 诺特定理三大经典守恒律总结：
 
 | 对称性        | 守恒量 | W1 层基础 | 层级 |
@@ -178,7 +179,7 @@ theorem spatial_translation_symmetry (x : W) :
 -/
 /- 猜想：诺特定理三大经典守恒律总结 状态：W2 框架性 -/
 
-/--
+/-
 守恒律的层级递减链：
 
   能量守恒（最严格，W1）

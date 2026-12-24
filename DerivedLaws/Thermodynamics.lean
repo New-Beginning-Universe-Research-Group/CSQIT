@@ -1,0 +1,8 @@
+-- Aggregate module for DerivedLaws.Thermodynamics
+import DerivedLaws.Thermodynamics.BoltzmannEntropy
+import DerivedLaws.Thermodynamics.FirstLaw
+import DerivedLaws.Thermodynamics.MaxwellRelations
+import DerivedLaws.Thermodynamics.PastHypothesis
+import DerivedLaws.Thermodynamics.SecondLaw
+import DerivedLaws.Thermodynamics.ThirdLaw
+import DerivedLaws.Thermodynamics.ZerothLaw

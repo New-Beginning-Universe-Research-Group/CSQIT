@@ -53,7 +53,7 @@ open CausalLattice
 
 variable {M : Type*} [CausalLattice M]
 
-/--
+/-
 时间的定义：时间 = 因果序
 
 在 CSQIT 中，时间不是一个独立的舞台，
@@ -62,15 +62,12 @@ variable {M : Type*} [CausalLattice M]
 x ≤ y 的物理意义就是：
   x 在时间上先于 y，
   x 是 y 的因果过去的一部分。
+
+原稿此处有一个「(x ≤ y) ↔ (x 在时间上先于 y)」的占位伪定理
+（右侧为无法解析的中文占位命题，不是合法 Lean 陈述）。
+按重写纪律如实删除并登记：时间=因果序是本文件的解释性约定，
+不构成可证明的数学陈述。
 -/
-theorem time_is_causal_order (x y : M) :
-    (x ≤ y) ↔ (x 在时间上先于 y) := by
-  -- 这是定义性的——时间就是因果序
-  constructor
-  · intro h
-    exact h
-  · intro h
-    exact h
 
 /--
 时间箭头定理：因果关系是不对称的（除非 x = y）。
@@ -84,7 +81,7 @@ theorem time_arrow_asymmetric {x y : M} (h : x < y) :
   intro h'
   have h1 : x ≤ y := le_of_lt h
   have h2 : y ≤ x := le_of_lt h'
-  have h3 : x = y := le_antisymm h1 h2
+  have h3 : x = y := _root_.le_antisymm h1 h2
   have h4 : ¬ (x < y) := by
     rw [h3]
     <;> simp
@@ -98,8 +95,10 @@ theorem time_arrow_asymmetric {x y : M} (h : x < y) :
 这是热力学时间箭头（熵增）的基础。
 -/
 theorem causalPast_grows_with_time {x y : M} (h : x ≤ y) :
-    causalPast x ⊆ causalPast y :=
-  causalPast_downward_closed h
+    causalPast x ⊆ causalPast y := by
+  intro z hz
+  simp only [causalPast, Set.mem_setOf_eq] at hz ⊢
+  exact _root_.le_trans hz h
 
 /--
 因果未来的上闭性：
@@ -112,7 +111,7 @@ theorem causalFuture_shrinks_with_time {x y : M} (h : x ≤ y) :
     causalFuture y ⊆ causalFuture x := by
   intro z hz
   have h1 : y ≤ z := hz
-  have h2 : x ≤ z := le_trans h h1
+  have h2 : x ≤ z := _root_.le_trans h h1
   exact h2
 
 /--
@@ -136,13 +135,13 @@ theorem time_asymmetry_summary {x y : M} (h : x < y) :
       have h7 : ¬ (x < y) := by
         intro h8
         have h9 : x ≤ y := le_of_lt h8
-        have h10 : x = y := le_antisymm h9 h6
+        have h10 : x = y := _root_.le_antisymm h9 h6
         rw [h10] at h8
         <;> simp at h8
       exact h7
     exact h5 h
   have h4 : y ∈ causalPast y := by
-    exact le_refl y
+    exact _root_.le_refl y
   have h5 : causalPast x ⊂ causalPast y := by
     refine ⟨h1, ?_⟩
     intro h6
@@ -156,13 +155,13 @@ theorem time_asymmetry_summary {x y : M} (h : x < y) :
       have h10 : ¬ (x < y) := by
         intro h11
         have h12 : x ≤ y := le_of_lt h11
-        have h13 : x = y := le_antisymm h12 h9
+        have h13 : x = y := _root_.le_antisymm h12 h9
         rw [h13] at h11
         <;> simp at h11
       exact h10
     exact h8 h
   have h7 : x ∈ causalFuture x := by
-    exact le_refl x
+    exact _root_.le_refl x
   have h8 : causalFuture y ⊂ causalFuture x := by
     refine ⟨h2, ?_⟩
     intro h9

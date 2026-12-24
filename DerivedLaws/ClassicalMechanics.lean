@@ -1,0 +1,5 @@
+-- Aggregate module for DerivedLaws.ClassicalMechanics
+import DerivedLaws.ClassicalMechanics.ConservationLaws
+import DerivedLaws.ClassicalMechanics.Determinism
+import DerivedLaws.ClassicalMechanics.LeastAction
+import DerivedLaws.ClassicalMechanics.MomentumConservation

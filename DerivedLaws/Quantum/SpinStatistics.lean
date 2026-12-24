@@ -47,12 +47,12 @@ CSQIT 中的对应：
 ================================================================================
 -/
 
-import Core.W1.BasicProperties
-import Core.W1.TwoAspectTheorems
+import Core.W3.Core
 
 namespace CSQIT.DerivedLaws.Quantum
 
-open Weave
+open CSQIT.W3
+open CSQIT.W3.Weave
 
 variable {W : Type*} [Weave W]
 
@@ -79,7 +79,7 @@ theorem exchange_symmetry_boson (x y : W) :
     par x y = par y x :=
   par_comm x y
 
-/--
+/-
 全同粒子原理（定性版本）：
 
 同一种类的粒子是不可区分的——
@@ -120,7 +120,7 @@ inductive ParticleStatistics where
   | anyon      -- 任意子：介于两者之间（2+1维）
   deriving DecidableEq
 
-/--
+/-
 两面性与费米子的关系：
 
 两面性给出了 Z₂ 对称性（两个面的互换），
@@ -143,7 +143,7 @@ inductive ParticleStatistics where
 ================================================================================
 -/
 
-/--
+/-
 自旋统计定理（陈述）：
 
   整数自旋的粒子是玻色子
@@ -160,7 +160,7 @@ inductive ParticleStatistics where
 -/
 /- 猜想：spin_statistics_theorem 内容：整数自旋 ↔ 玻色子；半整数自旋 ↔ 费米子 状态：🟡 W2 框架性 -/
 
-/--
+/-
 自旋统计定理的拓扑直觉（编织图像）：
 
 在 3+1 维时空中：
@@ -179,7 +179,7 @@ inductive ParticleStatistics where
 -/
 /- 猜想：spin_statistics_topological_intuition 内容：世界线的拓扑 ↔ 自旋与统计的关系 状态：🟡 W2 框架性 -/
 
-/--
+/-
 两面性 → 自旋 1/2 → 费米子 → 泡利原理
 
 完整链条：
@@ -205,7 +205,7 @@ inductive ParticleStatistics where
 ================================================================================
 -/
 
-/--
+/-
 任意子（Anyon）：
 
 在 2 维空间中，粒子交换的拓扑更加丰富——

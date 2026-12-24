@@ -46,14 +46,8 @@ open CausalLattice
 
 variable {M : Type*} [BoundedCausalLattice M] [Fintype M]
 
-/--
-因果熵的定义：
-  一个事件 x 的因果熵 = 其因果过去集合的基数。
-
-这是最基础的熵定义——熵就是"因果历史的大小"。
-物理中的热力学熵是这个概念在宏观极限下的表现。
--/
-def causalEntropy (x : M) : ℕ :=
+open Classical in
+noncomputable def causalEntropy (x : M) : ℕ :=
   (Finset.univ.filter (· ∈ causalPast x)).card
 
 /--
@@ -66,14 +60,12 @@ def causalEntropy (x : M) : ℕ :=
 -/
 theorem causalEntropy_monotone {x y : M} (h : x ≤ y) :
     causalEntropy x ≤ causalEntropy y := by
-  have h1 : causalPast x ⊆ causalPast y := by
-    exact causalPast_downward_closed h
+  classical
   have h2 : (Finset.univ.filter (· ∈ causalPast x)) ⊆ (Finset.univ.filter (· ∈ causalPast y)) := by
     intro z hz
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hz ⊢
-    exact h1 hz
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, causalPast, Set.mem_setOf_eq] at hz ⊢
+    exact _root_.le_trans hz h
   exact Finset.card_le_card h2
-
 /--
 推论：时间箭头是因果序的直接结果。
 
@@ -95,7 +87,6 @@ theorem time_arrow_matches_entropy_arrow (x y : M) (h : x ≤ y) :
 -/
 theorem past_hypothesis_is_theorem :
     ∃ (x₀ : M), ∀ (x : M), causalEntropy x₀ ≤ causalEntropy x := by
-  refine ⟨⊥, fun x => ?_⟩
-  exact causalEntropy_monotone (bot_le x)
+  exact ⟨⊥, fun x => causalEntropy_monotone (bot_le (a := x))⟩
 
 end CSQIT.DerivedLaws.Thermodynamics

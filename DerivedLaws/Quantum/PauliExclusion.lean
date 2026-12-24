@@ -54,7 +54,6 @@ namespace CSQIT.DerivedLaws.Quantum
 
 variable {M C : Type*} [AxiomA M C] [AxiomB M C] [AxiomC M C]
 
-open TwoAspectTheorems
 
 /-
 ================================================================================
@@ -83,7 +82,7 @@ vs 720° 旋转（真正的单位元）的关系。
 需要将两面性与 SU(2) 自旋联系起来。
 -/
 
-/--
+/-
 自旋 1/2 的代数结构：
 
 两面性给出了 Z₂，

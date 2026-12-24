@@ -53,7 +53,7 @@ import Core.W1.AmplitudeTheorems
 
 namespace CSQIT.DerivedLaws.Chemistry
 
-variable {M C : Type*} [AxiomA M C] [AxiomC M C]
+variable {M C : Type*} [A : AxiomA M C] [Cx : AxiomC M C]
 
 /-
 ================================================================================
@@ -71,8 +71,8 @@ variable {M C : Type*} [AxiomA M C] [AxiomC M C]
 基本相互作用的"强度"不变。
 -/
 theorem amplitude_norm_conservation (α : C) :
-    Complex.normSq (AxiomC.amplitude α) = 1 :=
-  AxiomC.norm_one α
+    Complex.normSq (Cx.amplitude α) = 1 :=
+  Cx.norm_one α
 
 /--
 复合下的振幅守恒：
@@ -84,7 +84,7 @@ theorem amplitude_norm_conservation (α : C) :
 总"强度"不变。
 -/
 theorem compose_preserves_amplitude (α β : C) :
-    Complex.normSq (AxiomC.amplitude (AxiomA.compose α β)) = 1 := by
+    Complex.normSq (Cx.amplitude (A.compose α β)) = 1 := by
   rw [amplitude_compose α β, Complex.normSq_mul]
   rw [amplitude_norm_conservation α, amplitude_norm_conservation β]
   <;> ring
@@ -102,17 +102,21 @@ theorem compose_preserves_amplitude (α β : C) :
 那么能量在复合过程中守恒。
 
 这是诺特定理的时间平移对称性版本。
+
+登记（2026-12-24 重写）：
+  原陈述用 `Complex.abs`（复数模长）表述，
+  该常量在当前 Mathlib 版本中已不存在，
+  且项目仅导入 Mathlib.Data.Complex.Basic。
+  模长由模方 normSq 唯一确定，
+  故改用 normSq 表述（与模长表述等价），如实登记。
 -/
 theorem energy_conservation_if_depends_on_norm
     (E : C → ℝ)
-    (hE : ∀ (α β : C), Complex.abs (AxiomC.amplitude α) = Complex.abs (AxiomC.amplitude β) → E α = E β) :
-    ∀ (α β : C), E (AxiomA.compose α β) = E α := by
+    (hE : ∀ (α β : C), Complex.normSq (Cx.amplitude α) = Complex.normSq (Cx.amplitude β) → E α = E β) :
+    ∀ (α β : C), E (A.compose α β) = E α := by
   intro α β
-  have h1 : Complex.abs (AxiomC.amplitude (AxiomA.compose α β)) = Complex.abs (AxiomC.amplitude α) := by
-    have h2 : Complex.normSq (AxiomC.amplitude (AxiomA.compose α β)) = Complex.normSq (AxiomC.amplitude α) := by
-      rw [compose_preserves_amplitude α β, amplitude_norm_conservation α]
-    rw [← Complex.sqrt_normSq, ← Complex.sqrt_normSq, h2]
-  exact hE (AxiomA.compose α β) α h1
+  exact hE (A.compose α β) α
+    (by rw [compose_preserves_amplitude α β, amplitude_norm_conservation α])
 
 /-
 ================================================================================
@@ -120,7 +124,7 @@ theorem energy_conservation_if_depends_on_norm
 ================================================================================
 -/
 
-/--
+/-
 质能等价假设（W2/W3 层假设）：
 
   E = m c²
@@ -135,7 +139,7 @@ theorem energy_conservation_if_depends_on_norm
 def mass_energy_equivalence (m E : ℝ) (c : ℝ) : Prop :=
   E = m * c ^ 2
 
-/--
+/-
 质量守恒定律（化学版本，条件性）：
 
 在化学反应中，
@@ -153,7 +157,7 @@ def mass_energy_equivalence (m E : ℝ) (c : ℝ) : Prop :=
 -/
 /- 猜想：massConservationLaw 内容：化学反应前后总质量不变 状态：🟡 W2 框架性 -/
 
-/--
+/-
 定比定律（普鲁斯特定律）：
 
   一种化合物中各元素的质量比是固定的。
@@ -168,7 +172,7 @@ def mass_energy_equivalence (m E : ℝ) (c : ℝ) : Prop :=
 -/
 /- 猜想：definiteProportions 内容：化合物中各元素的质量比是固定的 状态：🟢 W2 条件性 -/
 
-/--
+/-
 倍比定律（道尔顿定律）：
 
   如果两种元素能形成多种化合物，
@@ -190,7 +194,7 @@ def mass_energy_equivalence (m E : ℝ) (c : ℝ) : Prop :=
 ================================================================================
 -/
 
-/--
+/-
 化学三大基本定律与 CSQIT 的对应：
 
 | 化学定律 | CSQIT 对应 | 层级 |
@@ -204,7 +208,7 @@ def mass_energy_equivalence (m E : ℝ) (c : ℝ) : Prop :=
 -/
 /- 猜想：化学三大基本定律与 CSQIT 的对应 状态：W2 框架性 -/
 
-/--
+/-
 从物理到化学的层级：
 
   振幅守恒（W1 严格）

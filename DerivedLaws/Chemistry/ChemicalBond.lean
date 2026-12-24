@@ -115,7 +115,7 @@ def forms_covalent_bond (a b : Atom) : Prop :=
   a.valence ≥ 3 ∧ a.valence ≤ 7 ∧
   b.valence ≥ 3 ∧ b.valence ≤ 7
 
-/--
+/-
 八隅体规则（八电子稳定结构）：
 
   主族元素倾向于形成 8 电子的价层结构。
@@ -126,7 +126,7 @@ def forms_covalent_bond (a b : Atom) : Prop :=
 def octet_rule (atom : Atom) : Prop :=
   atom.valence = 8 ∨ atom.valence = 0  -- 满或空
 
-/--
+/-
 化学键的编织模型总结：
 
 | 键型 | 编织方式 | 典型例子 | 强度 |
@@ -141,7 +141,7 @@ def octet_rule (atom : Atom) : Prop :=
 -/
 /- 猜想：bond_type_summary 状态：🟡 W2 框架性 -/
 
-/--
+/-
 化学反应的编织诠释：
 
 化学反应 = 化学键的断裂和重新形成

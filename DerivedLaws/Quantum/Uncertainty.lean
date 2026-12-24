@@ -57,11 +57,12 @@ variable {M C : Type*} [AxiomA M C] [AxiomB M C] [AxiomC M C]
 这是不确定性原理的最纯粹形式——
 两个互补的面不能同时"展开"。
 -/
-theorem two_aspect_dichotomy :
-    (∀ (x y : M), x = y) ∨ (∀ (α β : C), α = β) := by
-  exact standard_theory_two_aspect_dichotomy M C
+theorem two_aspect_dichotomy [Finite C] [DecidableEq C] :
+    (∀ (α β : C), AxiomA.output (M := M) (C := C) α = AxiomA.output (M := M) (C := C) β) ∨
+    ¬ Function.Injective (AxiomC.amplitude (M := M) (C := C)) :=
+  standard_theory_two_aspect_dichotomy (M := M) (C := C)
 
-/--
+/-
 不确定性原理的定性版本：
 
   因果确定性和信息多样性不能同时达到最大。
@@ -72,7 +73,7 @@ theorem two_aspect_dichotomy :
 -/
 /- 猜想：uncertainty_principle_qualitative 内容：因果面大小 * 信息面大小 ≥ 某个常数（对所有满足公理系统） 状态：🟡 W2 框架性 -/
 
-/--
+/-
 离散不确定性关系（猜想形式）：
 
 对于任意编织系统，
@@ -88,7 +89,7 @@ theorem two_aspect_dichotomy :
 -/
 /- 猜想：离散不确定性关系（定量版本） 状态：W2 框架性 -/
 
-/--
+/-
 互补原理（玻尔）：
 
   物理系统的某些性质不能同时被观测，
@@ -105,7 +106,7 @@ theorem two_aspect_dichotomy :
 -/
 /- 猜想：互补原理（玻尔） 状态：W3 诠释 -/
 
-/--
+/-
 两面性与不确定性的关系：
 
   两面性二一定理（W1 严格）
@@ -117,7 +118,7 @@ theorem two_aspect_dichotomy :
 -/
 /- 猜想：两面性蕴含不确定性 状态：W2/W3 条件性/诠释 -/
 
-/--
+/-
 为什么经典世界看起来没有不确定性？
 
 因为宏观物体的"不确定度"太小，

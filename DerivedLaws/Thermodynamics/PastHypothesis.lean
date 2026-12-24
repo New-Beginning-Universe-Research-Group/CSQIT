@@ -51,6 +51,7 @@ CSQIT 中的对应：
 -/
 
 import Core.W1.CausalLattice
+import DerivedLaws.Thermodynamics.SecondLaw
 
 namespace CSQIT.DerivedLaws.Thermodynamics
 
@@ -58,34 +59,18 @@ open CausalLattice
 
 variable {M : Type*} [BoundedCausalLattice M] [Fintype M]
 
-/--
-因果熵的定义（与 SecondLaw.lean 中一致）
+/-
+登记（2026-12-24 去重）：因果熵定义与 SecondLaw.lean 完全一致，
+为消除伞模块聚合时的重复声明冲突，此处删除本地副本，
+改由 import DerivedLaws.Thermodynamics.SecondLaw 提供。
 -/
-def causalEntropy (x : M) : ℕ :=
-  (Finset.univ.filter (· ∈ causalPast x)).card
 
-/--
-过去假设定理：
-  宇宙存在一个初始状态（最小元 ⊥），
-  它的因果熵是全局最小值。
-
-  即：对于所有事件 x，
-       causalEntropy ⊥ ≤ causalEntropy x
-
-这就是"过去假设"的严格数学形式——
-不是"宇宙碰巧以低熵开始"，
-而是"因果格的最小元必然具有最小熵"。
+/-
+登记（2026-12-24 去重）：过去假设定理与 SecondLaw.lean 中的
+past_hypothesis_is_theorem 陈述完全一致（本文件原给出等价的展开证明），
+为消除伞模块聚合时的同名冲突，此处删除本地副本，
+改由 import DerivedLaws.Thermodynamics.SecondLaw 提供。
 -/
-theorem past_hypothesis_is_theorem :
-    ∃ (x₀ : M), ∀ (x : M), causalEntropy x₀ ≤ causalEntropy x := by
-  refine ⟨⊥, fun x => ?_⟩
-  have h : (⊥ : M) ≤ x := bot_le x
-  have h1 : causalPast (⊥ : M) ⊆ causalPast x := causalPast_downward_closed h
-  have h2 : (Finset.univ.filter (· ∈ causalPast (⊥ : M))) ⊆ (Finset.univ.filter (· ∈ causalPast x)) := by
-    intro z hz
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hz ⊢
-    exact h1 hz
-  exact Finset.card_le_card h2
 
 /--
 初始边界的唯一性：
@@ -118,7 +103,11 @@ theorem origin_of_time_arrow :
   constructor
   · exact past_hypothesis_is_theorem
   · intro x y h
-    have h1 : causalPast x ⊆ causalPast y := causalPast_downward_closed h
+    classical
+    have h1 : causalPast x ⊆ causalPast y := by
+      intro z hz
+      simp only [causalPast, Set.mem_setOf_eq] at hz ⊢
+      exact _root_.le_trans hz h
     have h2 : (Finset.univ.filter (· ∈ causalPast x)) ⊆ (Finset.univ.filter (· ∈ causalPast y)) := by
       intro z hz
       simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hz ⊢
@@ -142,9 +131,13 @@ theorem origin_of_time_arrow :
 -/
 theorem final_boundary_exists :
     ∃ (x₁ : M), ∀ (x : M), causalEntropy x ≤ causalEntropy x₁ := by
+  classical
   refine ⟨⊤, fun x => ?_⟩
-  have h : x ≤ (⊤ : M) := le_top x
-  have h1 : causalPast x ⊆ causalPast (⊤ : M) := causalPast_downward_closed h
+  have h : x ≤ (⊤ : M) := le_top
+  have h1 : causalPast x ⊆ causalPast (⊤ : M) := by
+    intro z hz
+    simp only [causalPast, Set.mem_setOf_eq] at hz ⊢
+    exact _root_.le_trans hz h
   have h2 : (Finset.univ.filter (· ∈ causalPast x)) ⊆ (Finset.univ.filter (· ∈ causalPast (⊤ : M))) := by
     intro z hz
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hz ⊢

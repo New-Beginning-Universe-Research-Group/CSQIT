@@ -44,6 +44,7 @@ CSQIT 中的对应：
 -/
 
 import Core.W1.CausalLattice
+import DerivedLaws.Thermodynamics.SecondLaw
 
 namespace CSQIT.DerivedLaws.Thermodynamics
 
@@ -51,11 +52,11 @@ open CausalLattice
 
 variable {M : Type*} [BoundedCausalLattice M] [Fintype M]
 
-/--
-因果熵的定义（与 SecondLaw.lean 一致）
+/-
+登记（2026-12-24 去重）：因果熵定义与 SecondLaw.lean 完全一致，
+为消除伞模块聚合时的重复声明冲突，此处删除本地副本，
+改由 import DerivedLaws.Thermodynamics.SecondLaw 提供。
 -/
-def causalEntropy (x : M) : ℕ :=
-  (Finset.univ.filter (· ∈ causalPast x)).card
 
 /--
 最小熵定理：
@@ -66,14 +67,13 @@ def causalEntropy (x : M) : ℕ :=
 theorem minimum_entropy_exists :
     ∃ (S_min : ℕ), ∀ (x : M), S_min ≤ causalEntropy x := by
   refine ⟨causalEntropy (⊥ : M), fun x => ?_⟩
-  have h : (⊥ : M) ≤ x := bot_le x
-  have h1 : causalPast (⊥ : M) ⊆ causalPast x := causalPast_downward_closed h
-  have h2 : (Finset.univ.filter (· ∈ causalPast (⊥ : M))) ⊆ (Finset.univ.filter (· ∈ causalPast x)) := by
-    intro z hz
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hz ⊢
-    exact h1 hz
-  exact Finset.card_le_card h2
+  have h : (⊥ : M) ≤ x := bot_le (a := x)
+  refine Finset.card_le_card ?_
+  intro z hz
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq] at hz ⊢
+  exact _root_.le_trans hz h
 
+open Classical in
 /--
 零熵判据（正向已证）：
   如果一个事件的因果熵 = 0，那么它是初始边界。
@@ -87,17 +87,12 @@ theorem minimum_entropy_exists :
 theorem zero_entropy_iff_initial_forward (x : M) :
     causalEntropy x = 0 → x = (⊥ : M) := by
   intro h
-  have h1 : (Finset.univ.filter (· ∈ causalPast x)) = ∅ := by
-    exact Finset.card_eq_zero.mp h
-  have h2 : ∀ (z : M), z ∉ causalPast x := by
-    intro z hz
-    have h3 : z ∈ (Finset.univ.filter (· ∈ causalPast x)) := by
-      simp [hz]
-    rw [h1] at h3
-    <;> simp at h3
-  have h4 : x ∉ causalPast x := h2 x
-  have h5 : x ∈ causalPast x := le_refl x
-  exact False.elim (h4 h5)
+  have hmem : x ∈ (Finset.univ.filter (· ∈ causalPast x)) := by
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq]
+    exact _root_.le_refl x
+  have h1 : (Finset.univ.filter (· ∈ causalPast x)) = ∅ := Finset.card_eq_zero.mp h
+  rw [h1] at hmem
+  simp at hmem
 
 /-
 零熵判据（反向待证）：
@@ -149,7 +144,7 @@ def thirdLaw_nernst : Prop :=
       causalEntropy x - causalEntropy y < δ →
       (causalEntropy x : ℝ) - (causalEntropy y : ℝ) < ε
 
-/--
+/-
 热力学三大定律总结：
 
   第零定律：温度存在（等价关系）

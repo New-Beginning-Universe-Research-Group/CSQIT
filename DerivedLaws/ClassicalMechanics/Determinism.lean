@@ -74,7 +74,7 @@ theorem no_causal_superposition (x y : M) :
   intro h
   have h1 : x ≤ y := h.1
   have h2 : y ≤ x := h.2.1
-  have h3 : x = y := le_antisymm h1 h2
+  have h3 : x = y := _root_.le_antisymm h1 h2
   exact h.2.2 h3
 
 end CSQIT.DerivedLaws.ClassicalMechanics

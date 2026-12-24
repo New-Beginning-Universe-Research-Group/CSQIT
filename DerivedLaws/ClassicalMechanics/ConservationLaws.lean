@@ -44,23 +44,28 @@ import Core.W1.AmplitudeTheorems
 
 namespace CSQIT.DerivedLaws.ClassicalMechanics
 
-variable {M C : Type*} [AxiomA M C] [AxiomC M C]
+variable {M C : Type*} [A : AxiomA M C] [Cx : AxiomC M C]
 
 /--
-振幅模长守恒定理：
-  复合后的振幅模长 = 复合前的模长乘积 = 1 × 1 = 1。
+振幅模方守恒定理：
+  复合后的振幅模方 = 复合前的模方乘积 = 1 × 1 = 1。
 
-  |amplitude (α ∘ β)| = |amplitude α| × |amplitude β| = 1
+  normSq(amplitude (α ∘ β)) = normSq(amplitude α) × normSq(amplitude β) = 1
 
 这是最基础的"守恒律"——
 基本规则的"强度"在复合过程中保持不变。
+
+登记（2026-12-24 重写）：
+  原陈述用 `Complex.abs`（复数模长）表述，
+  该常量在当前 Mathlib 版本中已不存在，
+  且项目仅导入 Mathlib.Data.Complex.Basic。
+  模长由模方 normSq 唯一确定，
+  故改用模方表述（与模长表述等价），如实登记。
 -/
 theorem amplitude_norm_conservation (α β : C) :
-    Complex.abs (AxiomC.amplitude (AxiomA.compose α β)) =
-    Complex.abs (AxiomC.amplitude α) * Complex.abs (AxiomC.amplitude β) := by
-  rw [← Complex.sqrt_normSq, ← Complex.sqrt_normSq, ← Complex.sqrt_normSq]
-  <;> rw [amplitude_compose α β, Complex.normSq_mul]
-  <;> ring_nf
+    Complex.normSq (Cx.amplitude (A.compose α β)) =
+    Complex.normSq (Cx.amplitude α) * Complex.normSq (Cx.amplitude β) := by
+  rw [amplitude_compose α β, Complex.normSq_mul]
 
 /--
 总振幅模长恒为 1：
@@ -69,11 +74,9 @@ theorem amplitude_norm_conservation (α β : C) :
 这可以看作是某种"守恒量"——
 系统的"总强度"不随时间演化（复合）而改变。
 -/
-theorem total_amplitude_norm_is_one (α : C) :
-    Complex.abs (AxiomC.amplitude α) = 1 := by
-  have h1 : Complex.normSq (AxiomC.amplitude α) = 1 := AxiomC.norm_one α
-  rw [← Complex.sqrt_normSq, h1]
-  <;> simp
+theorem total_amplitude_normSq_is_one (α : C) :
+    Complex.normSq (Cx.amplitude α) = 1 :=
+  Cx.norm_one α
 
 /--
 能量守恒的 CSQIT 版本（条件性）：
@@ -88,9 +91,9 @@ W1 层只保证振幅模长守恒，
 -/
 def energyConservationHypothesis
     (E : C → ℝ)
-    (hE : ∀ (α β : C), Complex.abs (AxiomC.amplitude α) = Complex.abs (AxiomC.amplitude β) → E α = E β) :
+    (hE : ∀ (α β : C), Complex.normSq (Cx.amplitude α) = Complex.normSq (Cx.amplitude β) → E α = E β) :
     Prop :=
-  ∀ (α β : C), E (AxiomA.compose α β) = E α ∧ E (AxiomA.compose α β) = E β
+  ∀ (α β : C), E (A.compose α β) = E α ∧ E (A.compose α β) = E β
 
 /--
 能量守恒定理（条件性版本）：
@@ -103,20 +106,18 @@ def energyConservationHypothesis
 -/
 theorem energy_conservation_from_amplitude
     (E : C → ℝ)
-    (hE : ∀ (α β : C), Complex.abs (AxiomC.amplitude α) = Complex.abs (AxiomC.amplitude β) → E α = E β) :
-    energyConservationHypothesis E hE := by
+    (hE : ∀ (α β : C), Complex.normSq (Cx.amplitude α) = Complex.normSq (Cx.amplitude β) → E α = E β) :
+    energyConservationHypothesis (M := M) E hE := by
   intro α β
-  have h1 : Complex.abs (AxiomC.amplitude (AxiomA.compose α β)) = Complex.abs (AxiomC.amplitude α) := by
-    rw [amplitude_norm_conservation α β, total_amplitude_norm_is_one α, total_amplitude_norm_is_one β]
-    <;> ring
-  have h2 : Complex.abs (AxiomC.amplitude (AxiomA.compose α β)) = Complex.abs (AxiomC.amplitude β) := by
-    rw [amplitude_norm_conservation α β, total_amplitude_norm_is_one α, total_amplitude_norm_is_one β]
-    <;> ring
+  have h1 : Complex.normSq (Cx.amplitude (A.compose α β)) = Complex.normSq (Cx.amplitude α) := by
+    rw [amplitude_norm_conservation α β, Cx.norm_one α, one_mul, Cx.norm_one β]
+  have h2 : Complex.normSq (Cx.amplitude (A.compose α β)) = Complex.normSq (Cx.amplitude β) := by
+    rw [amplitude_norm_conservation α β, Cx.norm_one α, one_mul]
   constructor
-  · exact hE (AxiomA.compose α β) α h1
-  · exact hE (AxiomA.compose α β) β h2
+  · exact hE (A.compose α β) α h1
+  · exact hE (A.compose α β) β h2
 
-/--
+/-
 诺特定理的代数直觉：
   对称性 → 守恒量
 

@@ -38,9 +38,11 @@ CSQIT 中的对应：
 
 import Core.W1.AmplitudeTheorems
 
+open ComplexConjugate
+
 namespace CSQIT.DerivedLaws.Quantum
 
-variable {M C : Type*} [AxiomA M C] [AxiomC M C]
+variable {M C : Type*} [A : AxiomA M C] [Cx : AxiomC M C]
 
 /--
 振幅幺正性定理：
@@ -52,8 +54,8 @@ variable {M C : Type*} [AxiomA M C] [AxiomC M C]
 每个基本过程都是"概率保持"的。
 -/
 theorem amplitude_unitarity (α : C) :
-    Complex.normSq (AxiomC.amplitude α) = 1 :=
-  AxiomC.norm_one α
+    Complex.normSq (Cx.amplitude α) = 1 :=
+  Cx.norm_one α
 
 /--
 复合格式的幺正性：
@@ -65,9 +67,9 @@ theorem amplitude_unitarity (α : C) :
 概率守恒在任意复杂过程中都成立。
 -/
 theorem compose_preserves_unitarity (α β : C) :
-    Complex.normSq (AxiomC.amplitude (AxiomA.compose α β)) = 1 := by
-  have h1 : Complex.normSq (AxiomC.amplitude (AxiomA.compose α β)) =
-           Complex.normSq (AxiomC.amplitude α * AxiomC.amplitude β) := by
+    Complex.normSq (Cx.amplitude (A.compose α β)) = 1 := by
+  have h1 : Complex.normSq (Cx.amplitude (A.compose α β)) =
+           Complex.normSq (Cx.amplitude α * Cx.amplitude β) := by
     rw [amplitude_compose α β]
   rw [h1]
   rw [Complex.normSq_mul]
@@ -81,7 +83,7 @@ theorem compose_preserves_unitarity (α β : C) :
 这意味着概率振幅的"经典分量"被限制在 [-1, 1] 之间。
 -/
 theorem amplitude_re_bounded (α : C) :
-    |(AxiomC.amplitude α).re| ≤ 1 :=
+    |(Cx.amplitude α).re| ≤ 1 :=
   amplitude_re_le_one α
 
 /--
@@ -91,7 +93,7 @@ theorem amplitude_re_bounded (α : C) :
 虚部同样被限制在 [-1, 1] 之间。
 -/
 theorem amplitude_im_bounded (α : C) :
-    |(AxiomC.amplitude α).im| ≤ 1 :=
+    |(Cx.amplitude α).im| ≤ 1 :=
   amplitude_im_le_one α
 
 /--
@@ -105,10 +107,10 @@ theorem amplitude_im_bounded (α : C) :
 同样满足幺正性。
 -/
 theorem conjugate_unitarity (α : C) :
-    Complex.normSq (conj (AxiomC.amplitude α)) = 1 :=
+    Complex.normSq (conj (Cx.amplitude α)) = 1 :=
   amplitude_conj_normSq α
 
-/--
+/-
 幺正性的物理诠释：概率守恒。
 
 如果我们将 |amplitude α|² 诠释为过程 α 的概率，

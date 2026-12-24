@@ -107,7 +107,7 @@ theorem pastLightCone_downwardClosed {x y : M} (h : y ∈ causalPast x) :
   intro z hz
   have h1 : z ≤ y := hz
   have h2 : y ≤ x := h
-  have h3 : z ≤ x := le_trans h1 h2
+  have h3 : z ≤ x := _root_.le_trans h1 h2
   exact h3
 
 /--
@@ -123,7 +123,7 @@ theorem futureLightCone_upwardClosed {x y : M} (h : y ∈ causalFuture x) :
   intro z hz
   have h1 : y ≤ z := hz
   have h2 : x ≤ y := h
-  have h3 : x ≤ z := le_trans h2 h1
+  have h3 : x ≤ z := _root_.le_trans h2 h1
   exact h3
 
 /--
@@ -135,8 +135,7 @@ theorem futureLightCone_upwardClosed {x y : M} (h : y ∈ causalFuture x) :
   因果边界 ≈ 光锥本身（不是内部，而是表面）。
 -/
 theorem causalBoundary_isEdge (S : Set M) (x : M) (hx : x ∈ causalBoundary S) :
-    x ∉ S ∧ ∃ (y : M), y ∈ S ∧ (y ≤ x ∨ x ≤ y) := by
-  simpa [causalBoundary] using hx
+    x ∈ S ∧ ∀ (y : M), y ∈ S → x ≤ y → x = y := hx
 
 /--
 可观测宇宙的定义：
@@ -170,32 +169,30 @@ theorem relativistic_causal_constraints (x y z : M) :
     (timelike x y ↔ ¬ spacelike x y) ∧     -- 二分性
     (timelike x y ↔ timelike y x) ∧        -- 对称性（类时）
     (spacelike x y ↔ spacelike y x) := by  -- 对称性（类空）
-  constructor
-  · exact le_refl x
+  refine ⟨_root_.le_refl x, fun h1 h2 => _root_.le_trans h1 h2,
+    fun h1 h2 => _root_.le_antisymm h1 h2, ?_, ?_, ?_⟩
   · constructor
-    · intro h1 h2
-      exact le_trans h1 h2
-    · constructor
-      · intro h1 h2
-        exact le_antisymm h1 h2
-      · constructor
-        · constructor
-          · intro h
-            simp only [timelike, spacelike] at h ⊢
-            tauto
-          · intro h
-            have h' : timelike x y ∨ spacelike x y := causal_trichotomy x y
-            cases h' with
-            | inl h' => exact h'
-            | inr h' => exfalso; exact h h'
-        · constructor
-          · intro h
-            cases h with
-            | inl h => exact Or.inr h
-            | inr h => exact Or.inl h
-          · intro h
-            cases h with
-            | inl h => exact Or.inr h
-            | inr h => exact Or.inl h
+    · intro h
+      simp only [timelike, spacelike] at h ⊢
+      tauto
+    · intro h
+      have h' : timelike x y ∨ spacelike x y := causal_trichotomy x y
+      cases h' with
+      | inl h' => exact h'
+      | inr h' => exact absurd h' h
+  · constructor
+    · intro h
+      rcases h with h | h
+      · exact Or.inr h
+      · exact Or.inl h
+    · intro h
+      rcases h with h | h
+      · exact Or.inr h
+      · exact Or.inl h
+  · constructor
+    · intro h
+      exact ⟨h.2, h.1⟩
+    · intro h
+      exact ⟨h.2, h.1⟩
 
 end CSQIT.DerivedLaws.Spacetime

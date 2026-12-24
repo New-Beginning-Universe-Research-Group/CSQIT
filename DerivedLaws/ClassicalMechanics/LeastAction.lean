@@ -96,19 +96,13 @@ def IsGeodesic {x y : M} (p : CausalPath x y) : Prop :=
 -/
 def trivialPath {x y : M} (h : x ≤ y) : CausalPath x y where
   steps := [x, y]
-  start_mem := List.mem_cons_self x [y]
-  end_mem := by
-    simp only [List.mem_cons, List.mem_singleton, or_false]
-    right
-    rfl
+  start_mem := by simp
+  end_mem := by simp
   monotone := by
     intro a b ha hb
-    simp only [List.mem_cons, List.mem_singleton] at ha hb
-    rcases ha with ha | ha <;> rcases hb with hb | hb
-    · left; exact le_refl x
-    · right; exact le_refl y
-    · left; exact h
-    · right; exact le_refl y
+    have ha' : a = x ∨ a = y := by simpa using ha
+    have hb' : b = x ∨ b = y := by simpa using hb
+    rcases ha' with ha' | ha' <;> rcases hb' with hb' | hb' <;> subst ha' <;> subst hb' <;> simp [h]
 
 /--
 辅助引理：路径长度为自然数。
@@ -198,7 +192,7 @@ def DiscreteVariationalPrinciple : Prop :=
       -- 插入 z 不会让路径变短
       pathLength p ≤ (p.steps ++ [z]).length
 
-/--
+/-
 与经典力学的对应关系（W3 诠释）：
 
   因果路径 ↔ 粒子的历史

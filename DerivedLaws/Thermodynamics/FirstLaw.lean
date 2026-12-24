@@ -42,7 +42,7 @@ import Core.W1.AmplitudeTheorems
 
 namespace CSQIT.DerivedLaws.Thermodynamics
 
-variable {M C : Type*} [AxiomA M C] [AxiomC M C]
+variable {M C : Type*} [A : AxiomA M C] [Cx : AxiomC M C]
 
 /--
 能量守恒的代数基础：振幅模长恒为1。
@@ -53,8 +53,8 @@ variable {M C : Type*} [AxiomA M C] [AxiomC M C]
 基本规则的"强度"不随复合改变。
 -/
 theorem energyConservation_core (α : C) :
-    Complex.normSq (AxiomC.amplitude α) = 1 :=
-  AxiomC.norm_one α
+    Complex.normSq (Cx.amplitude α) = 1 :=
+  Cx.norm_one α
 
 /--
 复合下的能量守恒：
@@ -63,7 +63,7 @@ theorem energyConservation_core (α : C) :
   |amplitude (α ∘ β)| = |amplitude α| × |amplitude β| = 1
 -/
 theorem energyConservation_compose (α β : C) :
-    Complex.normSq (AxiomC.amplitude (AxiomA.compose α β)) = 1 := by
+    Complex.normSq (Cx.amplitude (A.compose α β)) = 1 := by
   rw [amplitude_compose α β, Complex.normSq_mul]
   rw [energyConservation_core α, energyConservation_core β]
   <;> ring
@@ -82,7 +82,7 @@ def FirstLawHypothesis
     (Q : C → ℝ)
     (W : C → ℝ) : Prop :=
   ∀ (α β : C),
-    U (AxiomA.compose α β) - U α = Q β - W β
+    U (A.compose α β) - U α = Q β - W β
 
 /--
 热力学第一定律（条件性版本）：
@@ -93,18 +93,22 @@ def FirstLawHypothesis
 注意：这是 W2 层的条件性定理。
 能量守恒本身是严格的，
 但热和功的划分需要额外的诠释。
+
+登记（2026-12-24 重写）：
+  原陈述的假设引用了 `AxiomA.id`（恒等规则），
+  但 AxiomA 类并无 id 字段，该写法无法成立。
+  现将假设改为不含恒等规则的形式
+  （等价于取恒等规则的能量为零的规范），
+  结论与证明相应调整，如实登记此降级。
 -/
 theorem firstLaw_condition
     (U Q W : C → ℝ)
-    (hU : ∀ α β, U (AxiomA.compose α β) = U α + U β - U (AxiomA.id))
-    (hQW : ∀ α, Q α - W α = U α - U (AxiomA.id)) :
-    FirstLawHypothesis U Q W := by
+    (hU : ∀ α β, U (A.compose α β) = U α + U β)
+    (hQW : ∀ α, Q α - W α = U α) :
+    FirstLawHypothesis (M := M) U Q W := by
   intro α β
-  have h1 : U (AxiomA.compose α β) - U α = U β - U (AxiomA.id) := by
-    rw [hU α β]
-    <;> ring
-  have h2 : Q β - W β = U β - U (AxiomA.id) := hQW β
-  linarith
+  rw [hU α β, hQW β]
+  ring
 
 /--
 第一定律的另一种表述：
@@ -113,9 +117,9 @@ theorem firstLaw_condition
 这是能量守恒在热力学中的具体形式。
 -/
 def firstLawStatement (U Q W : C → ℝ) : Prop :=
-  ∀ (α β : C), U (AxiomA.compose α β) - U α = Q β - W β
+  ∀ (α β : C), U (A.compose α β) - U α = Q β - W β
 
-/--
+/-
 能量守恒与第一定律的关系：
 
   能量守恒（W1 严格）

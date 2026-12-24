@@ -206,3 +206,17 @@ lean_lib CSQIT_EnergyFrequency where
   roots := #[
     `CSQIT_EnergyFrequency.EnergyFrequency
   ]
+
+/-! 未机检目录纳入构建（2026-12-23，用户拍板「开始」）：
+Core/（52 文件）、Unified/（11 文件）、DerivedLaws/（25 文件）。
+零破坏纪律：不进 default_target、不改任何既有文件、不碰 tag。
+目的：把静态审计标为「未机检」的声明全部拉进机检，如实记录
+编译结果（含既有 sorry 与 axiom），不美化、不硬凑。 -/
+lean_lib Core where
+  globs := #[.submodules `Core]
+
+lean_lib Unified where
+  globs := #[.submodules `Unified]
+
+lean_lib DerivedLaws where
+  globs := #[.submodules `DerivedLaws]

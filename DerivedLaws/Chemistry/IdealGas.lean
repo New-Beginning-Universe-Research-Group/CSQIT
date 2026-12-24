@@ -60,7 +60,7 @@ namespace CSQIT.DerivedLaws.Chemistry
 ================================================================================
 -/
 
-/--
+/-
 阿伏伽德罗定律：
 
   相同温度和压强下，
@@ -77,7 +77,7 @@ namespace CSQIT.DerivedLaws.Chemistry
 -/
 /- 猜想：avogadros_law 内容：V ∝ N (P, T 固定) 状态：🟡 W2 框架性 -/
 
-/--
+/-
 阿伏伽德罗常数：
 
   N_A = 6.022 × 10²³ mol⁻¹
@@ -88,7 +88,7 @@ namespace CSQIT.DerivedLaws.Chemistry
 -/
 /- 猜想：avogadro_constant 内容：N_A = 6.022 × 10²³ / mol 状态：🟡 W2 框架性 -/
 
-/--
+/-
 阿伏伽德罗定律与全同性原理的关系：
 
 阿伏伽德罗定律成立的前提是：
@@ -131,7 +131,7 @@ namespace CSQIT.DerivedLaws.Chemistry
 def ideal_gas_law (P V n R T : ℝ) : Prop :=
   P * V = n * R * T
 
-/--
+/-
 理想气体定律的统计力学推导（概要）：
 
 1. 压强 = 分子碰撞器壁的动量变化率
@@ -151,7 +151,7 @@ def ideal_gas_law (P V n R T : ℝ) : Prop :=
 -/
 /- 猜想：ideal_gas_derivation_sketch 内容：PV = NkT 来自统计力学 状态：🟡 W2 框架性 -/
 
-/--
+/-
 理想气体定律的 CSQIT 视角：
 
   编织的粒子模型（W1/W2）
@@ -215,7 +215,7 @@ def gayLussacs_law (P T : ℝ) (V : ℝ) (hV : V > 0) : Prop :=
 ================================================================================
 -/
 
-/--
+/-
 化学四大基本定律总结：
 
 | 定律 | CSQIT 根源 | 层级 |
