@@ -207,6 +207,17 @@ lean_lib CSQIT_EnergyFrequency where
     `CSQIT_EnergyFrequency.EnergyFrequency
   ]
 
+/-! 观测与因果接口（2026-12-24）：回放事件、关联不变、观测通道。
+独立目录；依赖 Mathlib、CSQIT_ScaleEntropy 与 CSQIT_Observation 内部；
+零新增 axiom、零 sorry。 -/
+@[default_target]
+lean_lib CSQIT_Observation where
+  roots := #[
+    `CSQIT_Observation.ReplayEvent,
+    `CSQIT_Observation.CorrelationInvariance,
+    `CSQIT_Observation.ObservationChannel
+  ]
+
 /-! 未机检目录纳入构建（2026-12-23，用户拍板「开始」）：
 Core/（52 文件）、Unified/（11 文件）、DerivedLaws/（25 文件）。
 零破坏纪律：不进 default_target、不改任何既有文件、不碰 tag。
