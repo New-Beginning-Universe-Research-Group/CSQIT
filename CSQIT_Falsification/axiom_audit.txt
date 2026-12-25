@@ -8,3 +8,6 @@
 'CSQIT.Falsification.falsifyA_mono_sig' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT.Falsification.falsifyA_of_reparam' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT.Falsification.exists_crossing_not_falsifyA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.Falsification.downCrossN_idMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.Falsification.exists_falsifyA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.Falsification.exists_falsifyB' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -273,7 +273,8 @@ lean_lib CSQIT_Dimensions where
 @[default_target]
 lean_lib CSQIT_CosmicTime where
   roots := #[
-    `CSQIT_CosmicTime.CosmicTimeMap
+    `CSQIT_CosmicTime.CosmicTimeMap,
+    `CSQIT_CosmicTime.Witness
   ]
 
 /-! 判伪核对单（2026-12-25）：P-01 判伪口径 A/B 的完整机械动作面。
@@ -281,5 +282,6 @@ lean_lib CSQIT_CosmicTime where
 @[default_target]
 lean_lib CSQIT_Falsification where
   roots := #[
-    `CSQIT_Falsification.Checklist
+    `CSQIT_Falsification.Checklist,
+    `CSQIT_Falsification.Witnesses
   ]

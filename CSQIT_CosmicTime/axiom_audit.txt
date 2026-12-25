@@ -11,3 +11,5 @@
 'CSQIT.CosmicTime.nReading_reparam' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT.CosmicTime.downCrossN_of_reparam' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT.CosmicTime.covers_epoch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.CosmicTime.idMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSQIT.CosmicTime.instNonemptyCosmicTimeMap' depends on axioms: [propext, Classical.choice, Quot.sound]

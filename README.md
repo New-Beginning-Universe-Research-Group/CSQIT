@@ -124,10 +124,17 @@ lake build CSQIT_W1
   | `CSQIT_TowerVariety` | 4 | `CSQIT_Temperature` | 9 |
   | `CSQIT_BioCausal` | 5 | `CSQIT_Dimensions` | 17 |
   | `CSQIT_EnergyFrequency` | 5 | `CSQIT_CosmicTime` | 13 |
-  | `CSQIT_Observation` | 23（3 文件） | `CSQIT_Falsification` | 10 |
+  | `CSQIT_Observation` | 23（3 文件） | `CSQIT_Falsification` | 12 |
 
-  合计 **124 条定理**，公理依赖已逐条机检。其中 `Dimensions`、`CosmicTime`、
+  合计 **126 条定理**，公理依赖已逐条机检。其中 `Dimensions`、`CosmicTime`、
   `Falsification`、`Temperature` 四个库目录下附 `axiom_audit.txt`（其余八库未附）。
+
+- 2026-12-25 可满足性见证（核验报告建议项）：`CSQIT_CosmicTime/Witness.lean`
+  补恒等映射见证 `idMap` 与 `Nonempty CosmicTimeMap` 实例（映射假设非空可满足）；
+  `CSQIT_Falsification/Witnesses.lean` 补口径 A/B 正例 `exists_falsifyA`、
+  `exists_falsifyB`（核对单可满足，与既有负例 `exists_crossing_not_falsifyA`
+  配对：正例证可满足、负例证缺一不可）。见证均为占位构造（W3），不对应
+  真实数据侧断言；零新增 axiom、零 sorry，全库 2648 任务全绿。
 
 ---
 
