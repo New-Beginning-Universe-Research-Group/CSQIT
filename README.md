@@ -123,10 +123,11 @@ lake build CSQIT_W1
   | `CSQIT_ScaleLadder` | 5 | `CSQIT_Dichotomy` | 10 |
   | `CSQIT_TowerVariety` | 4 | `CSQIT_Temperature` | 9 |
   | `CSQIT_BioCausal` | 5 | `CSQIT_Dimensions` | 17 |
-  | `CSQIT_EnergyFrequency` | 5 | `CSQIT_CosmicTime` | 13 |
-  | `CSQIT_Observation` | 23（3 文件） | `CSQIT_Falsification` | 12 |
+  | `CSQIT_EnergyFrequency` | 5 | `CSQIT_CosmicTime` | 14 |
+  | `CSQIT_Observation` | 23（3 文件） | `CSQIT_Falsification` | 13 |
 
-  合计 **126 条定理**，公理依赖已逐条机检。其中 `Dimensions`、`CosmicTime`、
+  合计 **128 条定理**（独立核验实测口径，含见证定理 `idMap_t`、`downCrossN_idMap`；
+  初版误记 126，已按 2026-12-25 独立核验报告修正），公理依赖已逐条机检。其中 `Dimensions`、`CosmicTime`、
   `Falsification`、`Temperature` 四个库目录下附 `axiom_audit.txt`（其余八库未附）。
 
 - 2026-12-25 可满足性见证（核验报告建议项）：`CSQIT_CosmicTime/Witness.lean`
