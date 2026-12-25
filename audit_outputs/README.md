@@ -34,9 +34,9 @@ transparency): the `native_decide` incident was caught by exactly this
 per-theorem dependency check and fixed before tagging.
 
 Scope of the 325: the four libraries declare 335 theorem/lemma
-declarations in total. The 10 not listed here are unnameable from
-outside their module — 6 `private` lemmas and 4 pseudo-declarations that
-occur only inside comments (itemised in `FOUNDATION_BASE.md` §1.3); their
+declarations in total. The 10 not listed here are `private` declarations
+(8 private lemmas and 2 private theorems), hence unnameable from outside
+their module (itemised in `FOUNDATION_BASE.md` §1.3); their
 kernel closures are covered transitively by the public theorems that use
 them. Each `ax_CSQIT_<lib>.tsv` has exactly one row per `#print axioms`
 line of the matching script (232 + 40 + 16 + 37 = 325).

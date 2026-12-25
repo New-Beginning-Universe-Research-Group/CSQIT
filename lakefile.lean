@@ -238,6 +238,42 @@ lean_lib CSQIT_Dichotomy where
   ]
 
 
+/-! 温度的离散定义（2026-12-25）：P-09 第一道关口的形式化面。
+独立目录；依赖 Mathlib、CSQIT_ScaleEntropy 与 CSQIT_EntropyEnergy；
+零新增 axiom、零 sorry。 -/
+@[default_target]
+lean_lib CSQIT_Temperature where
+  roots := #[
+    `CSQIT_Temperature.Temperature
+  ]
+
+/-! 量纲化架桥（2026-12-25）：P-09 第一道关口的量纲面。
+独立目录；依赖 Mathlib、CSQIT_ScaleEntropy、CSQIT_EnergyFrequency、
+CSQIT_EntropyEnergy 与 CSQIT_Temperature；零新增 axiom、零 sorry。 -/
+@[default_target]
+lean_lib CSQIT_Dimensions where
+  roots := #[
+    `CSQIT_Dimensions.DimensionBridge
+  ]
+
+/-! N↔宇宙时映射（2026-12-25）：P-01 判伪口径可执行化的形式化面。
+独立目录；依赖 Mathlib；零新增 axiom、零 sorry。 -/
+@[default_target]
+lean_lib CSQIT_CosmicTime where
+  roots := #[
+    `CSQIT_CosmicTime.CosmicTimeMap,
+    `CSQIT_CosmicTime.Witness
+  ]
+
+/-! 判伪核对单（2026-12-25）：P-01 判伪口径 A/B 的完整机械动作面。
+独立目录；依赖 Mathlib 与 CSQIT_CosmicTime；零新增 axiom、零 sorry。 -/
+@[default_target]
+lean_lib CSQIT_Falsification where
+  roots := #[
+    `CSQIT_Falsification.Checklist,
+    `CSQIT_Falsification.Witnesses
+  ]
+
 /-! 净差层实验（第 29 轮，分支 exp/netdiff）：编织的「作用-反作用群体差」。
 独立目录；不改上述任何库；零新增 axiom、零 sorry。
 2026-12-25 合并进主线后纳入 default_target（净差层机检干净）。 -/

@@ -6,9 +6,9 @@
 
 | 层 | 模块数 | 库名 | 是否在 `default_target` | 机检结果 |
 |---|---|---|---|---|
-| `Core/`（W1·W2·W3） | 52 | `CSQIT_CoreLegacy` | 是 | ✅ 3332 jobs，0 error |
-| `Unified/` | 11 | `CSQIT_UnifiedLegacy` | 是 | ✅ 0 error |
-| `DerivedLaws/` | 25 | `CSQIT_DerivedLaws` | 否 | ❌ 0/25，293 条 error |
+| `Core/`（W1·W2·W3） | 52 | `CSQIT_CoreLegacy` | 否（显式构建） | ✅ 3332 jobs，0 error |
+| `Unified/` | 11 | `CSQIT_UnifiedLegacy` | 否（显式构建） | ✅ 0 error |
+| `DerivedLaws/` | 25 | `CSQIT_DerivedLaws` | 否（显式构建） | ❌ 0/25，293 条 error（2026-12-24 重写前的状态；重写后 2034 jobs、零 error） |
 
 三者合计 88 个 `.lean` 文件。静态清点：`theorem`+`lemma` = **711**（与既有静态审计的 711 精确一致），含 `def`/`instance`/`structure`/`abbrev` 共 1234 条声明。
 
