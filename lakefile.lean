@@ -249,3 +249,12 @@ lean_lib Unified where
 
 lean_lib DerivedLaws where
   globs := #[.submodules `DerivedLaws]
+
+/-! 温度的离散定义（2026-12-25）：P-09 第一道关口的形式化面。
+独立目录；依赖 Mathlib、CSQIT_ScaleEntropy 与 CSQIT_EntropyEnergy；
+零新增 axiom、零 sorry。 -/
+@[default_target]
+lean_lib CSQIT_Temperature where
+  roots := #[
+    `CSQIT_Temperature.Temperature
+  ]
