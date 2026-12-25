@@ -275,3 +275,11 @@ lean_lib CSQIT_CosmicTime where
   roots := #[
     `CSQIT_CosmicTime.CosmicTimeMap
   ]
+
+/-! 判伪核对单（2026-12-25）：P-01 判伪口径 A/B 的完整机械动作面。
+独立目录；依赖 Mathlib 与 CSQIT_CosmicTime；零新增 axiom、零 sorry。 -/
+@[default_target]
+lean_lib CSQIT_Falsification where
+  roots := #[
+    `CSQIT_Falsification.Checklist
+  ]
