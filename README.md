@@ -101,9 +101,33 @@ lake build
 lake build CSQIT_W1
 ```
 
-- Lean 版本：`lean-toolchain` 指定
-- 依赖：Mathlib（通过 Lake 自动拉取）
-- 预期输出：2620 jobs 编译成功（含附录 D 构建目标），0 sorry
+- Lean 版本：`lean-toolchain` 指定（`leanprover/lean4:v4.29.0-rc6`）
+- 依赖：Mathlib（通过 Lake 自动拉取，pin 见 `lake-manifest.json`）
+- 预期输出（2026-12-25 机检）：**默认目标 21 个 `lean_lib`、2646 jobs 编译成功、零 error**
+
+遗留三层**不进 `default_target`**，须显式构建：`lake build Core Unified DerivedLaws`。
+
+| 库 | 规模 | 机检结果 | 与「0 sorry」口径的关系 |
+|---|---|---|---|
+| `Core` | 52 模块 | ✅ 零 error（与 `Unified` 合计 3341 jobs） | 含 **2 条 axiom**（`Core/W2/B_V_Naturalness.lean:406`、`:415`）与 **4 处真 sorry**（`Core/W2/Models/FiniteWeavingExamples.lean:183/185/186/187`） |
+| `Unified` | 11 模块 | ✅ 零 error | 无新增红名单项 |
+| `DerivedLaws` | 25 模块 | ✅ 2034 jobs、零 error（2026-12-24 重写后） | 重写前为 0/25 通过、293 条 error（Mathlib pin 迭代后的 API 腐烂） |
+
+因此「零 error、零 sorry」**只对默认目标 21 库成立**；遗留三层的既有边界如实列出，不并入该口径。
+
+- 2026-12-24/25 新增 12 个库（均在默认目标内，零新增 axiom、零 sorry，公理审计仅标准三公理或更少）：
+
+  | 库 | 定理数 | 库 | 定理数 |
+  |---|---|---|---|
+  | `CSQIT_ScaleEntropy` | 8 | `CSQIT_EntropyEnergy` | 15 |
+  | `CSQIT_ScaleLadder` | 5 | `CSQIT_Dichotomy` | 10 |
+  | `CSQIT_TowerVariety` | 4 | `CSQIT_Temperature` | 9 |
+  | `CSQIT_BioCausal` | 5 | `CSQIT_Dimensions` | 17 |
+  | `CSQIT_EnergyFrequency` | 5 | `CSQIT_CosmicTime` | 13 |
+  | `CSQIT_Observation` | 23（3 文件） | `CSQIT_Falsification` | 10 |
+
+  合计 **124 条定理**，公理依赖已逐条机检。其中 `Dimensions`、`CosmicTime`、
+  `Falsification`、`Temperature` 四个库目录下附 `axiom_audit.txt`（其余八库未附）。
 
 ---
 
