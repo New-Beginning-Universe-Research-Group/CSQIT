@@ -30,9 +30,10 @@ open CSQIT.CosmicTime
 
 /-! ## 阶段一：排除条件清单 -/
 
-/-- **排除条件集（账本口径的形式化载体）**：六个命题字段对应账本
-P-01 记录的六类非幽灵机制解释。字段内容（如何排除、证据强度）属
-数据侧与账本记录（W2/W3），本结构只固定「判伪前须核对哪些项」。 -/
+/-- **排除条件集（账本口径的形式化载体）**：七个命题字段对应账本
+P-01 记录的七类非幽灵机制解释（2026-12-25 口径 B 扩为七类，第七类
+KGB/对称恢复暗能量来源 arXiv 2612.31547）。字段内容（如何排除、证据
+强度）属数据侧与账本记录（W2/W3），本结构只固定「判伪前须核对哪些项」。 -/
 structure ExclusionSet where
   /-- 排除相互作用暗能量（IDE）解释。 -/
   noIDE : Prop
@@ -46,14 +47,16 @@ structure ExclusionSet where
   noScalarFifthForce : Prop
   /-- 排除示踪物依赖/巡天系统误差解释。 -/
   noTracerArtifact : Prop
+  /-- 排除对称恢复暗能量（KGB）解释。 -/
+  noKGB : Prop
 
 /-- **口径 A 的排除清单（W1 定义）**：较宽口径只需排除 IDE 与 MG。 -/
 abbrev criterionAExclusions (E : ExclusionSet) : Prop := E.noIDE ∧ E.noMG
 
-/-- **口径 B 的排除清单（W1 定义）**：最严口径排除全部六类。 -/
+/-- **口径 B 的排除清单（W1 定义）**：最严口径排除全部七类。 -/
 abbrev criterionBExclusions (E : ExclusionSet) : Prop :=
   E.noDDE ∧ E.noIDE ∧ E.noMG ∧ E.noPhaseTransition ∧ E.noScalarFifthForce ∧
-    E.noTracerArtifact
+    E.noTracerArtifact ∧ E.noKGB
 
 /-! ## 阶段二：判伪核对单谓词 -/
 
@@ -72,7 +75,7 @@ abbrev FalsifyB (M : CosmicTimeMap) (w : ℝ → ℝ) (sig : Prop) (E : Exclusio
 包含 A 所需的全部两项。反向不成立（A 允许 DDE 等解释存留）。 -/
 theorem falsifyA_of_falsifyB (M : CosmicTimeMap) (w : ℝ → ℝ) (sig : Prop)
     (E : ExclusionSet) (h : FalsifyB M w sig E) : FalsifyA M w sig E := by
-  obtain ⟨hf, _, hIDE, hMG, _, _, _⟩ := h
+  obtain ⟨hf, _, hIDE, hMG, _, _, _, _⟩ := h
   exact ⟨hf, hIDE, hMG⟩
 
 /-- **排除必要性（W1）**：判伪触发蕴含排除清单已核对通过——
@@ -156,7 +159,7 @@ theorem exists_crossing_not_falsifyA :
             exact_mod_cast h,
             fun t₀ => exists_nat_gt t₀⟩,
           fun t => 1 - 3 * t,
-          ⟨False, True, True, True, True, True⟩, ?_, ?_⟩
+          ⟨False, True, True, True, True, True, True⟩, ?_, ?_⟩
   · refine ⟨0, 1, by decide, ?_, ?_⟩
     · simp only [nReading, Function.comp_apply]
       norm_num

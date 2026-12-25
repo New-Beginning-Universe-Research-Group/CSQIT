@@ -142,6 +142,12 @@ lake build CSQIT_W1
   纳入默认目标）；遗留三层改以 `CSQIT_CoreLegacy` / `CSQIT_UnifiedLegacy` /
   `CSQIT_DerivedLaws` 注册，均不进默认目标；复现工具与核验资料一并入库。
 
+- 2026-12-26 判伪核对单补第七类非幽灵解释字段：`ExclusionSet` 新增
+  `noKGB`（对称恢复暗能量/KGB，来源 arXiv 2612.31547），口径 B 排除清单
+  六类扩为七类，与账本 P-01 口径对齐；`falsifyA_of_falsifyB`、负例与
+  A/B 正例见证的构造同步更新。定理数不变（13 条），全库默认目标
+  2651 任务全绿；13 条声明公理审计仅标准三公理（审计文件已更新）。
+
 ---
 
 ## 📐 关键公式
