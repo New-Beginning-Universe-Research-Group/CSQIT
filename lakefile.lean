@@ -267,3 +267,11 @@ lean_lib CSQIT_Dimensions where
   roots := #[
     `CSQIT_Dimensions.DimensionBridge
   ]
+
+/-! N↔宇宙时映射（2026-12-25）：P-01 判伪口径可执行化的形式化面。
+独立目录；依赖 Mathlib；零新增 axiom、零 sorry。 -/
+@[default_target]
+lean_lib CSQIT_CosmicTime where
+  roots := #[
+    `CSQIT_CosmicTime.CosmicTimeMap
+  ]
