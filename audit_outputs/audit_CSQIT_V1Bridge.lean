@@ -82,16 +82,12 @@ import CSQIT_V1Bridge.V23Interface
 #print axioms CSQIT_V1Bridge.amplitude_succ_of_witness_compose
 -- @@ CSQIT_V1Bridge.amplitude_eq_pow_of_witness_compose	AxiomCClassification.lean:80
 #print axioms CSQIT_V1Bridge.amplitude_eq_pow_of_witness_compose
--- @@ CSQIT_V1Bridge.pow_eq_absorbs_le	AxiomCClassification.lean:96
-#print axioms CSQIT_V1Bridge.pow_eq_absorbs_le
 -- @@ CSQIT_V1Bridge.injective_pow_iff_not_root	AxiomCClassification.lean:119
 #print axioms CSQIT_V1Bridge.injective_pow_iff_not_root
 -- @@ CSQIT_V1Bridge.axiomC_eq_iff_zero_eq	AxiomCClassification.lean:171
 #print axioms CSQIT_V1Bridge.axiomC_eq_iff_zero_eq
 -- @@ CSQIT_V1Bridge.actionPhase_powAxiomC_smul	AxiomCClassification.lean:197
 #print axioms CSQIT_V1Bridge.actionPhase_powAxiomC_smul
--- @@ CSQIT_V1Bridge.circle_exp_pow	AxiomCClassification.lean:222
-#print axioms CSQIT_V1Bridge.circle_exp_pow
 -- @@ CSQIT_V1Bridge.witness_not_root	AxiomCClassification.lean:234
 #print axioms CSQIT_V1Bridge.witness_not_root
 -- @@ CSQIT_V1Bridge.witnessAmplitude_eq_pow	AxiomCClassification.lean:269
@@ -238,8 +234,6 @@ import CSQIT_V1Bridge.V23Interface
 #print axioms CSQIT_V1Bridge.doubleEndo_not_amplitude_preserving
 -- @@ CSQIT_V1Bridge.witnessEndo_nontrivial_exists	GaugeAndEndo.lean:323
 #print axioms CSQIT_V1Bridge.witnessEndo_nontrivial_exists
--- @@ CSQIT_V1Bridge.axiomC_ext	GeneralModelClassification.lean:68
-#print axioms CSQIT_V1Bridge.axiomC_ext
 -- @@ CSQIT_V1Bridge.amplitude_eq_one_of_idempotent	GeneralModelClassification.lean:86
 #print axioms CSQIT_V1Bridge.amplitude_eq_one_of_idempotent
 -- @@ CSQIT_V1Bridge.amplitude_eq_one_of_left_unit	GeneralModelClassification.lean:96
@@ -256,8 +250,6 @@ import CSQIT_V1Bridge.V23Interface
 #print axioms CSQIT_V1Bridge.amplitude_succ_of_add
 -- @@ CSQIT_V1Bridge.amplitude_eq_pow_of_add	GeneralModelClassification.lean:204
 #print axioms CSQIT_V1Bridge.amplitude_eq_pow_of_add
--- @@ CSQIT_V1Bridge.pow_eq_absorbs_le_zero	GeneralModelClassification.lean:223
-#print axioms CSQIT_V1Bridge.pow_eq_absorbs_le_zero
 -- @@ CSQIT_V1Bridge.injective_pow_zero_iff_not_root	GeneralModelClassification.lean:243
 #print axioms CSQIT_V1Bridge.injective_pow_zero_iff_not_root
 -- @@ CSQIT_V1Bridge.axiomC_add_eq_iff_one_eq	GeneralModelClassification.lean:289
@@ -338,14 +330,6 @@ import CSQIT_V1Bridge.V23Interface
 #print axioms CSQIT_V1Bridge.no_surjective_self_map_of_axiomA
 -- @@ CSQIT_V1Bridge.no_surjective_bool_self	OrderAndAction.lean:51
 #print axioms CSQIT_V1Bridge.no_surjective_bool_self
--- @@ CSQIT_V1Bridge.h1	OrderAndAction.lean:63
-#print axioms CSQIT_V1Bridge.h1
--- @@ CSQIT_V1Bridge.h2	OrderAndAction.lean:70
-#print axioms CSQIT_V1Bridge.h2
--- @@ CSQIT_V1Bridge._toCircle_inj_placeholder	OrderAndAction.lean:77
-#print axioms CSQIT_V1Bridge._toCircle_inj_placeholder
--- @@ CSQIT_V1Bridge.bridge	OrderAndAction.lean:93
-#print axioms CSQIT_V1Bridge.bridge
 -- @@ CSQIT_V1Bridge.actionPhase_add	OrderAndAction.lean:114
 #print axioms CSQIT_V1Bridge.actionPhase_add
 -- @@ CSQIT_V1Bridge.actionPhase_injective	OrderAndAction.lean:160

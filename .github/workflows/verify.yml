@@ -1,0 +1,96 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install elan (toolchain pinned by lean-toolchain)
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch pinned dependencies
+        run: |
+          set -euo pipefail
+          lake update
+
+      - name: Restore Mathlib build cache
+        run: |
+          set -euo pipefail
+          lake exe cache get
+
+      - name: Build (0 errors; fail on any sorry)
+        run: |
+          set -euo pipefail
+          lake build 2>&1 | tee build.log
+          if grep -q "declaration uses 'sorry'" build.log; then
+            echo "::error::build contains sorry declarations"
+            exit 1
+          fi
+
+      - name: Audit CSQIT_W1 core (474 declarations)
+        run: |
+          set -euo pipefail
+          lake env lean CSQIT_W1/AxiomAuditAll.lean 2>&1 | tee w1_audit.log
+          python3 - w1_audit.log <<'PY'
+          import re, sys
+          text = open(sys.argv[1], encoding="utf-8", errors="replace").read()
+          text = re.sub(r"\s+", " ", text)
+          axioms = set()
+          for m in re.finditer(r"depends on axioms: \[([^\]]*)\]", text):
+              axioms.update(x.strip() for x in m.group(1).split(",") if x.strip())
+          records = len(re.findall(r"depends on axioms: \[", text)) + \
+                    len(re.findall(r"does not depend on any axioms", text))
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          bad = sorted(axioms - allowed)
+          print(f"records={records} axioms_seen={sorted(axioms)}")
+          if records == 0:
+              print("NO AUDIT RECORDS FOUND"); sys.exit(1)
+          if bad:
+              print(f"NON-KERNEL AXIOMS: {bad}"); sys.exit(1)
+          print("AUDIT OK - kernel axioms only")
+          PY
+
+      - name: Audit four upper libraries (325 theorems)
+        run: |
+          set -euo pipefail
+          : > upper_audit.log
+          for f in audit_outputs/audit_CSQIT_V1Bridge.lean \
+                   audit_outputs/audit_CSQIT_LayerTower.lean \
+                   audit_outputs/audit_CSQIT_LayerCuts.lean \
+                   audit_outputs/audit_CSQIT_Enhanced.lean \
+                   audit_outputs/audit_defs.lean; do
+            lake env lean "$f" 2>&1 | tee -a upper_audit.log
+          done
+          python3 - upper_audit.log <<'PY'
+          import re, sys
+          text = open(sys.argv[1], encoding="utf-8", errors="replace").read()
+          text = re.sub(r"\s+", " ", text)
+          axioms = set()
+          for m in re.finditer(r"depends on axioms: \[([^\]]*)\]", text):
+              axioms.update(x.strip() for x in m.group(1).split(",") if x.strip())
+          records = len(re.findall(r"depends on axioms: \[", text)) + \
+                    len(re.findall(r"does not depend on any axioms", text))
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          bad = sorted(axioms - allowed)
+          print(f"records={records} axioms_seen={sorted(axioms)}")
+          if records == 0:
+              print("NO AUDIT RECORDS FOUND"); sys.exit(1)
+          if bad:
+              print(f"NON-KERNEL AXIOMS: {bad}"); sys.exit(1)
+          print("AUDIT OK - kernel axioms only")
+          PY

@@ -810,8 +810,8 @@ the top of the file).
 The repository is public at
 \url{https://github.com/New-Beginning-Universe-Research-Group/CSQIT};
 the software archive carries the version DOI
-\url{https://doi.org/10.5281/zenodo.24775668} (corresponding to
-tag \texttt{paper-v23.2}, MIT license).
+\url{https://doi.org/10.5281/zenodo.25183348} (corresponding to
+tag \texttt{paper-v23.3}, MIT license).
 \par}
 
 Key modules:
@@ -931,9 +931,10 @@ its derivation trace from these choices being in TheoryFoundations.
 The repository is public at
 \url{https://github.com/New-Beginning-Universe-Research-Group/CSQIT},
 default branch \texttt{feat/weavebridge-timescale-honesty};
-the final text of this paper is frozen at the immutable tag
+the substantive final text of this paper is frozen at the immutable tag
 \texttt{paper-v23.3} (release page
-\url{https://github.com/New-Beginning-Universe-Research-Group/CSQIT/releases/tag/paper-v23.3});
+\url{https://github.com/New-Beginning-Universe-Research-Group/CSQIT/releases/tag/paper-v23.3};
+the only exception is the Zenodo DOI citation lines, updated per the Note below);
 the code content cited in the paper corresponds to the tag
 \texttt{paper-v23.2} snapshot---between \texttt{paper-v23.2}
 and \texttt{paper-v23.3} the build libraries differ only in one
@@ -942,8 +943,10 @@ statements and proofs unchanged, and the raw machine-audit
 output directory \texttt{audit\_outputs/} was added. The
 software archive carries the Zenodo
 version DOI
-\url{https://doi.org/10.5281/zenodo.24775668} (corresponding
-to the \texttt{paper-v23.2} snapshot; the concept DOI
+\url{https://doi.org/10.5281/zenodo.25183348} (corresponding
+to the \texttt{paper-v23.3} snapshot; the previous version DOI
+\texttt{10.5281/zenodo.24775668} corresponds to the
+\texttt{paper-v23.2} snapshot and still resolves; the concept DOI
 \texttt{10.5281/zenodo.21188078} always resolves to the latest
 version, so citations should use the version DOI; the
 historical anchors \texttt{paper-v23}, \texttt{paper-v23.1}
@@ -975,11 +978,12 @@ three kernel axioms---30 of them fully constructive with zero
 axiom dependencies; non-kernel dependencies: zero), re-runnable
 with \texttt{lake env lean}.
 
-\noindent Note: the Zenodo archive snapshot corresponds to tag
-\texttt{paper-v23.2}; the paper text inside it does not contain
-this DOI reference---the final citation text is governed by tag
-\texttt{paper-v23.3} and the latest version on the default
-branch.
+\noindent Note: the Zenodo archive is zipped before its DOI is
+assigned, so the paper text inside the \texttt{paper-v23.3}
+snapshot carries the previous version DOI
+(\texttt{10.5281/zenodo.24775668})---a one-step lag inherent to
+the DOI self-reference; the citation text is governed by the
+latest version on the default branch.
 
 \subsection{Transparency of the Audit Chain}
 \label{sec:audit}

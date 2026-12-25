@@ -1,4 +1,3 @@
-warning: batteries: repository '/mnt/d/CSQIT-v23-fix/.lake/packages/batteries' has local changes
 'CSQIT_Enhanced.AxiomA_to_AxiomA'' depends on axioms: [propext, Quot.sound]
 'CSQIT_Enhanced.lt_irrefl' does not depend on any axioms
 'CSQIT_Enhanced.op_weaving_multi' does not depend on any axioms
@@ -18,11 +17,9 @@ warning: batteries: repository '/mnt/d/CSQIT-v23-fix/.lake/packages/batteries' h
 'CSQIT_Enhanced.Models.finite_evolve_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT_Enhanced.Models.finite_evolve_tradeoff_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT_Enhanced.Models.cyclicAmplitude_norm_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-/mnt/d/csqit-audit/audit_CSQIT_Enhanced.lean:47:14: error(lean.unknownIdentifier): Unknown constant `CSQIT_Enhanced.Models.val_add_eq`
 'CSQIT_Enhanced.Models.cyclicAmplitude_comp_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT_Enhanced.Models.cyclicAmplitude_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT_Enhanced.Models.fin8_amplitude_double_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
-/mnt/d/csqit-audit/audit_CSQIT_Enhanced.lean:55:14: error(lean.unknownIdentifier): Unknown constant `CSQIT_Enhanced.Models.normSq_pow`
 'CSQIT_Enhanced.Models.fin8_nonunitary_amplitude_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT_Enhanced.Models.fin8_nonunitary_amplitude_not_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CSQIT_Enhanced.Models.fin8_nonunitary_info_degree_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -42,4 +39,4 @@ warning: batteries: repository '/mnt/d/CSQIT-v23-fix/.lake/packages/batteries' h
 'CSQIT_Enhanced.Models.PeriodicTable.noble_gas_is_balanced_state' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-EXIT=1
+EXIT=0

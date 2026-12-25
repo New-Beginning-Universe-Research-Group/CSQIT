@@ -43,16 +43,12 @@ import CSQIT_Enhanced.PeriodicTable
 #print axioms CSQIT_Enhanced.Models.finite_evolve_tradeoff_strict
 -- @@ CSQIT_Enhanced.Models.cyclicAmplitude_norm_one	EnhancedModels.lean:208
 #print axioms CSQIT_Enhanced.Models.cyclicAmplitude_norm_one
--- @@ CSQIT_Enhanced.Models.val_add_eq	EnhancedModels.lean:218
-#print axioms CSQIT_Enhanced.Models.val_add_eq
 -- @@ CSQIT_Enhanced.Models.cyclicAmplitude_comp_rule	EnhancedModels.lean:234
 #print axioms CSQIT_Enhanced.Models.cyclicAmplitude_comp_rule
 -- @@ CSQIT_Enhanced.Models.cyclicAmplitude_injective	EnhancedModels.lean:333
 #print axioms CSQIT_Enhanced.Models.cyclicAmplitude_injective
 -- @@ CSQIT_Enhanced.Models.fin8_amplitude_double_periodic	EnhancedModels.lean:599
 #print axioms CSQIT_Enhanced.Models.fin8_amplitude_double_periodic
--- @@ CSQIT_Enhanced.Models.normSq_pow	EnhancedModels.lean:674
-#print axioms CSQIT_Enhanced.Models.normSq_pow
 -- @@ CSQIT_Enhanced.Models.fin8_nonunitary_amplitude_injective	EnhancedModels.lean:686
 #print axioms CSQIT_Enhanced.Models.fin8_nonunitary_amplitude_injective
 -- @@ CSQIT_Enhanced.Models.fin8_nonunitary_amplitude_not_unitary	EnhancedModels.lean:746

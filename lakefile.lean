@@ -164,6 +164,7 @@ lean_lib CSQIT_TimeScale where
     `CSQIT_TimeScale.Flow
   ]
 
+
 /-! 尺度—因果熵桥（2026-12-23）：约束机制随尺度分层的形式化。
 独立目录；只依赖 Mathlib；不改 CSQIT_W1 / CSQIT_Enhanced / CSQIT_V1Bridge /
 CSQIT_LayerTower / CSQIT_LayerCuts / CSQIT_WeaveBridge 任何文件；
@@ -236,52 +237,128 @@ lean_lib CSQIT_Dichotomy where
     `CSQIT_Dichotomy.ModelDichotomy
   ]
 
-/-! 未机检目录纳入构建（2026-12-23，用户拍板「开始」）：
-Core/（52 文件）、Unified/（11 文件）、DerivedLaws/（25 文件）。
-零破坏纪律：不进 default_target、不改任何既有文件、不碰 tag。
-目的：把静态审计标为「未机检」的声明全部拉进机检，如实记录
-编译结果（含既有 sorry 与 axiom），不美化、不硬凑。 -/
-lean_lib Core where
-  globs := #[.submodules `Core]
 
-lean_lib Unified where
-  globs := #[.submodules `Unified]
-
-lean_lib DerivedLaws where
-  globs := #[.submodules `DerivedLaws]
-
-/-! 温度的离散定义（2026-12-25）：P-09 第一道关口的形式化面。
-独立目录；依赖 Mathlib、CSQIT_ScaleEntropy 与 CSQIT_EntropyEnergy；
-零新增 axiom、零 sorry。 -/
+/-! 净差层实验（第 29 轮，分支 exp/netdiff）：编织的「作用-反作用群体差」。
+独立目录；不改上述任何库；零新增 axiom、零 sorry。
+2026-12-25 合并进主线后纳入 default_target（净差层机检干净）。 -/
 @[default_target]
-lean_lib CSQIT_Temperature where
+lean_lib CSQIT_NetDiff where
   roots := #[
-    `CSQIT_Temperature.Temperature
+    `CSQIT_NetDiff.NetDiff,
+    `CSQIT_NetDiff.AuditNetDiff
   ]
 
-/-! 量纲化架桥（2026-12-25）：P-09 第一道关口的量纲面。
-独立目录；依赖 Mathlib、CSQIT_ScaleEntropy、CSQIT_EnergyFrequency、
-CSQIT_EntropyEnergy 与 CSQIT_Temperature；零新增 axiom、零 sorry。 -/
-@[default_target]
-lean_lib CSQIT_Dimensions where
+/-! 遗留层纳入构建（第 30 轮，2026-12-23）：Core/ 三层。
+    已知边界（静态审计，见 knowledge.md）：本层含 2 条自定义 axiom
+    （Core/W2/B_V_Naturalness.lean:406、:415）与 4 处真实 sorry
+    （Core/W2/Models/FiniteWeavingExamples.lean:183/185/186/187）。
+    纳入构建的目的是把边界钉成可核文件，不是把它们升格为 W1 成果。
+    2026-12-25 合并口径：不进 default_target，保住「零 error 零 sorry
+    只对默认目标成立」的干净表述；显式构建 lake build CSQIT_CoreLegacy。 -/
+lean_lib CSQIT_CoreLegacy where
   roots := #[
-    `CSQIT_Dimensions.DimensionBridge
+    `Core.W1.AlgebraicCausality,
+    `Core.W1.AmplitudeTheorems,
+    `Core.W1.AxiomC_Independence,
+    `Core.W1.AxiomD_Independence,
+    `Core.W1.Axioms,
+    `Core.W1.BasicModels,
+    `Core.W1.BasicProperties,
+    `Core.W1.CausalLattice,
+    `Core.W1.CausalLatticeToAxiomA,
+    `Core.W1.CausalSetCorrespondence,
+    `Core.W1.CausalWeaving,
+    `Core.W1.Consistency,
+    `Core.W1.FoundationalGrowth,
+    `Core.W1.GrowthToAxioms,
+    `Core.W1.HierarchicalLevels,
+    `Core.W1.HierarchicalWeaving,
+    `Core.W1.Hierarchy,
+    `Core.W1.Independence,
+    `Core.W1.Models.FinModels,
+    `Core.W1.ShellCapacityDerivation,
+    `Core.W1.ThreeGroupHierarchy,
+    `Core.W1.TwoAspectTheorems,
+    `Core.W1.TwoAspectToSU2,
+    `Core.W1.Unified,
+    `Core.W1.WeavingStructure,
+    `Core.W2.B_V_Naturalness,
+    `Core.W2.ContinuumLimit,
+    `Core.W2.Fin7Uniqueness,
+    `Core.W2.GravityDerivation,
+    `Core.W2.GroupRepresentationData,
+    `Core.W2.GrowthAndSymmetry,
+    `Core.W2.GrowthModel,
+    `Core.W2.HDST,
+    `Core.W2.HolographicIsomorphism,
+    `Core.W2.Integration,
+    `Core.W2.Models.EnhancedModels,
+    `Core.W2.Models.FiniteWeavingExamples,
+    `Core.W2.Models.PeriodicTable,
+    `Core.W2.PhysicalConstants,
+    `Core.W2.ScaleDynamics,
+    `Core.W2.StrictDerivation,
+    `Core.W2.Summary,
+    `Core.W2.ThreeLocksDerivation,
+    `Core.W2.TotalSubsetPrinciple,
+    `Core.W3.AtomicOperations,
+    `Core.W3.Core,
+    `Core.W3.CyclicUniverse,
+    `Core.W3.Models,
+    `Core.W3.ObserverFormalization,
+    `Core.W3.Summary,
+    `Core.W3.UnifiedPicture,
+    `Core.W3.Weaver,
   ]
 
-/-! N↔宇宙时映射（2026-12-25）：P-01 判伪口径可执行化的形式化面。
-独立目录；依赖 Mathlib；零新增 axiom、零 sorry。 -/
-@[default_target]
-lean_lib CSQIT_CosmicTime where
+/-! 遗留层纳入构建：Unified/（常数推导，11 模块）。
+    2026-12-24 机检：11/11 通过，零 error。纳入目的是可核，不是升格。
+    2026-12-25 合并口径：不进 default_target，显式构建。 -/
+lean_lib CSQIT_UnifiedLegacy where
   roots := #[
-    `CSQIT_CosmicTime.CosmicTimeMap,
-    `CSQIT_CosmicTime.Witness
+    `Unified.Constants.CrossConsistency,
+    `Unified.Constants.FineStructure,
+    `Unified.Constants.Gravity,
+    `Unified.Constants.Hubble,
+    `Unified.Constants.LambdaCDM,
+    `Unified.Interpretation,
+    `Unified.Models.Conductivity,
+    `Unified.Models.Electrostatics,
+    `Unified.Models.Magnetism,
+    `Unified.Models.PhaseStates,
+    `Unified.Models.Transparency,
   ]
 
-/-! 判伪核对单（2026-12-25）：P-01 判伪口径 A/B 的完整机械动作面。
-独立目录；依赖 Mathlib 与 CSQIT_CosmicTime；零新增 axiom、零 sorry。 -/
-@[default_target]
-lean_lib CSQIT_Falsification where
+/-! 遗留层：DerivedLaws/（导出定律，25 模块）。
+    2026-12-24 主线重写（a4011c1）后：单文件机检零错误零 sorry，
+    完整构建 2034 jobs 通过。重写前的 293 条 error（Mathlib pin 迭代
+    API 腐烂）已修复，失败清单存档于 audit_outputs/legacy_layers_status.md。
+    2026-12-25 合并口径：不进 default_target，显式构建。 -/
+lean_lib CSQIT_DerivedLaws where
   roots := #[
-    `CSQIT_Falsification.Checklist,
-    `CSQIT_Falsification.Witnesses
+    `DerivedLaws.Chemistry.ChemicalBond,
+    `DerivedLaws.Chemistry.IdealGas,
+    `DerivedLaws.Chemistry.MassConservation,
+    `DerivedLaws.Chemistry.PeriodicLaw,
+    `DerivedLaws.Chemistry.ShellCapacity,
+    `DerivedLaws.ClassicalMechanics.ConservationLaws,
+    `DerivedLaws.ClassicalMechanics.Determinism,
+    `DerivedLaws.ClassicalMechanics.LeastAction,
+    `DerivedLaws.ClassicalMechanics.MomentumConservation,
+    `DerivedLaws.Electromagnetism.CoulombLaw,
+    `DerivedLaws.Quantum.PauliExclusion,
+    `DerivedLaws.Quantum.SpinStatistics,
+    `DerivedLaws.Quantum.Superposition,
+    `DerivedLaws.Quantum.Uncertainty,
+    `DerivedLaws.Quantum.Unitarity,
+    `DerivedLaws.Spacetime.CausalStructure,
+    `DerivedLaws.Spacetime.SpeedOfLight,
+    `DerivedLaws.Spacetime.TimeArrow,
+    `DerivedLaws.Thermodynamics.BoltzmannEntropy,
+    `DerivedLaws.Thermodynamics.FirstLaw,
+    `DerivedLaws.Thermodynamics.MaxwellRelations,
+    `DerivedLaws.Thermodynamics.PastHypothesis,
+    `DerivedLaws.Thermodynamics.SecondLaw,
+    `DerivedLaws.Thermodynamics.ThirdLaw,
+    `DerivedLaws.Thermodynamics.ZerothLaw,
   ]

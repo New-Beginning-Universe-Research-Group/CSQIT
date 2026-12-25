@@ -103,15 +103,15 @@ lake build CSQIT_W1
 
 - Lean 版本：`lean-toolchain` 指定（`leanprover/lean4:v4.29.0-rc6`）
 - 依赖：Mathlib（通过 Lake 自动拉取，pin 见 `lake-manifest.json`）
-- 预期输出（2026-12-25 机检）：**默认目标 21 个 `lean_lib`、2646 jobs 编译成功、零 error**
+- 预期输出（2026-12-25 机检）：**默认目标 22 个 `lean_lib`、2641 jobs 编译成功、零 error（2026-12-25 合并 exp/netdiff 后口径）**
 
-遗留三层**不进 `default_target`**，须显式构建：`lake build Core Unified DerivedLaws`。
+遗留三层**不进 `default_target`**，须显式构建：`lake build CSQIT_CoreLegacy CSQIT_UnifiedLegacy CSQIT_DerivedLaws`。
 
 | 库 | 规模 | 机检结果 | 与「0 sorry」口径的关系 |
 |---|---|---|---|
-| `Core` | 52 模块 | ✅ 零 error（与 `Unified` 合计 3341 jobs） | 含 **2 条 axiom**（`Core/W2/B_V_Naturalness.lean:406`、`:415`）与 **4 处真 sorry**（`Core/W2/Models/FiniteWeavingExamples.lean:183/185/186/187`） |
-| `Unified` | 11 模块 | ✅ 零 error | 无新增红名单项 |
-| `DerivedLaws` | 25 模块 | ✅ 2034 jobs、零 error（2026-12-24 重写后） | 重写前为 0/25 通过、293 条 error（Mathlib pin 迭代后的 API 腐烂） |
+| `CSQIT_CoreLegacy`（`Core/`） | 52 模块 | ✅ 零 error（与 `Unified` 合计 3341 jobs） | 含 **2 条 axiom**（`Core/W2/B_V_Naturalness.lean:406`、`:415`）与 **4 处真 sorry**（`Core/W2/Models/FiniteWeavingExamples.lean:183/185/186/187`） |
+| `CSQIT_UnifiedLegacy`（`Unified/`） | 11 模块 | ✅ 零 error | 无新增红名单项 |
+| `CSQIT_DerivedLaws`（`DerivedLaws/`） | 25 模块 | ✅ 2034 jobs、零 error（2026-12-24 重写后） | 重写前为 0/25 通过、293 条 error（Mathlib pin 迭代后的 API 腐烂） |
 
 因此「零 error、零 sorry」**只对默认目标 21 库成立**；遗留三层的既有边界如实列出，不并入该口径。
 
@@ -135,7 +135,12 @@ lake build CSQIT_W1
   `CSQIT_Falsification/Witnesses.lean` 补口径 A/B 正例 `exists_falsifyA`、
   `exists_falsifyB`（核对单可满足，与既有负例 `exists_crossing_not_falsifyA`
   配对：正例证可满足、负例证缺一不可）。见证均为占位构造（W3），不对应
-  真实数据侧断言；零新增 axiom、零 sorry，全库 2648 任务全绿。
+  真实数据侧断言；零新增 axiom、零 sorry；合并后全库默认目标 2641 任务全绿。
+
+- 2026-12-25 合并 exp/netdiff 实验线进主线（单一历史）：新增 `CSQIT_NetDiff`
+  （编织的「作用-反作用群体差」交换子形式化，2 文件，零新增 axiom、零 sorry，
+  纳入默认目标）；遗留三层改以 `CSQIT_CoreLegacy` / `CSQIT_UnifiedLegacy` /
+  `CSQIT_DerivedLaws` 注册，均不进默认目标；复现工具与核验资料一并入库。
 
 ---
 
