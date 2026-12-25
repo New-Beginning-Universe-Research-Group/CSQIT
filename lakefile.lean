@@ -258,3 +258,12 @@ lean_lib CSQIT_Temperature where
   roots := #[
     `CSQIT_Temperature.Temperature
   ]
+
+/-! 量纲化架桥（2026-12-25）：P-09 第一道关口的量纲面。
+独立目录；依赖 Mathlib、CSQIT_ScaleEntropy、CSQIT_EnergyFrequency、
+CSQIT_EntropyEnergy 与 CSQIT_Temperature；零新增 axiom、零 sorry。 -/
+@[default_target]
+lean_lib CSQIT_Dimensions where
+  roots := #[
+    `CSQIT_Dimensions.DimensionBridge
+  ]
