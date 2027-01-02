@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "title": "Machine-Checked Falsification Criteria for a No-Ghost Dark-Energy Prediction",
+    "upload_type": "preprint",
+    "description": "Cosmological data now prefer a dark-energy equation of state that crosses w = -1 at the 2.3-3.2 sigma level, but the inference is degenerate: dynamical dark energy, dark-sector interactions, modified gravity, low-redshift phase transitions, Hubble-scale fifth forces, kinetic-gravity-braiding Horndeski models, and tracer-dependent systematics can each mimic the crossing. We argue that the missing ingredient is not more data but a pre-registered decision rule, and we supply one. Starting from a discrete closure model that predicts w_DE(N) = -1 + N/(420 alpha^-1) -- strictly greater than -1 at every step, strictly increasing, and asymptoting to -1 from above as the closure index vanishes -- we prove that the verdict \"crosses -1\" is invariant under any strictly monotone reparametrization of the evolution variable, so the falsifiability of the prediction does not depend on the unknown map from the model index to cosmic time. We then define, and machine-check in Lean 4, a falsification predicate whose seven exclusion clauses are propositional fields: the protocol proves that the strict criterion implies the weak one, that a crossing signal by itself can never falsify the prediction, that the predicate decomposes into independently checkable conjuncts, and that the verdict is stable under reparametrization. We state plainly what the model does and does not deliver: its numerical value (w_DE = -0.99986) is indistinguishable from a cosmological constant at any foreseeable precision, so the testable content is the sign and the absence of a crossing, not the number. The 2027 data release is the decision window; we specify in advance what would count as a refutation.",
+    "creators": [
+      {
+        "name": "Zhang, Jun",
+        "affiliations": [
+          {
+            "name": "Independent Researcher"
+          }
+        ],
+        "orcid": "0009-0004-9803-3237"
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.25183348",
+        "relation": "isSupplementTo",
+        "scheme": "doi"
+      }
+    ],
+    "keywords": [
+      "dark energy",
+      "cosmological parameters",
+      "phantom divide",
+      "falsification criteria",
+      "Lean 4",
+      "formal verification",
+      "quantum gravity phenomenology"
+    ],
+    "license": [
+      {
+        "id": "cc-by-4.0"
+      }
+    ]
+  }
+}

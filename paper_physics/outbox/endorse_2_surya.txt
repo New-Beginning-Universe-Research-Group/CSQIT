@@ -1,0 +1,38 @@
+To: ssurya@rri.res.in
+Subject: Request for arXiv gr-qc endorsement (discrete closure model, pre-registered falsification)
+Attachment: no_ghost_falsification.pdf   <-- attach before sending
+---------------------------------------------------------------------
+
+Dear Professor Surya,
+
+I am an independent researcher (ORCID 0009-0004-9803-3237) and would like to ask whether
+you would be willing to endorse my first arXiv submission in gr-qc.
+
+The attached paper, "Machine-Checked Falsification Criteria for a No-Ghost Dark-Energy
+Prediction" (under review at Physical Review D), builds a pre-registered falsification
+protocol around a discrete closure model predicting w_DE(N) = -1 + N/(420 a^-1), which
+never crosses -1 and asymptotes to it from above. The main proved statement is that the
+"crosses -1" verdict is invariant under any strictly monotone reparametrization of the
+evolution variable - so the falsifiability of the prediction does not depend on the
+unknown map from the model index N to cosmic time. The seven-clause falsification
+predicate is machine-checked in Lean 4. The paper is explicit that its numerical value
+is untestably close to a cosmological constant; only the sign structure is testable.
+
+Your work on how continuum spacetime - and specifically Lorentzian geometry and null
+geodesics - emerges from causal sets (e.g. "Null Geodesics from Ladder Molecules",
+2023; "A Closeness Function on Coarse Grained Lorentzian Geometries", 2025; and the
+entropically-dominant Einstein-Hilbert result with your group) is exactly the literature
+that makes the index-to-time map in my model a legitimate question rather than a hidden
+assumption. That is also why I thought you were the right person to ask.
+
+Please read the manuscript before endorsing; I ask only that you judge whether it is
+suitable for gr-qc, not whether you agree with the model. A declined endorsement is
+perfectly acceptable.
+
+arXiv endorsement link: https://arxiv.org/auth/endorse?x=X9DO47
+(alternatively, enter the code X9DO47 at http://arxiv.org/auth/endorse.php)
+
+With thanks and best regards,
+Jun Zhang (Zhang Jun)
+Independent Researcher
+cnjun939@163.com

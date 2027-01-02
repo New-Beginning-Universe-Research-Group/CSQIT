@@ -1,0 +1,533 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{bm}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\wone}{\textsc{w1}}
+\newcommand{\wtwo}{\textsc{w2}}
+\newcommand{\wthree}{\textsc{w3}}
+
+\begin{document}
+
+\title{Machine-Checked Falsification Criteria for a No-Ghost\\
+Dark-Energy Prediction}
+
+\author{Zhang Jun}
+\email{cnjun939@163.com}
+\affiliation{Independent Researcher}
+
+\date{December 25, 2026}
+
+\begin{abstract}
+Cosmological data now prefer a dark-energy equation of state that
+crosses $w=-1$ at the $2.3$--$3.2\sigma$ level, but the inference is
+degenerate: dynamical dark energy, dark-sector interactions, modified
+gravity, low-redshift phase transitions, Hubble-scale fifth forces,
+kinetic-gravity-braiding Horndeski models, and tracer-dependent systematics
+can each mimic the crossing. We argue that the missing ingredient is not
+more data but a \emph{pre-registered decision rule}, and we supply one.
+Starting from a discrete closure model that predicts $w_{\rm DE}(N)=-1+
+N/(420\,\alpha^{-1})$---strictly greater than $-1$ at every step,
+strictly increasing, and asymptoting to $-1$ from above as the closure
+index vanishes---we prove that
+the verdict ``crosses $-1$'' is invariant under any strictly monotone
+reparametrization of the evolution variable, so the falsifiability of the
+prediction does not depend on the unknown map from the model index to
+cosmic time. We then define, and machine-check in Lean~4, a falsification
+predicate whose seven exclusion clauses are propositional fields: the
+protocol proves that the strict criterion implies the weak one, that a
+crossing signal \emph{by itself} can never falsify the prediction, that
+the predicate decomposes into independently checkable conjuncts, and that
+the verdict is stable under reparametrization. We state plainly what the
+model does and does not deliver: its numerical value
+($w_{\rm DE}=-0.99986$) is indistinguishable from a cosmological
+constant at any foreseeable precision, so the testable content is the
+\emph{sign} and the \emph{absence of a crossing}, not the number. The
+2027 data release is the decision window; we specify in advance what
+would count as a refutation.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The dark-energy equation of state is the most economical place for the
+standard cosmological model to fail. Baryon-acoustic-oscillation
+measurements from DESI DR2, combined with type-Ia supernovae and the
+cosmic microwave background, prefer an evolving $w$ over a cosmological
+constant, with the best fit lying in the Quintom-B region: $w<-1$ at
+early times, $w>-1$ at late times, and therefore at least one crossing of
+the phantom divide~\cite{desidr2}. Independent analyses of the Dark
+Energy Survey's six-year sample reach a similar preference at the
+$2.3$--$3.2\sigma$ level~\cite{desy6}, and the effect survives changes of
+the $w(z)$ parametrization~\cite{paramrobust}.
+
+The problem is that ``crossing'' is not a measurement of a fluid. A
+review of the degeneracies makes the point sharply: the preference for
+evolving dark energy should not be read as a confirmation of a
+time-varying dark-energy fluid, but as an exposure of the degeneracy
+between dynamical dark energy, dark-sector interactions, modified
+gravity, calibration of the sound horizon, neutrino mass, and residual
+systematics~\cite{review}. Each alternative has an independent handle:
+interacting dark energy requires a percent-level depletion of dark matter
+by $z\simeq 0.8$ together with growth and lensing signatures~\cite{ide};
+a low-redshift phase transition reproduces most of the crossing signal
+with $w\ge -1$ throughout~\cite{phasetransition}; a coupled ultralight
+scalar imitates a late phantom crossing~\cite{darkforce}; a
+kinetic-gravity-braiding Horndeski model realises a ghost-free phantom
+crossing and simultaneously predicts a growth signature
+$\mu_{\rm QS}(0)=1.24\pm0.15$, testable with Euclid and
+DESI~\cite{kgb}; and the
+DESI signal itself varies with the BAO tracer
+sample~\cite{tracerdep}.
+
+In this situation the discipline that is missing is not observational but
+logical. A prediction that is falsifiable in principle becomes unfalsified
+in practice if the community never writes down, in advance, which
+combination of measurements and which exclusion of alternatives would
+count as refutation. The purpose of this Letter is to write such a rule
+down, and to have it checked by machine so that it cannot be quietly
+weakened after the data arrive.
+
+We do three things. First, we state a model whose prediction is
+qualitative and therefore commensurable with present precision: the dark
+energy is never phantom and never crosses $-1$ (Sec.~\ref{sec:model}).
+Second, we prove that this verdict is invariant under reparametrization of
+the evolution variable, so that the prediction's falsifiability does not
+rest on an unstated identification of the model index with cosmic time
+(Sec.~\ref{sec:invar}). Third, we define a falsification predicate with
+seven exclusion clauses and machine-check its logical properties in
+Lean~4 (Sec.~\ref{sec:protocol}). Section~\ref{sec:window} fixes the
+decision window, and Sec.~\ref{sec:boundaries} states the boundaries of
+what is being claimed.
+
+A word on what this Letter is not. It does not derive the dark-energy
+equation of state from a Lagrangian, and it does not propose a new
+gravitational theory. The functional form we use is a \emph{declared}
+closed-form model; its parameters are fixed by definitional choices, not
+by a first-principles derivation. We state this at the outset because the
+value of a falsification protocol is exactly the value of its honest
+bookkeeping: a prediction whose provenance is overstated is not a
+prediction but a postdiction waiting to happen.
+
+\section{The model and the prediction}
+\label{sec:model}
+
+The model is a discrete closure structure. Three group orders---$12$,
+$60$, and $168$---are declared, together with the conventions that the
+closure level is $N=\mathrm{lcm}(12,60,168)/2=420$ and that the
+dimensionless coupling is
+\begin{equation}
+\alpha^{-1}=p_1^{p_4}+p_1^{p_2}+1+\frac{p_2^{p_1}}{p_1p_3^{p_2}}
+=137+\frac{9}{250},
+\label{eq:alpha}
+\end{equation}
+with $(p_1,p_2,p_3,p_4)=(2,3,5,7)$. The equation of state at closure
+index $N$ is
+\begin{equation}
+w_{\rm DE}(N) = -1 + \frac{N}{420\,\alpha^{-1}},
+\label{eq:w}
+\end{equation}
+so that at the first non-trivial closure entry $N=8$ one obtains
+$w_{\rm DE}(8)=-1+8/(420\,\alpha^{-1})=-0.9998610$, i.e.\ a deviation of
+$+1.39\times10^{-4}$ from $-1$.
+
+Three remarks fix the status of Eq.~(\ref{eq:w}).
+\emph{(i) Provenance.} The three group orders are a declaration; the
+form of Eq.~(\ref{eq:alpha}) is a declaration; the factor
+$\mathrm{lcm}/2$ is a declaration. None is derived from a causal or
+geometric axiom, and a companion paper documents the declaration
+hierarchy in full~\cite{methodpaper}. We therefore label
+Eqs.~(\ref{eq:alpha})--(\ref{eq:w}) as a \emph{declared model}, and every
+statement below is either a theorem about that model or an explicitly
+flagged physical hypothesis.
+\emph{(ii) Numerical reach.} The predicted deviation from $-1$ is three
+orders of magnitude below the current sensitivity of $w$
+($\sigma_w\simeq 0.05$--$0.10$) and two orders below the projected
+sensitivity of the next generation. The number $w_{\rm DE}=-0.99986$ is
+therefore \emph{not} the testable content of the model, and we will not
+present it as such.
+\emph{(iii) What is testable.} The testable content is the
+\emph{structure} of Eq.~(\ref{eq:w}): the equation of state approaches
+$-1$ from above, monotonically, and never attains or crosses it. This is
+a strict inequality, and strict inequalities are decidable.
+
+\begin{lemma}[No-ghost prediction]
+\label{lem:noghost}
+For every $N>0$ in the model of Eq.~(\ref{eq:w}),
+$w_{\rm DE}(N)>-1$. Moreover $N\mapsto w_{\rm DE}(N)$ is strictly
+increasing, $\lim_{N\to 0^{+}}w_{\rm DE}(N)=-1$, and
+$\lim_{N\to\infty}w_{\rm DE}(N)=+\infty$.
+\end{lemma}
+
+\begin{proof}
+Since $\alpha^{-1}=137+\frac{9}{250}>0$, the correction
+$N/(420\,\alpha^{-1})$ is positive for $N>0$, giving $w_{\rm DE}>-1$; it
+is strictly increasing in $N$, and its two limits are immediate from the
+linearity of the correction in $N$.
+\end{proof}
+
+Lemma~\ref{lem:noghost} is deliberately weak, and its third clause is a
+liability that has to be stated: a linearly growing correction is not a
+physically admissible equation of state at large $N$. The model is
+therefore asserted only on a bounded range of closure indices---the
+range that the closure structure itself populates---and we make no claim
+about the extrapolation. This is one of the three reasons the
+index-to-time map of Sec.~\ref{sec:invar} is a hypothesis rather than a
+convention.
+
+The physical reading of Lemma~\ref{lem:noghost} is the
+one that matters: if $w_{\rm DE}$ is identified with the dark-energy
+equation of state, the dark sector is always on the quintessence side,
+there is no phantom phase, and there is no crossing. The identification
+itself is a hypothesis, flagged \wtwo{} below.
+
+The model also fixes a second, dimensionless number,
+$\Omega_\Lambda = S^2/420 = 289/420 = 0.688095$ with $S=\sum p_i=17$.
+We record it only to note that it agrees with the Planck value
+$0.6889\pm0.0056$~\cite{planck} at $0.14\sigma$ and that this agreement
+carries no evidential weight: the numerator is a declared combination
+and the measurement was published years before the model. It is a
+postdiction, and we count it as such.
+
+\section{The crossing verdict is reparametrization invariant}
+\label{sec:invar}
+
+The model's evolution variable $N$ is a discrete closure index. To
+compare with data one must read it as cosmic time (or redshift), and that
+reading is not supplied by the model. The natural worry is that the
+crossing verdict is an artifact of the chosen map. It is not, and this is
+the technical core of the Letter.
+
+We posit a map $t:\mathbb{N}\to\mathbb{R}$ from the model index to cosmic
+time and isolate exactly two hypotheses:
+\begin{description}
+\item[(H1)] $t$ is strictly monotone;
+\item[(H2)] $t$ is unbounded above.
+\end{description}
+Nothing else is assumed: $t$ need not be surjective, smooth, or of any
+particular functional form. Hypotheses (H1)--(H2) are physical
+assumptions about the correspondence between the model and the Universe,
+not theorems, and we label them \wtwo{}.
+
+\begin{theorem}[Crossing equivalence]
+\label{thm:cross}
+Let $w:\mathbb{N}\to\mathbb{R}$ and let $t$ satisfy (H1)--(H2). Define
+the $N$-side crossing predicate ``$w$ crosses $-1$'' as the existence of
+$N_1<N_2$ with $w(N_1)<-1<w(N_2)$, and the $t$-side predicate as the
+existence of $t_1<t_2$ in the image of $t$ with the same property. Then
+the two predicates are equivalent.
+\end{theorem}
+
+\begin{proof}
+$(\Rightarrow)$ Strict monotonicity carries $N_1<N_2$ to $t(N_1)<t(N_2)$,
+and the values of $w$ are unchanged, so a witness on the $N$ side is a
+witness on the $t$ side. $(\Leftarrow)$ Given $t_1<t_2$ in the image,
+write $t_i=t(N_i)$; strict monotonicity is injective, and it reflects
+order, so $N_1<N_2$ and the same pair witnesses the $N$-side predicate.
+\end{proof}
+
+\begin{corollary}[Reparametrization stability]
+\label{cor:reparam}
+If $t'=\varphi\circ t$ with $\varphi$ strictly increasing, the crossing
+verdict computed with $t'$ agrees with that computed with $t$.
+\end{corollary}
+
+\begin{corollary}[Directional asymmetry]
+\label{cor:asym}
+The upward-crossing verdict transfers along monotone reparametrizations
+in both directions. The downward-crossing verdict transfers only on the
+image of $t$; off the image no claim is made.
+\end{corollary}
+
+Corollary~\ref{cor:reparam} is the statement we need: the model's
+qualitative prediction---no crossing---is falsifiable without knowing the
+functional form of the index-to-time map, because any monotone map
+preserves the verdict. Corollary~\ref{cor:asym} records the honest
+asymmetry: if the data indicate a crossing, the direction of the crossing
+is only as well defined as the map's image, and a model whose index set
+omits part of the cosmic history cannot be blamed for a crossing it
+cannot represent. We therefore do not use the direction of an observed
+crossing as evidence for or against the model; only its existence.
+
+\section{A falsification protocol with seven exclusion clauses}
+\label{sec:protocol}
+
+A crossing signal does not falsify a no-ghost prediction. What falsifies
+it is a crossing signal that survives the exclusion of every known
+non-phantom mechanism, at a pre-declared significance, under a
+pre-declared reconstruction. We encode this as a single predicate.
+
+Let $C$ be the proposition ``the data cross $-1$'', let $S$ be the
+proposition ``the crossing is significant at the pre-registered
+threshold'', and let $E_1,\dots,E_7$ be the propositions ``exclusion
+class $i$ has been cleared''. The seven classes are: (1) dynamical
+dark-energy parametrizations; (2) interacting dark energy; (3) modified
+gravity; (4) dark-sector phase transitions; (5) Hubble-scale fifth
+forces; (6) tracer and survey systematics; (7) ghost-free
+kinetic-gravity-braiding (KGB) Horndeski crossing. Classes (1)--(5) are
+represented in the literature cited in Sec.~\ref{sec:model}; class (6) is
+included because the DESI preference is itself tracer
+dependent~\cite{tracerdep}; class (7) because the phantom crossing can be
+realized without any ghost at all in that model, which simultaneously
+predicts a growth enhancement $\mu_{\rm QS}(0)=1.24\pm0.15$ testable with
+Euclid and DESI, and is therefore independently
+testable~\cite{kgb}.
+
+\begin{definition}[Falsification predicates]
+\label{def:pred}
+The weak criterion is
+$\mathcal{F}_A = C\wedge S\wedge\bigwedge_{i\in\{2,6\}}E_i$, and the
+strict criterion is
+$\mathcal{F}_B = C\wedge S\wedge\bigwedge_{i=1}^{7}E_i$.
+\end{definition}
+
+\begin{theorem}[Strict implies weak]
+\label{thm:impl}
+$\mathcal{F}_B\Rightarrow\mathcal{F}_A$, and the converse fails.
+\end{theorem}
+
+\begin{theorem}[Exclusion necessity]
+\label{thm:nec}
+$\mathcal{F}_A\Rightarrow\bigwedge_{i\in\{2,6\}}E_i$ and
+$\mathcal{F}_B\Rightarrow\bigwedge_{i=1}^{7}E_i$; in particular a
+crossing signal with an empty exclusion set falsifies neither criterion.
+\end{theorem}
+
+\begin{theorem}[Decomposability]
+\label{thm:decomp}
+$\mathcal{F}_B$ is equivalent to the conjunction
+$C\wedge S\wedge E_1\wedge\cdots\wedge E_7$, each conjunct of which is
+evaluated independently of the others.
+\end{theorem}
+
+\begin{theorem}[Reparametrization stability of the verdict]
+\label{thm:stable}
+Under (H1)--(H2), replacing $C$ by its image-side counterpart leaves
+$\mathcal{F}_A$ and $\mathcal{F}_B$ unchanged.
+\end{theorem}
+
+Theorems~\ref{thm:impl}--\ref{thm:stable} are not deep. Their function is
+procedural, and we claim nothing more for them: they make it impossible
+to accept a refutation that has not paid for it. Theorem~\ref{thm:nec}
+is the one that matters most in practice, because the most likely future
+scenario is a persistent $3$--$4\sigma$ crossing preference with at least
+one exclusion class still open---exactly the configuration in which
+Theorem~\ref{thm:nec} forbids a verdict in either direction.
+
+All four theorems, together with Theorem~\ref{thm:cross}, are
+machine-checked in Lean~4 with Mathlib~\cite{lean4,mathlib}, as are the
+satisfiability of both criteria (positive witnesses with all seven
+exclusions true) and the negative example of
+Theorem~\ref{thm:nec}---thirteen declarations in a small library
+(protocol version pinned at commit \texttt{6c8a225}) whose
+axiom closure is contained in $\{\texttt{propext},
+\texttt{Classical.choice}, \texttt{Quot.sound}\}$ and which contains no
+\texttt{sorry}. The failure of the converse in Theorem~\ref{thm:impl} is
+immediate from the definition and is not separately mechanized. We
+mention the mechanization for one reason only: a falsification rule that
+lives in prose can be revised after the data arrive, and a rule that is
+checked against its own statement cannot be revised without leaving a
+trace.
+
+\begin{table}[t]
+\caption{The seven exclusion classes mechanized in the predicate, each
+with the independent signature that would clear it before 2027. Clearing
+all seven is the precondition of the strict criterion $\mathcal{F}_B$.}
+\label{tab:classes}
+\begin{ruledtabular}
+\begin{tabular}{lll}
+Class & Mechanism & Clearing signature \\
+\hline
+1 & Dynamical $w(z)$ & Crossing stable under $\ge 5$ \\
+  & parametrization & parametrizations \\
+2 & Interacting dark energy & No $\sim5$--$7\%$ dark-matter \\
+  & & depletion by $z\simeq0.8$ \\
+3 & Modified gravity & Growth index consistent \\
+  & & with $\Lambda$CDM \\
+4 & Dark-sector transition & No single low-$z$ jump \\
+  & & improving the fit \\
+5 & Hubble-scale fifth force & No scale-dependent \\
+  & & growth enhancement \\
+6 & Tracer systematics & Signal survives dropping \\
+  & & any single tracer \\
+7 & Ghost-free Horndeski & No $\mu_{\rm QS}(0)\simeq1.24$ \\
+  & (KGB) crossing & growth boost
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\section{The 2027 decision window}
+\label{sec:window}
+
+Two data sets set the schedule. DESI's five-year survey completed
+observations in April 2026 with roughly 47 million galaxy and quasar
+spectra, and the first full-survey dark-energy results are expected in
+2027. Euclid's first large data release appeared in November 2026 and its
+first cosmology results are scheduled for mid-2027. A pre-registered rule
+therefore has a definite execution date, and its clauses can be filled in
+one at a time: $S$ from the pre-declared reconstruction, $C$ from
+Theorem~\ref{thm:cross} applied to the published $w(z)$ band, and
+$E_1$--$E_7$ from the literature of Table~\ref{tab:classes} as each
+analysis appears.
+
+We register two outcomes in advance. If $\mathcal{F}_B$ obtains, the
+model of Sec.~\ref{sec:model} is refuted, and with it any framework in
+which the dark sector is never phantom. If $\mathcal{F}_B$ does not
+obtain---because the signal recedes, or because an exclusion class
+remains open---then the crossing preference is not evidence against the
+model, and reporting it as such would be an error of inference rather
+than a result. The protocol does not make the model more likely to be
+true; it makes the conversation decidable.
+
+\section{Boundaries of the claim}
+\label{sec:boundaries}
+
+We close with an inventory, because the inventory is the contribution.
+
+\emph{Theorems.} Lemma~\ref{lem:noghost},
+Theorems~\ref{thm:cross}--\ref{thm:stable}, and the machine-checked
+properties of Definition~\ref{def:pred} are established results about the
+declared model and about the logic of the protocol. Read as statements
+about Eq.~(\ref{eq:w}) and about the predicate, they are ordinary
+mathematical facts; read as statements about the dark sector they inherit
+the hypotheses below, and the companion formalization tags them
+accordingly (\wone{} for the former reading, \wtwo{} for the latter).
+That double bookkeeping is not pedantry: it is what prevents the same
+sentence from migrating from the first column to the second between a
+draft and a press release.
+
+\emph{Hypotheses.} Three hypotheses are physical and unproved: that
+$w_{\rm DE}$ of Eq.~(\ref{eq:w}) is the dark-energy equation of state of
+the Universe; that the closure index maps to cosmic time satisfying
+(H1)--(H2); and that the seven exclusion classes exhaust the known
+non-phantom mechanisms. The third is open-ended by nature---a new
+mechanism would enter the predicate as an eighth field, and none of
+Theorems~\ref{thm:impl}--\ref{thm:stable} depends on the number of
+clauses, only on the inclusion ordering of the exclusion sets. The
+mechanized exclusion record currently carries seven propositional fields
+(\texttt{noIDE}, \texttt{noMG}, \texttt{noDDE},
+\texttt{noPhaseTransition}, \texttt{noScalarFifthForce},
+\texttt{noTracerArtifact}, \texttt{noKGB}), the last added when the
+Horndeski class entered the project's prediction ledger. What the
+protocol guarantees is not that the list is complete---we cannot
+guarantee that---but that a verdict cannot be declared while any listed
+clause is uncleared. These hypotheses are labeled \wtwo{}.
+
+\emph{Interpretation.} The reading of the closure structure as
+cosmology at all---the identification of ``closure level'' with a
+dark-energy quantity---is an interpretation, labeled \wthree{}. It is not
+supported by any theorem in this Letter.
+
+\emph{Provenance.} The parameters of Eqs.~(\ref{eq:alpha})--(\ref{eq:w})
+are definitional choices. We do not claim that $\alpha^{-1}=137+\frac{9}
+{250}$ is derived, and we do not claim that $\{2,3,5,7\}$ is the unique
+admissible basis---it is the lexicographically least prime solution of a
+declared equation, of which 36 solutions exist in the box
+$[1,12]^4$ and infinitely many overall. A reader who rejects the
+declaration is entitled to reject the prediction with it; what the reader
+is not entitled to do is to accept the declaration and then treat the
+prediction as derived.
+
+Within those boundaries the claim is narrow and, we think, useful: a
+no-ghost prediction exists, it is falsifiable in a way that does not
+depend on an unknown time map, and the conditions of its refutation are
+now written down and machine-checked, two years before the data that
+could meet them.
+
+\begin{acknowledgments}
+The author thanks the Mathlib and Lean~4 communities for the formalization
+infrastructure. The Lean development accompanying this Letter is
+available at \url{https://github.com/New-Beginning-Universe-Research-Group/CSQIT}
+under an MIT license; the prediction ledger, including the pre-2027
+status of every entry, is part of the same repository.
+\end{acknowledgments}
+
+\begin{thebibliography}{99}
+
+\bibitem{desidr2}
+DESI Collaboration,
+``DESI DR2 results II: Measurements of baryon acoustic oscillations and
+cosmological constraints,''
+arXiv:2503.14738 (2025).
+
+\bibitem{desy6}
+Dark Energy Survey Collaboration,
+``Constraints on Dynamical Dark Energy from Multiple Probes in the Full
+Dark Energy Survey,''
+arXiv:2605.27221 (2026).
+
+\bibitem{paramrobust}
+P.~Wang, P.~Wang, and J.~Zhang,
+``Study of dynamical dark energy using DESI DR2 BAO, CMB, and Type Ia
+Supernovae data,''
+arXiv:2609.10567 (2026).
+
+\bibitem{review}
+X.~Zhang,
+``Diagnosing dark energy in the post-DESI era: From effective dynamics
+to multi-probe consistency tests,''
+Sci. China-Phys. Mech. Astron. \textbf{69}, 120401 (2026);
+arXiv:2612.04947.
+
+\bibitem{ide}
+D.~Sapone and E.~Arratia,
+``Coupled dark energy and apparent phantom crossing: a
+potential-independent lower bound,''
+arXiv:2611.12792 (2026).
+
+\bibitem{phasetransition}
+S.~Koren, S.~C.~Tadepalli, and Y.~Tsai,
+``Just a Phase? Dark Energy Transitions in Light of DESI,''
+arXiv:2612.27368 (2026).
+
+\bibitem{darkforce}
+Z.~Chacko, C.~Kilic, G.~Marques-Tavares, S.~Mukherjee, and T.~Youn,
+``A Hubble-Scale Dark Force and the Apparent DESI Phantom Crossing,''
+arXiv:2612.35494 (2026).
+
+\bibitem{kgb}
+S.~Ponomarenko,
+``Braided Quintessential Inflation: Reconciling ACT DR6, DESI DR2
+Phantom Crossing, and Solar System Vainshtein Screening,''
+arXiv:2612.31547 (2026).
+
+\bibitem{tracerdep}
+K.-L.~Qin and H.-N.~Lin,
+``Effects of Different DESI DR2 BAO Tracers on the Equation-of-State of
+Dark Energy,''
+arXiv:2612.28183 (2026).
+
+\bibitem{planck}
+Planck Collaboration,
+``Planck 2018 results VI: Cosmological parameters,''
+Astron. Astrophys. \textbf{641}, A6 (2020).
+
+\bibitem{methodpaper}
+J.~Zhang,
+``Honest boundaries in formalized mathematics: a three-tier
+classification with concentrated declarations,''
+companion paper, 2026; the accompanying Lean formalization is
+archived at \doi{10.5281/zenodo.25183348}.
+
+\bibitem{lean4}
+L.~de Moura, S.~Kong, J.~Avigad, F.~van Doorn, and J.~von Raumer,
+``The Lean 4 theorem prover and programming language,''
+in \emph{Automated Deduction -- CADE 28} (2021).
+
+\bibitem{mathlib}
+The Mathlib Community,
+\emph{Mathlib4} (2024),
+\url{https://github.com/leanprover-community/mathlib4}.
+
+\end{thebibliography}
+
+\end{document}

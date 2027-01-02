@@ -1,0 +1,45 @@
+To: f.dowker@imperial.ac.uk
+Subject: Request for arXiv gr-qc endorsement (cosmology / machine-checked falsification protocol)
+Attachment: no_ghost_falsification.pdf   <-- attach before sending
+---------------------------------------------------------------------
+
+Dear Professor Dowker,
+
+I am writing to ask whether you would be willing to endorse my first arXiv submission
+to gr-qc (my ORCID: 0009-0004-9803-3237).
+
+The paper, "Machine-Checked Falsification Criteria for a No-Ghost Dark-Energy
+Prediction," is currently under review at Physical Review D (full manuscript attached).
+Its core is a pre-registered decision rule: starting from a discrete closure model that
+predicts w_DE(N) = -1 + N/(420 a^-1), strictly above -1 at every step, I prove that the
+verdict "crosses -1" is invariant under any strictly monotone reparametrization of the
+evolution variable, and I machine-check the falsification predicate (seven exclusion
+clauses) in Lean 4. I state plainly in the paper that the numerical prediction
+(w_DE = -0.99986) is indistinguishable from a cosmological constant at foreseeable
+precision - the testable content is the sign and the absence of a crossing, not the
+number - with the 2027 data release as the declared decision window.
+
+I am approaching you specifically because the work is written in the spirit of the
+causal-set program you helped build: discrete structure, dynamics, and honest
+continuum-limit claims. Your recent gr-qc papers on the causal set action ("Timelike
+boundary and corner terms in the causal set action," 2024) and on intrinsic causality
+in histories-based quantum theory (2023) come closest to this paper's background. The
+shared Lean 4 formalization is archived at doi:10.5281/zenodo.25183348, and a companion
+methods paper on the three-tier honesty classification used here has been prepared for
+submission to the Journal of Automated Reasoning.
+
+Please read the attached manuscript before deciding. I am asking only for the standard
+arXiv endorsement that the submission is appropriate for gr-qc, not for agreement with
+its physics. If you would rather not endorse, or if the paper is not to your taste, I
+will understand completely.
+
+For your convenience, arXiv provided me with this endorsement link:
+https://arxiv.org/auth/endorse?x=X9DO47 (if that does not work, please visit
+http://arxiv.org/auth/endorse.php and enter the code X9DO47).
+
+Thank you for your time, and for your contributions to the field.
+
+Sincerely,
+Jun Zhang (Zhang Jun)
+Independent Researcher
+cnjun939@163.com

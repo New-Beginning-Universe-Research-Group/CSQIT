@@ -1,0 +1,53 @@
+ZENODO RECORD METADATA (direct upload, 2 records) - prepared 2027-01-01
+STATUS: BOTH PUBLISHED 2026-01-01 21:57 / 22:05 UTC (2026-01-02 05:57 / 06:05 北京时间)
+
+PUBLISHED RECORDS (via REST API, PAT auth):
+- Physics : record 25878281, DOI 10.5281/zenodo.25878281, https://zenodo.org/records/25878281
+            file no_ghost_falsification.pdf (353,694 bytes, md5 D15A26D9B54830CED410E07567EC090C)
+            concept DOI 10.5281/zenodo.25878280
+- Methods : record 25879924, DOI 10.5281/zenodo.25879924, https://zenodo.org/records/25879924
+            file honest_boundaries.pdf (377,170 bytes, md5 1D2DDD5325CC2BC5BB148DFD8DEC4A10)
+            concept DOI 10.5281/zenodo.25879923
+- Both: status published, access open, resource_type publication/preprint,
+        publication_date 2027-01-02, creator Zhang, Jun (ORCID 0009-0004-9803-3237).
+        Intended but NOT persisted: license CC BY 4.0, keywords, publisher, language
+        (see NOTE below — add license/keywords via web UI Edit).
+- NOTE: related_identifiers could NOT be set (API rejects relation "isSupplementTo");
+  the cross-links to the bundle DOI and to each other are therefore absent from the
+  records. If needed later, add via the web UI (Edit record -> Related works).
+- NOTE (verified 2027-01-02 by GET /api/records/<id>): the published records carry ONLY
+  title, doi, publication_date, description, access_right, creators, resource_type,
+  relations. The API silently DROPPED license (cc-by-4.0), keywords, publisher and
+  language — they are NOT on the records. To add CC BY 4.0 + keywords, use the Zenodo
+  web UI "Edit" on each record (metadata-only edit; no new version/DOI if files unchanged).
+
+Token handling: the Zenodo personal access token used for these uploads lives ONLY in
+the conversation, NOT in any file. User decided (2027-01-02) to KEEP the token for
+possible future uploads — do not revoke, do not write it to disk.
+
+Common fields for BOTH records:
+- Resource type: Preprint
+- License: CC BY 4.0 (Creative Commons Attribution 4.0 International)
+- Language: English
+- Creator: Family name "Zhang", Given names "Jun"; affiliation: Independent Researcher; ORCID: 0009-0004-9803-3237 (link via OAuth if prompted, else type manually)
+- Communities: (optional, skip if not offered quickly)
+- Related identifiers: DOI 10.5281/zenodo.25183348 (relation: IsSupplementTo / hasPart - the Lean formalization bundle)
+
+RECORD 1 (physics):
+- Title: Machine-Checked Falsification Criteria for a No-Ghost Dark-Energy Prediction
+- Upload file: D:\CSQIT-v23-fix\paper_physics\no_ghost_falsification.pdf
+- Abstract: read verbatim from D:\CSQIT-v23-fix\paper_physics\submission_meta.txt line 13
+- Keywords: dark energy, equation of state, phantom divide, falsification criteria, Lean 4, formal verification, quantum gravity phenomenology
+- Description note to append after abstract: "Under review at Physical Review D. Companion methods paper: Honest Boundaries in Formalized Mathematics (Zenodo record, this account). Formalization bundle: doi:10.5281/zenodo.25183348."
+
+RECORD 2 (methods):
+- Title: Honest Boundaries in Formalized Mathematics: A Three-Tier Classification with Concentrated Declarations; A Case Study in Causal Composition
+- Upload file: D:\CSQIT-v23-fix\paper_method\honest_boundaries.pdf
+- Abstract: read verbatim from D:\CSQIT-v23-fix\paper_method\rs_abstract.txt (3 paragraphs)
+- Keywords: formal verification, Lean 4, proof assistant, honest boundaries, three-tier classification, axiom auditing, formalized mathematics, methodology
+- Description note to append after abstract: "Prepared for submission to Journal for General Philosophy of Science (Springer). Companion physics paper: Machine-Checked Falsification Criteria for a No-Ghost Dark-Energy Prediction (Zenodo record, this account). Formalization bundle: doi:10.5281/zenodo.25183348."
+
+HARD RULES for the agent:
+- Do NOT publish before showing the user a screenshot of the complete metadata form for approval.
+- If login requires GitHub OAuth or a verification code, stop and report exactly what is needed.
+- Fill fields from THIS file only; do not invent affiliations, funding, or co-authors.
