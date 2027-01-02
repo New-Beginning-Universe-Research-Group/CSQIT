@@ -1,0 +1,61 @@
+JAR SUBMISSION METADATA (paste-ready)
+=====================================================================
+Target journal : Journal of Automated Reasoning (Springer, EM: jars.editorialmanager.com)
+Article type   : Original Paper / Research Article
+Manuscript file: D:\CSQIT-v23-fix\paper_method\honest_boundaries.pdf (20 pages)
+
+TITLE
+---------------------------------------------------------------------
+Honest Boundaries in Formalized Mathematics: A Three-Tier Classification with Concentrated Declarations (A Case Study in Causal Composition)
+
+ABSTRACT (plain text)
+---------------------------------------------------------------------
+Formalization projects typically mix derivable results with external assumptions, leaving readers to infer which is which. We present a methodology for honest boundaries in formalized mathematics: a three-tier classification (W1: strictly derivable from declared starting points; W2: conditional on additional assumptions; W3: conceptual interpretation) combined with concentrated declaration files that list all starting points in one auditable location. Every theorem carries an explicit tier label; every definition choice is listed in a single file that avoids scattered annotations across modules.
+
+We demonstrate the methodology on CSQIT, a Lean 4 framework built on Mathlib that starts from four explicit definition choices and derives, at W1, the Core Collapse theorem, an axiom-minimality result, the finite-free two-aspect dichotomy, and the algebraic content of a declared prime basis {2,3,5,7} (lexicographically least among the prime solutions of a declared equation, not globally unique), a declared coupling alpha^-1 = 137.036 with two encodings proven identical, and a declared closure sequence C = {8, 64, 420, ...}. The concentrated declaration chain (Declaration.lean, 13 theorems, 137 lines) compiles with zero errors. The honest boundary is that these four choices are starting points, not corollaries -- analogous to relativity assuming four-dimensional spacetime.
+
+The methodology has a dynamic half: 21 strict refutations dismantle the project's own placeholder claims, overstrong intuitions, type conflations, and axiom-sufficiency assumptions; separation-validation theorems prove that two chains behind one numerical coincidence must run on separate tracks; boundary-preservation theorems prove that the continuum can occupy only a boundary position. We report the audit scale achieved: 474 theorem/lemma declarations, all 474 tier-labeled, 2,651 build jobs with zero errors and zero "sorry", and per-theorem axiom closures for 325 theorems, all contained in the three standard axioms. Eleven libraries written after the method was fixed -- 111 declarations -- were classified without modifying it, which is our evidence for portability.
+
+AUTHOR
+---------------------------------------------------------------------
+Name        : Jun Zhang (First name "Jun", Last name "Zhang")
+Affiliation : Independent Researcher (no institution)
+Email       : cnjun939@163.com
+ORCID       : 0009-0004-9803-3237
+Corresponding/sole author: same person
+
+KEYWORDS
+---------------------------------------------------------------------
+formalized mathematics; Lean 4; proof assistant; auditable assumptions;
+three-tier classification; concentrated declaration; Mathlib
+
+MSC 2020 (if requested, pick nearest)
+---------------------------------------------------------------------
+03B35 (applications of computational logic); 03-04 (software/availability);
+68T27 (logic in artificial intelligence) -- nearest available EM codes
+
+COVER LETTER
+---------------------------------------------------------------------
+Dear Editor,
+
+I submit the original manuscript "Honest Boundaries in Formalized Mathematics: A Three-Tier Classification with Concentrated Declarations" for consideration as a research article in the Journal of Automated Reasoning. The work is unpublished and not under consideration elsewhere.
+
+The paper presents a methodology for classifying every result in a formalization project as strictly derivable (W1), conditional (W2), or conceptual (W3), backed by auditable "concentrated declaration" files, and demonstrates it on a 474-theorem Lean 4 development with 2,651 zero-error, zero-sorry build jobs and per-theorem axiom closures for 325 theorems.
+
+A companion application paper by the same author ("Machine-Checked Falsification Criteria for a No-Ghost Dark-Energy Prediction") has been submitted to Physical Review D on 26 December 2026 (temporary ID es2026dec26_520); the shared Lean 4 formalization is openly archived at doi:10.5281/zenodo.25183348.
+
+The author declares no competing interests and no external funding. Generative AI tools were used to assist with drafting and code support; all claims, proofs, and bibliographic entries have been reviewed and verified by the author.
+
+Sincerely,
+Jun Zhang (Independent Researcher, cnjun939@163.com, ORCID 0009-0004-9803-3237)
+
+CHECKBOXES EXPECTED
+---------------------------------------------------------------------
+- Originality / not under consideration elsewhere: TRUE
+- No competing interests: TRUE
+- No funding: TRUE
+- Sole author = submitting author: TRUE
+FINAL "Approve & Submit": user authorized (2026-12-30) the agent to complete the full
+submission INCLUDING the final Approve & Submit click. Execution happens in a live agent
+session after the recovery notification (user triggers with "开始"); the Nature password is
+deliberately NOT stored in the recurring probe task for security.

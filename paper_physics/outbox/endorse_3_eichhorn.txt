@@ -1,0 +1,44 @@
+To: eichhorn@thphys.uni-heidelberg.de
+Subject: Request for arXiv gr-qc endorsement (machine-checked QG-phenomenology protocol)
+Attachment: no_ghost_falsification.pdf   <-- attach before sending
+NOTE: SDU addresses bounced (2026-12-31: 550 RecipientNotFound). She moved to
+Heidelberg; address verified from her arXiv papers 2607.18398, 2609.29369, 2611.15795.
+---------------------------------------------------------------------
+
+Dear Professor Eichhorn,
+
+I am an independent researcher (ORCID 0009-0004-9803-3237) writing to ask whether you
+would consider endorsing my first arXiv submission in gr-qc.
+
+The attached manuscript, "Machine-Checked Falsification Criteria for a No-Ghost
+Dark-Energy Prediction" (under review at Physical Review D), is a quantum-gravity-
+phenomenology paper with an unusually strict division of labor between what is proved
+and what is assumed. It defines a discrete closure model whose dark-energy equation of
+state w_DE(N) = -1 + N/(420 a^-1) stays strictly above -1; proves that the crossing
+verdict is reparametrization-invariant; and machine-checks, in Lean 4, a seven-clause
+falsification predicate (strict implies weak; a crossing signal alone can never
+falsify; conjuncts decompose; verdict is stable). The paper states openly that the
+numerical prediction (-0.99986) is observationally indistinguishable from Lambda, so
+the testable content is qualitative, with the 2027 data release as the pre-declared
+decision window.
+
+I am asking you because your program of extracting falsifiable statements from
+quantum-gravity settings - from asymptotic-safety phenomenology to your group's recent
+causal-set work ("Charting causal set configuration space with graph observables",
+2026; "Towards black-hole horizons and geodesic focusing in causal sets", 2026) - is
+the closest existing practice to the spirit of this protocol. The Lean 4 formalization
+is archived at doi:10.5281/zenodo.25183348; a companion methods paper (three-tier
+honesty classification for formalized projects) has been prepared for submission to the
+Journal of Automated Reasoning.
+
+Please read the manuscript first; endorsement should reflect your judgment that the
+work is appropriate for gr-qc, not agreement with its claims. If you decline, no
+offence whatsoever.
+
+arXiv endorsement link: https://arxiv.org/auth/endorse?x=X9DO47
+(alternatively, enter the code X9DO47 at http://arxiv.org/auth/endorse.php)
+
+Best regards,
+Jun Zhang (Zhang Jun)
+Independent Researcher
+cnjun939@163.com

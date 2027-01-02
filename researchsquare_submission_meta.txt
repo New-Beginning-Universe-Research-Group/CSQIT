@@ -1,0 +1,66 @@
+RESEARCH SQUARE SUBMISSION METADATA (both papers)
+=====================================================================
+Entry URL : https://www.researchsquare.com/submit  (requires login)
+Login     : email+password ONLY ("Continue with Springer Nature" SSO is
+            dead due to SN idp outage, verified 2026-12-31).
+License   : CC BY 4.0 for both (compatible with PRD and JAR/Springer).
+
+=====================================================================
+PAPER A - PHYSICS (submit first)
+=====================================================================
+Title     : Machine-Checked Falsification Criteria for a No-Ghost
+            Dark-Energy Prediction
+PDF       : D:\CSQIT-v23-fix\paper_physics\no_ghost_falsification.pdf
+Author    : Jun Zhang (Zhang Jun)
+Email     : cnjun939@163.com
+ORCID     : 0009-0004-9803-3237
+Affiliation: Independent Researcher (no institution)
+Field/Subject: Physics -> Gravitation and Cosmology / Cosmology
+               (nearest options: "Quantum Gravity", "Cosmology and
+               Nongalactic Astrophysics", "Gravitation")
+Keywords  : dark energy; equation of state; phantom divide;
+            falsification criteria; Lean 4; formal verification;
+            quantum gravity phenomenology
+Abstract  : (paste from D:\CSQIT-v23-fix\paper_physics\submission_meta.txt
+            L13 - identical to PRD submission)
+Prior preprint? NO - never posted on arXiv/bioRxiv/SSRN etc.
+            (arXiv gr-qc blocked by endorsement; RS is the first posting)
+Under peer review? YES - submitted to Physical Review D (December 2026)
+Competing interests: None declared
+Funding    : None
+Related research outputs: Zenodo doi:10.5281/zenodo.25183348
+            (Lean 4 formalization shared with companion methods paper)
+
+=====================================================================
+PAPER B - METHODS (submit second)
+=====================================================================
+Title     : Honest Boundaries in Formalized Mathematics: A Three-Tier
+            Classification with Concentrated Declarations
+Subtitle  : A Case Study in Causal Composition
+PDF       : D:\CSQIT-v23-fix\paper_method\honest_boundaries.pdf
+Author    : Jun Zhang (Zhang Jun), same email/ORCID/affiliation as A
+Field/Subject: Mathematics -> Logic / History and Philosophy of
+               Mathematics; or Computer Science -> Logic and Formal
+               Languages (choose nearest available)
+Keywords  : formal verification; Lean 4; proof assistant; honest
+            boundaries; three-tier classification; axiom auditing;
+            methodology; causal sets (case study)
+Abstract  : (paste from honest_boundaries.tex abstract, L36-100)
+Prior preprint? NO
+Under peer review? NO - prepared for submission to the Journal of
+            Automated Reasoning; submission blocked by the Springer
+            platform outage (honest status, do NOT claim "under review")
+Competing interests: None declared
+Funding    : None
+Related research outputs: Zenodo doi:10.5281/zenodo.25183348
+
+=====================================================================
+HONESTY NOTES (apply to both)
+=====================================================================
+- RS asks "Is this manuscript under consideration at a journal?"
+  A: yes (PRD). B: answer per form wording - "not yet submitted,
+  planned for JAR". Do not overstate B.
+- After RS posting: when arXiv endorsement arrives later, arXiv
+  requires disclosing the RS preprint. Record RS DOI when minted.
+- RS does not require endorsement; screening is light (plagiarism/
+  fraud checks). Expect a DOI like rs3-xxxxx within 1-2 days.
